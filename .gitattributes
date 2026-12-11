@@ -1,0 +1,2 @@
+data/database/*.db filter=lfs diff=lfs merge=lfs -text
+data/tts/voice/*.onnx filter=lfs diff=lfs merge=lfs -text

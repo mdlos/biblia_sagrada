@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.14"/>
+  <requires lib="libadwaita" version="1.5"/>
+
+  <template class="BibleTimelineWindow" parent="AdwWindow">
+    <property name="title" translatable="yes">Timeline</property>
+    <property name="default-width">1200</property>
+    <property name="default-height">720</property>
+    <property name="width-request">360</property>
+    <property name="height-request">294</property>
+
+    <!-- Breakpoint para recolher a barra lateral automaticamente em telas estreitas -->
+    <child>
+      <object class="AdwBreakpoint">
+        <condition>max-width: 760sp</condition>
+        <setter object="split_view" property="collapsed">True</setter>
+      </object>
+    </child>
+
+    <property name="content">
+      <object class="AdwOverlaySplitView" id="split_view">
+        <!-- Posiciona a sidebar à direita -->
+        <property name="sidebar-position">end</property>
+        <property name="show-sidebar" bind-source="toggle_filters_btn" bind-property="active" bind-flags="bidirectional|sync-create"/>
+        <property name="min-sidebar-width">280</property>
+        <property name="max-sidebar-width">340</property>
+
+        <!-- ===============================================================
+             CONTEÚDO PRINCIPAL (Linha do Tempo + Barra Superior)
+             =============================================================== -->
+        <property name="content">
+          <object class="AdwToolbarView">
+            <child type="top">
+              <object class="AdwHeaderBar">
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
+                    <property name="title" translatable="yes">Timeline</property>
+                    <property name="subtitle" translatable="yes">Chronological Overview</property>
+                  </object>
+                </property>
+
+                <!-- Controles à Esquerda: Busca e Salto Rápido de Período -->
+                <child type="start">
+                  <object class="GtkSearchEntry" id="search_entry">
+                    <property name="placeholder-text" translatable="yes">Search events or figures…</property>
+                    <property name="width-chars">22</property>
+                  </object>
+                </child>
+
+                <child type="start">
+                  <object class="GtkDropDown" id="period_jump_dropdown">
+                    <property name="tooltip-text" translatable="yes">Jump to Period</property>
+                  </object>
+                </child>
+
+                <!-- Controles à Direita: Zoom e Toggle da Sidebar de Filtros -->
+                <child type="end">
+                  <object class="GtkToggleButton" id="toggle_filters_btn">
+                    <property name="icon-name">filter-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Toggle Filters</property>
+                    <property name="active">True</property>
+                  </object>
+                </child>
+
+                <child type="end">
+                  <object class="GtkBox">
+                    <style>
+                      <class name="linked"/>
+                    </style>
+                    <child>
+                      <object class="GtkButton" id="zoom_out_btn">
+                        <property name="icon-name">zoom-out-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Zoom Out</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="zoom_reset_btn">
+                        <property name="icon-name">zoom-original-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Reset Zoom</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="zoom_in_btn">
+                        <property name="icon-name">zoom-in-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Zoom In</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <!-- Área Central: Onde o Widget da Linha do Tempo será desenhado -->
+            <property name="content">
+              <object class="BibleTimelineWidget" id="timeline_widget"/>
+            </property>
+          </object>
+        </property>
+
+        <!-- ===============================================================
+             SIDEBAR DIREITA (Grupos de Filtros)
+             =============================================================== -->
+        <property name="sidebar">
+          <object class="AdwToolbarView">
+            <child type="top">
+              <object class="AdwHeaderBar">
+                <property name="show-end-title-buttons">True</property>
+                <property name="title-widget">
+                  <object class="AdwWindowTitle">
+                    <property name="title" translatable="yes">Filters</property>
+                  </object>
+                </property>
+
+                <child type="end">
+                  <object class="GtkButton" id="reset_filters_btn">
+                    <property name="icon-name">edit-clear-all-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Reset All Filters</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <property name="content">
+              <object class="AdwPreferencesPage">
+
+                <!-- GRUPO 1: Eventos (baseado em bibleEventCategory) -->
+                <child>
+                  <object class="AdwPreferencesGroup" id="events_filter_group">
+                    <property name="title" translatable="yes">Events</property>
+                    <property name="description" translatable="yes">Show or hide event categories</property>
+
+                    <!--child>
+                      <object class="AdwSwitchRow" id="filter_events_biblical">
+                        <property name="title" translatable="yes">Biblical Events</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwSwitchRow" id="filter_events_miracles">
+                        <property name="title" translatable="yes">Miracles and Signs</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwSwitchRow" id="filter_events_prophecies">
+                        <property name="title" translatable="yes">Prophecies</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwSwitchRow" id="filter_events_world">
+                        <property name="title" translatable="yes">World History and Empires</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child-->
+                  </object>
+                </child>
+
+                <!-- GRUPO 2: Períodos (baseado em biblePeriodCategory) -->
+                <child>
+                  <object class="AdwPreferencesGroup" id="periods_filter_group">
+                    <property name="title" translatable="yes">Periods</property>
+                    <property name="description" translatable="yes">Background eras and ruling empires</property>
+
+                    <!--child>
+                      <object class="AdwSwitchRow" id="filter_periods_biblical">
+                        <property name="title" translatable="yes">Biblical Eras</property>
+                        <property name="subtitle" translatable="yes">Patriarchs, Judges, Kingdoms, Exile</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwSwitchRow" id="filter_periods_empires">
+                        <property name="title" translatable="yes">World Empires</property>
+                        <property name="subtitle" translatable="yes">Egypt, Assyria, Babylon, Persia, Rome</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child-->
+                  </object>
+                </child>
+
+                <!-- GRUPO 3: Personagens / Atuações (baseado em biblePersonFunction.name) -->
+                <child>
+                  <object class="AdwPreferencesGroup" id="figures_filter_group">
+                    <property name="title" translatable="yes">Characters and Roles</property>
+                    <property name="description" translatable="yes">Filter people by their active role</property>
+
+                    <!--child>
+                      <object class="AdwSwitchRow" id="filter_role_kings">
+                        <property name="title" translatable="yes">Kings and Rulers</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwSwitchRow" id="filter_role_prophets">
+                        <property name="title" translatable="yes">Prophets</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwSwitchRow" id="filter_role_judges">
+                        <property name="title" translatable="yes">Judges and Leaders</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwSwitchRow" id="filter_role_priests">
+                        <property name="title" translatable="yes">Priests and Apostles</property>
+                        <property name="active">True</property>
+                      </object>
+                    </child-->
+                  </object>
+                </child>
+
+                <child>
+                  <object class="AdwPreferencesGroup" id="support_group">
+                    <property name="title" translatable="yes">Support</property>
+
+                    <child>
+                      <object class="AdwButtonRow" id="get_more">
+                        <property name="title" translatable="yes">Get More</property>
+                        <style>
+                          <class name="fill"/>
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+
+                  </object>
+                </child>
+
+              </object>
+            </property>
+          </object>
+        </property>
+
+      </object>
+    </property>
+  </template>
+</interface>

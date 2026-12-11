@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="BibleImportExport" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">Import and Export</property>
+    <property name="default-width">450</property>
+    <property name="default-height">600</property>
+
+    <property name="content">
+      <object class="AdwToolbarView">
+        <!-- BARRA SUPERIOR (Top Bar) -->
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <!-- Título centralizado automático ou widgets de navegação aqui -->
+          </object>
+        </child>
+
+        <child type="top">
+          <!-- Banner de Notificação (Invisível por padrão) -->
+          <object class="AdwBanner" id="notification_banner">
+            <property name="title" translatable="yes">Process successfully completed!</property>
+            <property name="revealed">False</property>
+            <property name="button-label" translatable="yes">Close</property>
+          </object>
+        </child>
+
+        <child type="top">
+          <!-- Barra de Progresso (Invisível/Zerada por padrão) -->
+          <object class="GtkProgressBar" id="progress_bar">
+            <property name="valign">start</property>
+            <property name="visible">True</property>
+            <property name="fraction">0.0</property>
+            <style>
+              <class name="osd"/>
+            </style>
+          </object>
+        </child>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <property name="content">
+          <object class="GtkOverlay" id="main_overlay">
+
+            <!-- O conteúdo base do Overlay agora é o View Stack -->
+            <child>
+              <object class="AdwViewStack" id="view_stack">
+
+                <!-- 1. PÁGINA HOME -->
+                <child>
+                  <object class="AdwViewStackPage" id="page_home">
+                    <property name="name">home</property>
+                    <property name="title" translatable="yes">Home</property>
+                    <property name="icon-name">document-open-recent-symbolic</property>
+                    <property name="child">
+                      <object class="AdwStatusPage">
+                        <property name="icon-name">migration-symbolic</property>
+                        <property name="title" translatable="yes">Select an Operation</property>
+                        <property name="description" translatable="yes">Choose whether you want to import a new Bible or export your data.</property>
+                        <property name="child">
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">12</property>
+                            <property name="halign">center</property>
+                            <child>
+                              <object class="GtkButton" id="btn_go_import">
+                                <property name="label" translatable="yes">Go to Import</property>
+                                <style>
+                                  <class name="suggested-action"/>
+                                  <class name="pill"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkButton" id="btn_go_export">
+                                <property name="label" translatable="yes">Go to Export</property>
+                                <style>
+                                  <class name="pill"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+
+                <!-- 2. PÁGINA DE IMPORTAÇÃO -->
+                <child>
+                  <object class="AdwViewStackPage" id="page_import_stack">
+                    <property name="name">import</property>
+                    <property name="title" translatable="yes">Import</property>
+                    <property name="icon-name">add-symbolic</property>
+                    <property name="child">
+
+                      <!-- Navegador interno da Importação -->
+                      <object class="AdwNavigationView" id="nav_view_import">
+                        <child>
+                          <object class="AdwNavigationPage" id="import_page_main">
+                            <property name="title" translatable="yes">Configure Import</property>
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <child>
+
+                                  <object class="AdwStatusPage">
+                                    <property name="icon-name">import-symbolic</property>
+                                    <property name="title" translatable="yes">Import Options</property>
+                                    <property name="child">
+                                      <object class="GtkBox">
+                                        <property name="orientation">vertical</property>
+                                        <property name="spacing">12</property>
+                                        <property name="halign">center</property>
+
+                                        <child>
+                                          <object class="GtkButton" id="import_btn_start">
+                                            <property name="label" translatable="yes">Start Processing</property>
+                                            <style>
+                                              <class name="suggested-action"/>
+                                              <class name="pill"/>
+                                            </style>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </property>
+                                  </object>
+
+                                </child>
+
+<child>
+  <!-- GtkScrolledWindow garante que a tabela tenha barra de rolagem se crescer muito -->
+  <object class="GtkScrolledWindow">
+    <property name="vexpand">True</property>
+    <property name="hexpand">True</property>
+    <property name="has-frame">True</property>
+
+    <property name="child">
+      <!-- O componente principal da tabela -->
+      <object class="GtkColumnView" id="table_models">
+        <property name="show-column-separators">False</property>
+        <property name="show-row-separators">True</property>
+
+        <!-- COLUNA 1: Selecionar (CheckButton) -->
+        <child>
+          <object class="GtkColumnViewColumn" id="coluna_selecionar">
+            <property name="title" translatable="yes">Select</property>
+          </object>
+        </child>
+
+        <!-- COLUNA 2: Modelo (String / Label) -->
+        <child>
+          <object class="GtkColumnViewColumn">
+            <property name="title" translatable="yes">Model</property>
+            <property name="expand">True</property>
+            <property name="factory">
+              <object class="GtkBuilderListItemFactory">
+                <property name="bytes"><![CDATA[
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtkListItem">
+    <property name="child">
+      <object class="GtkLabel">
+        <property name="xalign">0</property>
+        <binding name="label">
+          <lookup name="modelo" type="ItemModelRow">
+            <lookup name="item">GtkListItem</lookup>
+          </lookup>
+        </binding>
+      </object>
+    </property>
+  </template>
+</interface>
+                ]]></property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <!-- COLUNA 3: Módulo (String / Label) -->
+        <child>
+          <object class="GtkColumnViewColumn">
+            <property name="title" translatable="yes">Module</property>
+            <property name="expand">True</property>
+            <property name="factory">
+              <object class="GtkBuilderListItemFactory">
+                <property name="bytes"><![CDATA[
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtkListItem">
+    <property name="child">
+      <object class="GtkLabel">
+        <property name="xalign">0</property>
+        <property name="ellipsize">start</property>
+        <binding name="label">
+          <lookup name="modulo" type="ItemModelRow">
+            <lookup name="item">GtkListItem</lookup>
+          </lookup>
+        </binding>
+      </object>
+    </property>
+  </template>
+</interface>
+                ]]></property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <!-- COLUNA 4: Status (Texto ou Spinner) -->
+        <child>
+          <object class="GtkColumnViewColumn">
+            <property name="title" translatable="yes">Status</property>
+            <property name="factory">
+              <object class="GtkBuilderListItemFactory">
+                <property name="bytes"><![CDATA[
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtkListItem">
+    <property name="child">
+      <!-- GtkStack permite alternar dinamicamente entre os filhos -->
+      <object class="GtkStack" id="status_stack">
+        <property name="transition-type">crossfade</property>
+        <binding name="visible-child-name">
+          <lookup name="status" type="ItemModelRow">
+            <lookup name="item">GtkListItem</lookup>
+          </lookup>
+        </binding>
+
+        <!-- Estado normal: Mostra o texto do Status -->
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">text</property>
+            <property name="child">
+              <object class="GtkLabel">
+                <property name="xalign">0</property>
+                <binding name="label">
+                  <lookup name="status-text" type="ItemModelRow">
+                    <lookup name="item">GtkListItem</lookup>
+                  </lookup>
+                </binding>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <!-- Estado de Importação: Mostra o Spinner girando -->
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">spinner</property>
+            <property name="child">
+              <object class="GtkBox">
+                <property name="spacing">6</property>
+                <child>
+                  <object class="GtkSpinner">
+                    <property name="spinning">True</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Importing...</property>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+
+      </object>
+    </property>
+  </template>
+</interface>
+                ]]></property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+      </object>
+    </property>
+  </object>
+</child>
+
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+
+                        <child>
+                          <object class="BibleImportFormZefania" id="import_page_form_zefania"></object>
+                        </child>
+
+                      </object>
+
+                    </property>
+                  </object>
+                </child>
+
+                <!-- 3. PÁGINA DE EXPORTAÇÃO -->
+                <child>
+                  <object class="AdwViewStackPage" id="page_export_stack">
+                    <property name="name">export</property>
+                    <property name="title" translatable="yes">Export</property>
+                    <property name="icon-name">document-send-symbolic</property>
+                    <property name="child">
+
+                      <!-- Navegador interno da Exportação -->
+                      <object class="AdwNavigationView" id="nav_view_export">
+                        <child>
+                          <object class="AdwNavigationPage" id="export_page_main">
+                            <property name="title" translatable="yes">Configure Export</property>
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <child>
+                                  <object class="AdwStatusPage">
+                                    <property name="icon-name">folder-download-symbolic</property>
+                                    <property name="title" translatable="yes">Export Options</property>
+                                    <property name="child">
+                                      <object class="GtkBox">
+                                        <property name="orientation">vertical</property>
+                                        <property name="spacing">12</property>
+                                        <property name="halign">center</property>
+                                        <child>
+                                          <object class="GtkButton" id="export_btn_start">
+                                            <property name="label" translatable="yes">Export Data</property>
+                                            <style>
+                                              <class name="suggested-action"/>
+                                              <class name="pill"/>
+                                            </style>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+
+<child>
+  <!-- GtkScrolledWindow garante que a tabela tenha barra de rolagem se crescer muito -->
+  <object class="GtkScrolledWindow">
+    <property name="vexpand">True</property>
+    <property name="hexpand">True</property>
+    <property name="has-frame">True</property>
+
+    <property name="child">
+      <!-- O componente principal da tabela -->
+      <object class="GtkColumnView" id="export_table_models">
+        <property name="show-column-separators">False</property>
+        <property name="show-row-separators">True</property>
+
+        <!-- COLUNA 1: Selecionar (CheckButton) -->
+        <child>
+          <object class="GtkColumnViewColumn" id="export_coluna_selecionar">
+            <property name="title" translatable="yes">Select</property>
+          </object>
+        </child>
+
+        <!-- COLUNA 2: Modelo (String / Label) -->
+        <child>
+          <object class="GtkColumnViewColumn">
+            <property name="title" translatable="yes">Model</property>
+            <property name="expand">True</property>
+            <property name="factory">
+              <object class="GtkBuilderListItemFactory">
+                <property name="bytes"><![CDATA[
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtkListItem">
+    <property name="child">
+      <object class="GtkLabel">
+        <property name="xalign">0</property>
+        <binding name="label">
+          <lookup name="modelo" type="ItemModelRow">
+            <lookup name="item">GtkListItem</lookup>
+          </lookup>
+        </binding>
+      </object>
+    </property>
+  </template>
+</interface>
+                ]]></property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <!-- COLUNA 3: Módulo (String / Label) -->
+        <child>
+          <object class="GtkColumnViewColumn">
+            <property name="title" translatable="yes">Module</property>
+            <property name="expand">True</property>
+            <property name="factory">
+              <object class="GtkBuilderListItemFactory">
+                <property name="bytes"><![CDATA[
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtkListItem">
+    <property name="child">
+      <object class="GtkLabel">
+        <property name="xalign">0</property>
+        <binding name="label">
+          <lookup name="modulo" type="ItemModelRow">
+            <lookup name="item">GtkListItem</lookup>
+          </lookup>
+        </binding>
+      </object>
+    </property>
+  </template>
+</interface>
+                ]]></property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <!-- COLUNA 4: Status (Texto ou Spinner) -->
+        <child>
+          <object class="GtkColumnViewColumn">
+            <property name="title" translatable="yes">Status</property>
+            <property name="factory">
+              <object class="GtkBuilderListItemFactory">
+                <property name="bytes"><![CDATA[
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="GtkListItem">
+    <property name="child">
+      <!-- GtkStack permite alternar dinamicamente entre os filhos -->
+      <object class="GtkStack" id="status_stack">
+        <property name="transition-type">crossfade</property>
+        <binding name="visible-child-name">
+          <lookup name="status" type="ItemModelRow">
+            <lookup name="item">GtkListItem</lookup>
+          </lookup>
+        </binding>
+
+        <!-- Estado normal: Mostra o texto do Status -->
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">text</property>
+            <property name="child">
+              <object class="GtkLabel">
+                <property name="xalign">0</property>
+                <binding name="label">
+                  <lookup name="status-text" type="ItemModelRow">
+                    <lookup name="item">GtkListItem</lookup>
+                  </lookup>
+                </binding>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <!-- Estado de Importação: Mostra o Spinner girando -->
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">spinner</property>
+            <property name="child">
+              <object class="GtkBox">
+                <property name="spacing">6</property>
+                <child>
+                  <object class="GtkSpinner">
+                    <property name="spinning">True</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Exporting...</property>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+
+      </object>
+    </property>
+  </template>
+</interface>
+                ]]></property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+      </object>
+    </property>
+  </object>
+</child>
+
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+
+                    </property>
+                  </object>
+                </child>
+
+              </object>
+            </child>
+
+            <!-- Spinner Invisível (Mantido na raiz do Overlay global) -->
+            <child type="overlay">
+              <object class="GtkSpinner" id="loading_spinner">
+                <property name="halign">center</property>
+                <property name="valign">center</property>
+                <property name="spinning">False</property>
+                <property name="sensitive">False</property>
+                <property name="width-request">40</property>
+                <property name="height-request">40</property>
+              </object>
+            </child>
+
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

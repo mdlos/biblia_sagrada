@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/"
+	  type="topic" style="task"
+      id="introduction">
+
+  <info>
+    <link type="guide" xref="index#features"/>
+    <desc>How to start using the app.</desc>
+  </info>
+
+  <title>1. Introduction</title>
+
+  <p>This application was developed in C and Libadwaita for reading sacred texts.</p>
+
+  <steps>
+    <item><p>Open the application.</p></item>
+    <item><p>Use the bottom bar and look for the search tab to find a book or verse.</p></item>
+  </steps>
+</page>

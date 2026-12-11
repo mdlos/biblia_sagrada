@@ -1,0 +1,15 @@
+build/
+build-pkg/
+build-dist/
+build-check/
+pkg/
+dist/
+*.pkg.tar.zst
+*.deb
+*.tar.xz
+*.o
+*.a
+*.so
+*.so.*
+__pycache__/
+.DS_Store

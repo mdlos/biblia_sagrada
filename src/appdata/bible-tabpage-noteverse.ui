@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <template class="BibleTabPageNoteVerse" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <property name="hexpand">True</property>
+    <property name="vexpand">True</property>
+    <property name="spacing">6</property>
+
+    <!-- Barra de Ferramentas / Navegação Superior -->
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">12</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <property name="margin-top">6</property>
+
+        <child>
+          <object class="GtkButton" id="btn_prev">
+            <property name="hexpand">True</property>
+            <property name="child">
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">← Previous Verse</property>
+                <!-- Ativa a quebra automática de linha -->
+                <property name="wrap">True</property>
+                <!-- Alinhamento do texto horizontal (Centro) -->
+                <property name="justify">center</property>
+                <!-- Alinhamento do widget dentro do botão (Centro) -->
+                <property name="halign">center</property>
+                <property name="valign">center</property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="btn_next">
+            <property name="hexpand">True</property>
+            <property name="child">
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Next Verse →</property>
+                <!-- Ativa a quebra automática de linha -->
+                <property name="wrap">True</property>
+                <!-- Alinhamento do texto horizontal (Centro) -->
+                <property name="justify">center</property>
+                <!-- Alinhamento do widget dentro do botão (Centro) -->
+                <property name="halign">center</property>
+                <property name="valign">center</property>
+              </object>
+            </property>
+          </object>
+        </child>
+
+      </object>
+    </child>
+
+    <!-- Área de Texto com Rolagem -->
+    <child>
+      <object class="GtkTextView" id="verse_text">
+        <property name="hexpand">True</property>
+        <property name="vexpand">True</property>
+        <property name="editable">False</property>
+        <property name="cursor-visible">False</property>
+        <property name="wrap-mode">word</property>
+        <property name="monospace">true</property>
+        <property name="justification">fill</property>
+        <property name="height-request">50</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+      </object>
+    </child>
+  </template>
+</interface>

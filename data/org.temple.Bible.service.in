@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.temple.Bible
+Exec=@bindir@/bible --gapplication-service

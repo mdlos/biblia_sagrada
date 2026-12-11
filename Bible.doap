@@ -1,0 +1,41 @@
+<Project xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:foaf="http://xmlns.com/foaf/0.1/"
+         xmlns:gnome="http://api.gnome.org/doap-extensions#"
+         xmlns="http://usefulinc.com/ns/doap#">
+
+  <name xml:lang="en">Holy Bible</name>
+  <name xml:lang="pt-BR">Bíblia Sagrada</name>
+  <shortdesc xml:lang="en">Bible is an app designed to assist with reading the Bible</shortdesc>
+  <shortdesc xml:lang="pt-BR">Bíblia é uma aplicativo focado para Auxiliar na leitura da Bíblia</shortdesc>
+
+  <homepage rdf:resource="https://teofanesp12.gitlab.io/bible/home" />
+  <download-page rdf:resource="https://gitlab.com/teofanesp12/bible/" />
+  <bug-database rdf:resource="https://gitlab.com/teofanesp12/bible/issues/" />
+  <support-forum rdf:resource="https://gitlab.com/teofanesp12/bible/-/wikis/home" />
+
+  <programming-language>C</programming-language>
+  <programming-language>Python</programming-language>
+
+  <description xml:lang="en">
+    Bible is an app designed to assist with reading the Bible.
+    This system is an application designed to provide easy access for looking up verses and managing bookmarks within the Bible; it also allows users to read and write comments for later reflection.
+    Features included in this app:
+    - Bible in multiple languages;
+    - Verse lookup;
+    - Verse lookup via the GNOME Shell;
+    - Bookmarks and comments (download comments from other public authors);
+    - Verse sharing;
+    - Notifications ("Daily Bread") (when enabled);
+    - Bible reader and dramatized Bible;
+    - Devotionals and promises;
+  </description>
+
+  <maintainer>
+    <foaf:Person>
+      <foaf:name>Teofanes Paz</foaf:name>
+      <foaf:mbox rdf:resource="mailto:teofanesp12@gnome.org" />
+      <gnome:userid>teofanesp12</gnome:userid>
+    </foaf:Person>
+  </maintainer>
+</Project>

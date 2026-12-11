@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page  xmlns="http://projectmallard.org/1.0/"
+       xmlns:its="http://www.w3.org/2005/11/its"
+       type="guide"
+       style="task" id="index">
+
+  <info>
+    <title type="link" role="trail">Holy Bible - Help</title>
+    <title type="text">Holy Bible - Help</title>
+    <revision pkgversion="0.1" date="2026-09-30" status="stub"/>
+    <credit type="author">
+      <name>Teofanes Paz</name>
+      <email>teofanesp12@gmail.com</email>
+    </credit>
+    <credit type="editor">
+      <name>Teofanes Paz</name>
+      <email>teofanesp12@gmail.com</email>
+    </credit>
+    <license>
+      <p>LGPL v3.0</p>
+    </license>
+  </info>
+
+  <title><media type="image" width="48px" height="48px" its:translate="yes"
+    src="figures/org.temple.Bible.svg" /> Holy Bible Application Help</title>
+
+  <p>Welcome to the documentation for the <app>Bible</app> app. Choose one of the topics below to get started.</p>
+
+  <section id="features" style="2column">
+    <title>Key Features</title>
+  </section>
+
+  <section id="ie" style="2column">
+    <title>Import &amp; Export</title>
+  </section>
+  <section id="tips" style="2column">
+    <title>Useful tips</title>
+  </section>
+
+</page>

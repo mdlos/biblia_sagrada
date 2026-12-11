@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  <template class="BibleCard" parent="AdwBin">
+    <property name="child">
+
+<object class="GtkBox">
+  <property name="orientation">vertical</property>
+  <property name="margin-end">5</property>
+  <property name="margin-start">5</property>
+  <style>
+    <class name="card"/>
+  </style>
+
+  <child>
+    <object class="GtkLabel" id="text_card">
+      <property name="margin-start">30</property>
+      <property name="margin-end">30</property>
+      <property name="margin-bottom">15</property>
+      <property name="margin-top">15</property>
+      <property name="label"></property>
+      <property name="wrap">true</property>
+      <property name="justify">center</property>
+      <style>
+        <class name="card-text"/>
+      </style>
+    </object>
+  </child>
+
+  <child>
+    <object class="GtkBox">
+      <property name="orientation">vertical</property>
+      <property name="margin-start">10</property>
+      <property name="margin-end">10</property>
+      <property name="margin-bottom">15</property>
+      <child>
+        <object class="GtkSeparator"></object>
+      </child>
+    </object>
+  </child>
+
+  <child>
+    <object class="GtkBox">
+      <property name="orientation">horizontal</property>
+      <property name="margin-bottom">15</property>
+      <property name="margin-start">10</property>
+      <child>
+        <object class="AdwWrapBox" id="wrap_box">
+          <property name="halign">start</property>
+          <property name="line-spacing">6</property>
+          <property name="child-spacing">6</property>
+          <child>
+            <object class="GtkButton" id="add_btn">
+              <property name="icon-name">list-add-symbolic</property>
+              <property name="action-name">bible.card-add-tag</property>
+              <style>
+                <class name="flat"/>
+                <class name="circular"/>
+              </style>
+            </object>
+          </child>
+        </object>
+      </child>
+      <child>
+        <object class="GtkBox">
+          <property name="orientation">horizontal</property>
+          <property name="halign">end</property>
+          <property name="hexpand">true</property>
+          <property name="valign">center</property>
+          <property name="margin-end">15</property>
+          <child>
+            <object class="GtkLabel" id="title_card">
+              <property name="label"></property>
+              <property name="margin-end">15</property>
+              <property name="selectable">true</property>
+              <style>
+                <class name="monospace"/>
+              </style>
+            </object>
+          </child>
+          <!-- botão de comentários -->
+          <child>
+            <object class="GtkButton" id="btn_comment">
+              <property name="halign">end</property>
+              <property name="icon-name">chat-bubble-text-symbolic</property>
+              <property name="tooltip-text" translatable="yes">Notes</property>
+              <property name="action-name">bible.card-open-notes</property>
+              <style>
+                <class name="view"/>
+                <class name="frame"/>
+                <class name="circular"/>
+              </style>
+            </object>
+          </child>
+          <child>
+            <object class="GtkButton" id="btn_reload">
+              <property name="halign">end</property>
+              <property name="icon-name">view-refresh-symbolic</property>
+              <property name="tooltip-text" translatable="yes">Refresh</property>
+              <property name="action-name">bible.card-refresh</property>
+              <style>
+                <class name="view"/>
+                <class name="frame"/>
+                <class name="circular"/>
+              </style>
+            </object>
+          </child>
+          <child>
+            <object class="GtkButton" id="btn_open">
+              <property name="halign">end</property>
+              <property name="icon-name">go-next-symbolic</property>
+              <property name="tooltip-text" translatable="yes">Open</property>
+              <property name="action-name">bible.card-open</property>
+              <style>
+                <class name="view"/>
+                <class name="frame"/>
+                <class name="circular"/>
+              </style>
+            </object>
+          </child>
+        </object>
+      </child>
+    </object>
+  </child>
+
+</object>
+
+    </property>
+  </template>
+</interface>

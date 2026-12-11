@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-bible">
+    <comment>Bible Study File</comment>
+    <!--generic-icon name="application-x-bible"/-->
+    <icon name="org.temple.Bible.mime"/>
+    <glob pattern="*.bible"/>
+  </mime-type>
+</mime-info>

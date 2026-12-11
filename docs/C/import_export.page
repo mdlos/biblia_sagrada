@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      style="task" id="import_export">
+
+  <info>
+    <link type="guide" xref="index#ie"/>
+    <title type="link" role="trail">Import &amp; Export</title>
+    <title type="text">Data Backup Guide (Import &amp; Export)</title>
+    <revision pkgversion="0.1" date="2026-11-05" status="draft"/>
+    <credit type="author">
+      <name>Teofanes Paz</name>
+      <email>teofanesp12@gmail.com</email>
+    </credit>
+    <license>
+      <p>LGPL v3.0</p>
+    </license>
+  </info>
+
+  <title>Data Backup Guide (Import &amp; Export)</title>
+  <p>This guide explains how to use the backup system in the <app>Holy Bible App</app> to export your application data or import external content, including audiobooks, custom annotations, and application databases.</p>
+
+  <section id="structure">
+    <title>📂 Backup File Structure (.zip)</title>
+    <p>Whenever you generate or prepare a backup compressed archive (<file>.zip</file>) for the application, it <em>must</em> strictly adhere to the following directory tree structure. The internal parsing engine reads from these exact relative paths to map audio tracks and database tables correctly:</p>
+
+    <code>
+.
+├── audiobook/               # Media repository folder
+│   └── pt_BR/               # Language/Locale code
+│       ├── 1/               # Book Nr (e.g., 1 for Genesis)
+│       │   ├── Gênesis 01.mp3
+│       │   ├── Gênesis 02.mp3
+│       │   └── Gênesis 03.mp3
+│       ├── 2/
+│       └── ...
+├── models/                  # Database CSV files folder
+│   ├── AuthorNote.csv
+│   ├── Book.csv
+│   ├── Medal.csv
+│   ├── Note.csv
+│   ├── Option.csv
+│   ├── Promises.csv
+│   ├── Question.csv
+│   ├── Refs.csv
+│   ├── Version.csv
+│   └── Verse.csv
+├── schemas/                 # Zefania XML files folder
+│   ├── zefania-pt.xml
+│   ├── zefania-es.xml
+│   ├── zefania-en.xml
+│   └── ...
+└── static/                  # Static media asset folder
+    ├── logo.png
+    └── img.svg
+    └── ...
+    </code>
+
+    <list>
+      <item>
+        <p><file>audiobook/</file>: Contains language-specific audio subdirectories (e.g., <file>pt_BR</file>). Inside the language folder, audiobooks are cataloged by numerical book identifiers containing the respective <file>.mp3</file> tracks.</p>
+      </item>
+      <item>
+        <p><file>models/</file>: Contains the internal application structural data exported as tabular <file>.csv</file> configurations using strict relational mapping schemas.</p>
+      </item>
+      <item>
+        <p><file>schemas/</file>: Contains the application's internal structural data, exported as configurations in Zefania <file>.xml</file> format and utilizing rigorous relational mapping schemas.</p>
+      </item>
+      <item>
+        <p><file>static/</file>: Houses external graphical visual badges, icons, and vector images referenced by the database models (especially by the Quiz framework).</p>
+      </item>
+    </list>
+  </section>
+
+  <section id="reference">
+    <title>📊 Database Models Reference Table</title>
+    <p>Below is the description of each generated file inside the backup directory layout, mapping them directly to their application components and modules:</p>
+
+    <table frame="all" rules="rows cols">
+      <thead>
+        <tr>
+          <td><p>File / Folder Name</p></td>
+          <td><p>Module</p></td>
+          <td><p>Description</p></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><p><file>models/Version.csv</file></p></td>
+          <td><p>Bible</p></td>
+          <td><p>Stores metadata for different translations and Bible versions (e.g., KJV, WEB).</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Book.csv</file></p></td>
+          <td><p>Bible</p></td>
+          <td><p>Contains information about the books of the Bible (names, testaments, division).</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Refs.csv</file></p></td>
+          <td><p>Bible</p></td>
+          <td><p>Mapping table for cross-references between different verses and passages.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Verse.csv</file></p></td>
+          <td><p>Bible</p></td>
+          <td><p>Stores the actual text of every verse linked to its respective book and chapter.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Promises.csv</file></p></td>
+          <td><p>Bible</p></td>
+          <td><p>Highlighted verses filtered by specific thematic promises for devotional reading.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/AuthorNote.csv</file></p></td>
+          <td><p>Bible</p></td>
+          <td><p>Formal theological commentaries, historical references, and authors' annotations.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Note.csv</file></p></td>
+          <td><p>Bible</p></td>
+          <td><p>Personal user reflections, study insights from friends, and notes for future meditation.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Medal.csv</file></p></td>
+          <td><p>Quiz</p></td>
+          <td><p>Tracks gamification data, user achievements, score history, and unlocked medals.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Question.csv</file></p></td>
+          <td><p>Quiz</p></td>
+          <td><p>Stores trivial or deep-study questions used across custom biblical quiz modules.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>models/Option.csv</file></p></td>
+          <td><p>Quiz</p></td>
+          <td><p>Contains multiple-choice answers mapped to each question, identifying the correct one.</p></td>
+        </tr>
+        <tr>
+          <td><p><file>audiobook/</file></p></td>
+          <td><p>Audio</p></td>
+          <td><p>Dynamic directory structure mapping language codes and book IDs to <file>.mp3</file> narration tracks.</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="interface">
+    <title>⚙️ How to Use the Interface</title>
+    <p>The data management tools are located natively within the <gui>Advanced Settings</gui> menu of the graphical user interface.</p>
+
+    <steps>
+      <item><p>Open the <app>Holy Bible</app> application.</p></item>
+      <item><p>Click on the gear icon labeled <gui>Advanced</gui> in the top right corner of the navigation bar window.</p></item>
+      <item><p>In the panel that appears, look for the <gui>Import Data</gui> and <gui>Export Data</gui> sections.</p></item>
+    </steps>
+
+    <!--media type="image" src="https://gitlab.com/teofanesp12/bible/-/raw/master/docs/import_export/ie_gui.png">
+      <p>Bible Advanced Settings Interface</p>
+    </media-->
+
+    <subsection id="exporting">
+      <title>📤 Exporting Your Data</title>
+      <p>To save your current progress, downloaded audio tracks, and quiz records into an external backup package:</p>
+      <steps>
+        <item><p>Locate the <gui>Export Data</gui> section under the Advanced settings panel.</p></item>
+        <item><p>Click on the green <gui>Export</gui> button.</p></item>
+        <item><p>Choose a destination folder and filename on your device storage when prompted.</p></item>
+      </steps>
+      <note style="info">
+        <p>The system will bundle all localized database models, static assets, and active <file>audiobook/</file> contents into a compressed <file>.zip</file> package.</p>
+      </note>
+    </subsection>
+
+    <subsection id="importing">
+      <title>📥 Importing External Data</title>
+      <p>To load an existing backup configuration or inject a structured dataset (e.g., new Bible versions or custom audiobook narratives):</p>
+      <steps>
+        <item><p>Ensure your external <file>.zip</file> archive exactly mirrors the structure specified in the <link xref="#structure">Backup File Structure</link> section. Missing parent directories like <file>models/</file> or improperly mapped file extensions will cause the processor to skip entries.</p></item>
+        <item><p>Go to the **Import Data** section under the Advanced settings panel.</p></item>
+        <item><p>Click on the green <gui>Import</gui> button and open the <gui>Import Settings</gui>.</p></item>
+        <item><p>Select the <file>.zip</file> backup package from your file storage explorer.</p></item>
+      </steps>
+      <note style="warning">
+        <p>The application will securely process and clean the local staging cache, expand the assets to their native configuration pathways (<file>user_data_dir/bible/</file>), and update the internal database schemas seamlessly.</p>
+      </note>
+    </subsection>
+  </section>
+
+  <section id="recommendations">
+    <title>📌 Technical Recommendations</title>
+    <p>When editing, generating, or translating data models manually inside the <file>.csv</file> files, ensure you follow these strict formatting guidelines to prevent pipeline truncation or engine parsing errors:</p>
+    <list>
+      <item><p><strong>Delimiter:</strong> Always use standard comma separators (<code>,</code>) for all tabular structures.</p></item>
+      <item><p><strong>Date Mappings:</strong> Any database fields handling times, metrics, or record histories must strictly use the ISO standard format: <code>%Y-%m-%d</code> (e.g., <code>2026-09-26</code>).</p></item>
+      <item><p><strong>Encoding:</strong> All text vectors inside files like <file>Verse.csv</file> or <file>AuthorNote.csv</file> must be explicitly saved using <strong>UTF-8</strong> to preserve special multi-language accents and symbols.</p></item>
+    </list>
+  </section>
+
+</page>

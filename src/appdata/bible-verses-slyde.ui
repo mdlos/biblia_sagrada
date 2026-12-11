@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  <template class="BibleVersesSlyde" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <property name="hexpand">true</property>
+    <child>
+      <object class="GtkOverlay">
+        <child type="overlay">
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="margin-top">5</property>
+            <property name="margin-end">10</property>
+            <property name="margin-start">10</property>
+            <property name="spacing">10</property>
+            <property name="halign">fill</property>
+            <property name="valign">start</property>
+            <property name="hexpand">true</property>
+            <style>
+              <class name="toolbar"/>
+              <class name="osd"/>
+            </style>
+            <child>
+              <object class="GtkButton" id="btn_prev">
+                <property name="halign">start</property>
+                <property name="icon-name">go-previous-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Previous</property>
+                <style>
+                  <class name="frame"/>
+                  <class name="circular"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel" id="label_title">
+                <property name="label"></property>
+                <property name="ellipsize">middle</property>
+                <property name="hexpand">true</property>
+                <style>
+                  <class name="title-1"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="btn_next">
+                <property name="halign">end</property>
+                <property name="icon-name">go-next-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Next</property>
+                <style>
+                  <class name="frame"/>
+                  <class name="circular"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- NOVA TOOLBAR INFERIOR DIREITA (Controles de Zoom) -->
+        <child type="overlay">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">8</property>
+            <property name="halign">end</property>
+            <property name="valign">end</property>
+            <property name="margin-bottom">125</property>
+            <property name="margin-end">15</property>
+
+            <!-- Grupo de Botões de Zoom -->
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="halign">end</property>
+                <style>
+                  <class name="linked"/> <!-- Junta os botões visualmente -->
+                </style>
+                <child>
+                  <object class="GtkButton" id="btn_zoom_out">
+                    <property name="icon-name">zoom-out-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Zoom Out</property>
+                    <style>
+                      <class name="view"/>
+                      <class name="frame"/>
+                      <class name="circular"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="btn_zoom_normal">
+                    <property name="icon-name">zoom-fit-best-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Initial Size</property>
+                    <style>
+                      <class name="view"/>
+                      <class name="frame"/>
+                      <class name="circular"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="btn_zoom_in">
+                    <property name="icon-name">zoom-in-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Zoom In</property>
+                    <style>
+                      <class name="view"/>
+                      <class name="frame"/>
+                      <class name="circular"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+          </object>
+        </child>
+
+        <!-- NOVA TOOLBAR INFERIOR DIREITA (Controles de Editor) -->
+        <child type="overlay">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="spacing">8</property>
+            <property name="halign">end</property>
+            <property name="valign">end</property>
+            <property name="margin-bottom">75</property>
+            <property name="margin-end">15</property>
+
+            <!-- Separador Visual Separando Zoom e Ferramentas -->
+            <child>
+              <object class="GtkSeparator">
+                <property name="orientation">vertical</property>
+              </object>
+            </child>
+
+            <!-- Grupo de Edição Expansível -->
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">4</property>
+                <style>
+                  <class name="view"/>
+                  <class name="card"/>
+                </style>
+
+                <!-- O Revealer encapsula a caixa de ferramentas -->
+                <child>
+                  <object class="GtkRevealer" id="revealer_edit_tools">
+                    <property name="transition-type">slide-left</property> <!-- Desliza da direita para a esquerda -->
+                    <property name="transition-duration">250</property> <!-- Tempo em milissegundos -->
+                    <child>
+                      <object class="GtkBox" id="box_edit_tools">
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">4</property>
+                        <child>
+                          <!-- ESTE É O BOTÃO ONDE O POPOVER VAI SE PRENDER -->
+                          <object class="GtkButton" id="btn_tool_highlight">
+                            <property name="icon-name">marker-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Highlighter</property>
+                            <style>
+                              <class name="flat"/>
+                              <class name="tool-button"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="btn_tool_erase">
+                            <property name="icon-name">eraser4-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Remove Text highlighting</property>
+                            <style>
+                              <class name="flat"/>
+                              <class name="tool-button"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="btn_tool_select">
+                            <property name="icon-name">text-insert-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Text Selection</property>
+                            <style>
+                              <class name="flat"/>
+                              <class name="tool-button"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="btn_tool_drag">
+                            <property name="icon-name">input-mouse-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Scrolled Screen</property>
+                            <style>
+                              <class name="flat"/>
+                              <class name="tool-button"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <!-- Botão Mestre de Lápis / Fechar (X) -->
+                <child>
+                  <object class="GtkButton" id="btn_toggle_edit">
+                    <property name="icon-name">document-edit-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Edit</property>
+                    <style>
+                      <class name="circular"/>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+          </object>
+        </child>
+
+        <!-- ÁREA DE TEXTO PRINCIPAL (Seu código original) -->
+        <child>
+          <object class="GtkScrolledWindow" id="scrolled_window">
+            <property name="vexpand">true</property>
+            <child>
+              <object class="AdwClampScrollable" id="verse_clamp">
+                <property name="vexpand">true</property>
+                <child>
+                  <object class="GtkTextView" id="verse_text">
+                    <property name="editable">false</property>
+                    <property name='bottom-margin'>70</property>
+                    <property name='top-margin'>70</property>
+                    <property name='margin-start'>10</property>
+                    <property name='margin-end'>10</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+      </object>
+    </child>
+  </template>
+</interface>

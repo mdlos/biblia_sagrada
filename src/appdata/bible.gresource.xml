@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/temple/Bible">
+    <file preprocess="xml-stripblanks">bible-card.ui</file>
+    <file preprocess="xml-stripblanks">bible-verses-slyde.ui</file>
+    <file preprocess="xml-stripblanks">bible-audio-book.ui</file>
+    <file preprocess="xml-stripblanks">bible-search.ui</file>
+    <file preprocess="xml-stripblanks">bible-history.ui</file>
+    <file preprocess="xml-stripblanks">bible-window.ui</file>
+    <file preprocess="xml-stripblanks">bible-tabpage-noteverse.ui</file>
+    <file preprocess="xml-stripblanks">bible-expander-note.ui</file>
+    <file preprocess="xml-stripblanks">bible-dialog-notes.ui</file>
+    <file preprocess="xml-stripblanks">bible-dialog-tags.ui</file>
+    <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
+    <file preprocess="xml-stripblanks">bible-preferences.ui</file>
+    <file preprocess="xml-stripblanks">bible-author-form.ui</file>
+    <file preprocess="xml-stripblanks">bible-import-export.ui</file>
+    <file preprocess="xml-stripblanks">bible-import-page-form-zefania.ui</file>
+  </gresource>
+  <gresource prefix="/org/temple/Bible/themes/images">
+    <file alias="preview-system.svg" preprocess="xml-stripblanks">images/preview-system.svg</file>
+    <file alias="preview-light.svg" preprocess="xml-stripblanks">images/preview-light.svg</file>
+    <file alias="preview-dark.svg" preprocess="xml-stripblanks">images/preview-dark.svg</file>
+  </gresource>
+  <gresource prefix="/org/temple/Bible/icons/scalable/apps">
+    <file alias="chat-bubble-text-symbolic.svg" preprocess="xml-stripblanks">icons/chat-bubble-text-symbolic.svg</file>
+    <file alias="document-edit-symbolic.svg" preprocess="xml-stripblanks">icons/document-edit-symbolic.svg</file>
+    <file alias="marker-symbolic.svg" preprocess="xml-stripblanks">icons/marker-symbolic.svg</file>
+    <file alias="eraser-symbolic.svg" preprocess="xml-stripblanks">icons/eraser-symbolic.svg</file>
+    <file alias="eraser4-symbolic.svg" preprocess="xml-stripblanks">icons/eraser4-symbolic.svg</file>
+    <file alias="pencil-symbolic.svg" preprocess="xml-stripblanks">icons/pencil-symbolic.svg</file>
+    <file alias="text-insert-symbolic.svg" preprocess="xml-stripblanks">icons/text-insert-symbolic.svg</file>
+    <file alias="accessories-dictionary-symbolic.svg" preprocess="xml-stripblanks">icons/accessories-dictionary-symbolic.svg</file>
+    <file alias="audio-x-generic-symbolic.svg" preprocess="xml-stripblanks">icons/audio-x-generic-symbolic.svg</file>
+    <file alias="emblem-shared-symbolic.svg" preprocess="xml-stripblanks">icons/emblem-shared-symbolic.svg</file>
+    <file alias="zoom-fit-best-symbolic.svg" preprocess="xml-stripblanks">icons/zoom-fit-best-symbolic.svg</file>
+    <file alias="media-skip-forward-symbolic.svg" preprocess="xml-stripblanks">icons/media-skip-forward-symbolic.svg</file>
+    <file alias="media-skip-backward-symbolic.svg" preprocess="xml-stripblanks">icons/media-skip-backward-symbolic.svg</file>
+    <file alias="help-link-symbolic.svg" preprocess="xml-stripblanks">icons/help-link-symbolic.svg</file>
+    <file alias="preferences-system-symbolic.svg" preprocess="xml-stripblanks">icons/preferences-system-symbolic.svg</file>
+    <file alias="format-justify-center-symbolic.svg" preprocess="xml-stripblanks">icons/format-justify-center-symbolic.svg</file>
+    <file alias="format-justify-fill-symbolic.svg" preprocess="xml-stripblanks">icons/format-justify-fill-symbolic.svg</file>
+    <file alias="format-justify-left-symbolic.svg" preprocess="xml-stripblanks">icons/format-justify-left-symbolic.svg</file>
+    <file alias="format-justify-right-symbolic.svg" preprocess="xml-stripblanks">icons/format-justify-right-symbolic.svg</file>
+    <file alias="user-home-symbolic.svg" preprocess="xml-stripblanks">icons/user-home-symbolic.svg</file>
+    <file alias="newspaper-symbolic.svg" preprocess="xml-stripblanks">icons/newspaper-symbolic.svg</file>
+    <file alias="system-switch-user-symbolic.svg" preprocess="xml-stripblanks">icons/system-switch-user-symbolic.svg</file>
+    <file alias="skip-backwards-10-symbolic.svg" preprocess="xml-stripblanks">icons/skip-backwards-10-symbolic.svg</file>
+    <file alias="migration-symbolic.svg" preprocess="xml-stripblanks">icons/migration-symbolic.svg</file>
+    <file alias="import-symbolic.svg" preprocess="xml-stripblanks">icons/import-symbolic.svg</file>
+    <file alias="preferences-desktop-theme-symbolic.svg" preprocess="xml-stripblanks">icons/preferences-desktop-theme-symbolic.svg</file>
+    <file alias="navigation-world-symbolic.svg" preprocess="xml-stripblanks">icons/navigation-world-symbolic.svg</file>
+    <file alias="timeline-chart-gantt-symbolic.svg" preprocess="xml-stripblanks">icons/timeline-chart-gantt-symbolic.svg</file>
+    <file alias="filter-symbolic.svg" preprocess="xml-stripblanks">icons/filter-symbolic.svg</file>
+  </gresource>
+</gresources>

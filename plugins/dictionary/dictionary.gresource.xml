@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/temple/Bible/plugins/dictionary">
+    <file preprocess="xml-stripblanks">dictionary-window.ui</file>
+  </gresource>
+</gresources>

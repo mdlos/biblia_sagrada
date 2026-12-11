@@ -1,0 +1,51 @@
+/* style.css */
+
+
+/* Cor para Mensagens de Erro (Vermelho) */
+.banner-error,
+.banner-error > widget,
+.banner-error > revealer > widget {
+    background-color: #e63946;
+    color: #ffffff;
+}
+
+
+/* Cor para Mensagens de Informação/Sucesso (Verde ou Azul) */
+.banner-info,
+.banner-info > widget,
+.banner-info > revealer > widget {
+    background-color: #2a9d8f;
+    color: #ffffff;
+}
+
+/* Cor para Mensagens de Alerta/Aviso (Amarelo/Laranja) */
+.banner-warning,
+.banner-warning > widget,
+.banner-warning > revealer > widget {
+    background-color: #f4a261;
+    color: #1d1d1d;
+}
+
+/* Remove o fundo cinza padrão do botão para destacar o preview.svg */
+button.custom-theme-btn {
+  background-image: none;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 6px;
+  transition: all 200ms ease;
+}
+
+/* Quando estiver selecionado (:checked), adiciona a borda verde */
+button.custom-theme-btn:checked {
+  outline: 2px solid @accent_color; /* Verde padrão do ecossistema GNOME */
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Efeito sutil de hover ao passar o mouse */
+button.custom-theme-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+

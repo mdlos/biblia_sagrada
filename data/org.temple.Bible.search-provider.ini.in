@@ -1,0 +1,6 @@
+[Shell Search Provider]
+Icon=org.temple.Bible
+DesktopId=@appid@.desktop
+BusName=@appid@
+ObjectPath=/org/temple/Bible/SearchProvider
+Version=2

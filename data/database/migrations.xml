@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<migrations>
+  <migration version="0.1.4">
+    <sql>ALTER TABLE "bibleAuthorNote" ADD COLUMN "email" TEXT;</sql>
+  </migration>
+  <migration version="0.1.5">
+    <sql>ALTER TABLE "bibleVersion" ADD COLUMN "oars" INTEGER;</sql>
+    <sql>
+<![CDATA[
+CREATE TABLE "quizPunctuation" (
+  "id"	INTEGER NOT NULL,
+  "user_code"	TEXT NOT NULL,
+  "medal_code"	TEXT NOT NULL,
+  "value"	INTEGER,
+  PRIMARY KEY("id" AUTOINCREMENT)
+);
+]]>
+    </sql>
+  </migration>
+
+  <migration version="0.1.9">
+    <sql>DROP TABLE IF EXISTS "bibleTag";</sql>
+    <sql>
+<![CDATA[
+CREATE TABLE "bibleTag" (
+	"id"	INTEGER NOT NULL,
+	"text"	TEXT NOT NULL,
+	"locale"	TEXT NOT NULL,
+	PRIMARY KEY("id" AUTOINCREMENT)
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+CREATE TABLE "m2m_promises_tags" (
+	"id"	INTEGER NOT NULL,
+	"promise_id"	INTEGER NOT NULL,
+	"tag_id"	INTEGER NOT NULL,
+	PRIMARY KEY("id" AUTOINCREMENT),
+	FOREIGN KEY("promise_id") REFERENCES "biblePromises"("id") ON DELETE CASCADE,
+	FOREIGN KEY("tag_id") REFERENCES "bibleTag"("id") ON DELETE CASCADE
+);
+]]>
+    </sql>
+  </migration>
+  <migration version="0.1.12">
+    <sql>
+<![CDATA[
+CREATE TABLE "bible_new" (
+	"id"	INTEGER NOT NULL,
+	"locale"	TEXT NOT NULL,
+	"bNumber"	INTEGER NOT NULL,
+	"cNumber"	INTEGER NOT NULL,
+	"vNumber"	INTEGER NOT NULL,
+	"vText"	TEXT NOT NULL,
+	"version_id"	INTEGER,
+	PRIMARY KEY("id" AUTOINCREMENT),
+  UNIQUE("version_id", "bNumber", "cNumber", "vNumber"),
+	FOREIGN KEY("version_id") REFERENCES "bibleVersion"("id") ON DELETE CASCADE
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+INSERT INTO "bible_new" ("id", "locale", "bNumber", "cNumber", "vNumber", "vText", "version_id")
+SELECT "id", "locale", "bNumber", "cNumber", "vNumber", "vText", "version_id"
+FROM "bible";
+]]>
+    </sql>
+    <sql>DROP INDEX IF EXISTS "bibleNumber_ndx";</sql>
+    <sql>DROP TABLE "bible";</sql>
+    <sql>ALTER TABLE "bible_new" RENAME TO "bible";</sql>
+    <sql>DROP INDEX IF EXISTS "bibleNumber_ndx";</sql>
+    <sql>
+<![CDATA[
+CREATE UNIQUE INDEX "bibleNumber_ndx" ON "bible" (
+	"version_id",
+	"bNumber",
+	"cNumber",
+	"vNumber"
+);
+]]>
+    </sql>
+  </migration>
+  <migration version="0.1.13"></migration>
+  <migration version="0.1.14">
+    <sql>
+<![CDATA[
+CREATE TABLE "bibleDictionary" (
+	"id"	INTEGER NOT NULL,
+	"locale"	TEXT,
+	"term"	TEXT,
+	"definition"	TEXT,
+	PRIMARY KEY("id" AUTOINCREMENT),
+	UNIQUE("locale","term")
+);
+]]>
+    </sql>
+    <!--sql>
+<![CDATA[
+CREATE TABLE "m2m_dictionary_verses" (
+	"id"	INTEGER NOT NULL,
+	"dictionary_id"	INTEGER NOT NULL,
+	"verse_id"	INTEGER NOT NULL,
+	PRIMARY KEY("id" AUTOINCREMENT),
+	FOREIGN KEY("dictionary_id") REFERENCES "bibleDictionary"("id") ON DELETE CASCADE,
+	FOREIGN KEY("verse_id") REFERENCES "bibleTag"("id") ON DELETE CASCADE
+);
+]]>
+    </sql-->
+  </migration>
+  <migration version="0.1.19">
+    <sql>
+<![CDATA[
+-- 1. Categorias de Eventos (ex: Acontecimento Bíblico, Milagres, Profesias, Guerras)
+CREATE TABLE IF NOT EXISTS bibleEventCategory (
+    id     INTEGER PRIMARY KEY AUTOINCREMENT,
+    name   TEXT NOT NULL,
+    locale TEXT DEFAULT 'pt_BR'
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+-- 2. Categorias de Períodos (ex: Era Bíblica, Império Mundial)
+CREATE TABLE IF NOT EXISTS biblePeriodCategory (
+    id     INTEGER PRIMARY KEY AUTOINCREMENT,
+    name   TEXT NOT NULL,
+    locale TEXT DEFAULT 'pt_BR'
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+-- 3. Períodos Históricos e Bíblicos
+CREATE TABLE IF NOT EXISTS biblePeriod (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    name          TEXT NOT NULL,
+    description   TEXT,
+    start_year    INTEGER NOT NULL,
+    end_year      INTEGER NOT NULL,
+    date_accuracy TEXT,
+    category_id   INTEGER,
+    corhex        TEXT,
+    parent_id     INTEGER,
+    icon          TEXT,
+    locale        TEXT DEFAULT 'pt_BR',
+    FOREIGN KEY (category_id) REFERENCES bibleEventCategory(id)  ON DELETE SET NULL,
+    FOREIGN KEY (parent_id)   REFERENCES biblePeriod(id)         ON DELETE SET NULL
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+-- 4. Eventos da Linha do Tempo
+CREATE TABLE IF NOT EXISTS bibleEvent (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    title         TEXT NOT NULL,
+    description   TEXT,
+    start_year    INTEGER NOT NULL,
+    start_month   INTEGER,
+    start_day     INTEGER,
+    end_year      INTEGER,
+    date_accuracy TEXT,
+    category_id   INTEGER,
+    corhex        TEXT,
+    period_id     INTEGER,
+    icon          TEXT,
+    priority      INTEGER DEFAULT 1,
+    locale        TEXT DEFAULT 'pt_BR',
+    FOREIGN KEY (category_id) REFERENCES bibleEventCategory(id) ON DELETE SET NULL,
+    FOREIGN KEY (period_id)   REFERENCES biblePeriod(id)        ON DELETE SET NULL
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+-- 5. Personagens
+CREATE TABLE IF NOT EXISTS biblePerson (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    name          TEXT NOT NULL,
+    title         TEXT,
+    icon          TEXT,
+    year_birth    INTEGER,
+    year_death    INTEGER,
+    date_accuracy TEXT,
+    group_title   TEXT,
+    biography     TEXT,
+    corhex        TEXT,
+    reference     TEXT,
+    locale        TEXT DEFAULT 'pt_BR'
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+-- 6. Atuações / Papéis dos Personagens (ex: Rei, Profeta, Juiz)
+CREATE TABLE IF NOT EXISTS biblePersonFunction (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    person_id     INTEGER NOT NULL,
+    name          TEXT NOT NULL,
+    title         TEXT,
+    icon          TEXT,
+    place         TEXT,
+    start_year    INTEGER NOT NULL,
+    end_year      INTEGER,
+    date_accuracy TEXT,
+    corhex        TEXT,
+    locale        TEXT DEFAULT 'pt_BR',
+    FOREIGN KEY (person_id) REFERENCES biblePerson(id) ON DELETE CASCADE
+);
+]]>
+    </sql>
+    <sql>
+<![CDATA[
+-- 7. Atuações / Papéis dos Personagens em um Evento - descrever a participação específica naquele acontecimento, como "Protagonista", "Profeta que anunciou" ou "Rei derrotado"
+CREATE TABLE IF NOT EXISTS bibleEventPerson (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_id      INTEGER NOT NULL,
+    person_id     INTEGER NOT NULL,
+    role_in_event TEXT,
+    FOREIGN KEY (event_id)  REFERENCES bibleEvent(id)  ON DELETE CASCADE,
+    FOREIGN KEY (person_id) REFERENCES biblePerson(id) ON DELETE CASCADE,
+    UNIQUE (event_id, person_id)
+);
+]]>
+    </sql>
+    <sql>CREATE INDEX IF NOT EXISTS idx_event_years         ON bibleEvent (start_year, end_year, priority, locale);</sql>
+    <sql>CREATE INDEX IF NOT EXISTS idx_period_years        ON biblePeriod (start_year, end_year, locale);</sql>
+    <sql>CREATE INDEX IF NOT EXISTS idx_function_years      ON biblePersonFunction (start_year, end_year, name, locale);</sql>
+    <sql>CREATE INDEX IF NOT EXISTS idx_function_person     ON biblePersonFunction (person_id);</sql>
+    <sql>CREATE INDEX IF NOT EXISTS idx_event_person_event  ON bibleEventPerson (event_id);</sql>
+    <sql>CREATE INDEX IF NOT EXISTS idx_event_person_person ON bibleEventPerson (person_id);</sql>
+  </migration>
+  <migration version="0.2.0"></migration>
+  <!--migration version="0.1.*"></migration-->
+  <!--migration version="0.1.6">
+    <sql>PRAGMA optimize;</sql>
+  </migration-->
+</migrations>

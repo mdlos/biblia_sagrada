@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.4"/>
+
+  <template class="BibleDialogTags" parent="AdwDialog">
+    <property name="title" translatable="yes">TAGs</property>
+    <property name="content-width">500</property>
+    <property name="content-height">400</property>
+
+    <property name="child">
+      <!-- Gerencia a navegação por páginas internas -->
+      <object class="AdwNavigationView" id="nav_view">
+
+        <!-- Primeira Página: 'list' -->
+        <child>
+          <object class="AdwNavigationPage" id="page_list">
+            <property name="title" translatable="yes">List</property>
+            <property name="tag">list</property>
+
+            <property name="child">
+              <!-- Organiza a barra de ferramentas superior e o conteúdo principal -->
+              <object class="AdwToolbarView">
+
+                <!-- Barra de Título Customizada -->
+                <child type="top">
+                  <object class="AdwHeaderBar">
+                    <property name="show-start-title-buttons">False</property>
+                    <property name="show-end-title-buttons">False</property>
+
+                    <!-- Botão Fechar -->
+                    <child type="end">
+                      <object class="GtkButton" id="btn_close">
+                        <property name="icon-name">window-close-symbolic</property>
+                        <signal name="clicked" handler="on_btn_close_clicked_cb" swapped="no"/>
+                        <style>
+                          <class name="flat"/>
+                          <class name="circular"/>
+                        </style>
+                      </object>
+                    </child>
+
+                    <!-- Botão Adicionar -->
+                    <child type="start">
+                      <object class="GtkButton" id="btn_add">
+                        <property name="icon-name">list-add-symbolic</property>
+                        <signal name="clicked" handler="on_btn_add_clicked_cb" swapped="no"/>
+                        <style>
+                          <class name="flat"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <!-- Conteúdo Principal da Página -->
+                <property name="content">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">12</property>
+                    <style>
+                      <class name="page"/>
+                    </style>
+
+                    <!-- Campo de Pesquisa -->
+                    <child>
+                      <object class="GtkSearchEntry" id="search_entry">
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                        <property name="margin-top">12</property>
+                        <property name="placeholder-text" translatable="yes">To Search for...</property>
+                      </object>
+                    </child>
+
+                    <!-- Área de Rolagem para o ListBox -->
+                    <child>
+                      <object class="GtkScrolledWindow" id="result_search">
+                        <property name="vexpand">True</property>
+                        <property name="hexpand">True</property>
+
+                        <property name="child">
+                          <object class="GtkListBox" id="list_results">
+                            <property name="selection-mode">single</property>
+                            <property name="margin-start">12</property>
+                            <property name="margin-end">12</property>
+                            <property name="margin-bottom">12</property>
+                            <!-- Estilo padrão Adwaita para listas organizadas -->
+                            <style>
+                              <class name="boxed-list"/>
+                            </style>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                  </object>
+                </property>
+
+              </object>
+            </property>
+          </object>
+        </child>
+
+        <!-- Segunda Página: 'form' -->
+        <child>
+          <object class="AdwNavigationPage" id="page_form">
+            <property name="title" translatable="yes">Form</property>
+            <property name="tag">form</property>
+
+            <property name="child">
+              <object class="AdwToolbarView">
+
+                <!-- Barra Superior do Form -->
+                <child type="top">
+                  <object class="AdwHeaderBar">
+                    <property name="show-start-title-buttons">False</property>
+                    <property name="show-end-title-buttons">False</property>
+
+                    <!-- LADO ESQUERDO (Aparecem da esquerda para a direita) -->
+                    <child type="start">
+                      <object class="GtkButton" id="btn_save">
+                        <property name="label" translatable="yes">Save</property>
+                        <signal name="clicked" handler="on_btn_save_clicked_cb" swapped="no"/>
+                        <style>
+                          <!-- Estilo sugerido pela Adwaita para ações principais -->
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+
+                    <child type="start">
+                      <object class="GtkButton" id="btn_save_add">
+                        <property name="label" translatable="yes">Save and Add</property>
+                        <signal name="clicked" handler="on_btn_save_add_clicked_cb" swapped="no"/>
+                        <style>
+                          <class name="flat"/>
+                        </style>
+                      </object>
+                    </child>
+
+                    <!-- LADO DIREITO (Extremidade direita) -->
+                    <child type="end">
+                      <object class="GtkButton" id="btn_form_close">
+                        <property name="icon-name">window-close-symbolic</property>
+                        <!-- Usamos o mesmo callback de fechar o diálogo -->
+                        <signal name="clicked" handler="on_btn_close_clicked_cb" swapped="no"/>
+                        <style>
+                          <class name="flat"/>
+                          <class name="circular"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <!-- Conteúdo Principal com Rolagem Automática do Adwaita -->
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Data of TAG</property>
+
+                        <child>
+                          <!-- O campo de texto padrão recomendado pela Libadwaita -->
+                          <object class="AdwEntryRow" id="entry_text">
+                            <property name="title" translatable="yes">Tag Name</property>
+                          </object>
+                        </child>
+
+                      </object>
+                    </child>
+                  </object>
+                </property>
+
+              </object>
+            </property>
+          </object>
+        </child>
+
+      </object>
+    </property>
+  </template>
+</interface>

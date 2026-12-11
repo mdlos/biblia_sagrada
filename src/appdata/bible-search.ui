@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  <template class="BibleSearch" parent="AdwBin">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+
+        <child>
+          <object class="GtkSearchEntry" id="search">
+            <property name='margin-bottom'>6</property>
+            <property name='margin-start'>12</property>
+            <property name='margin-end'>12</property>
+            <style>
+              <class name="search"/>
+              <class name="card"/>
+            </style>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkStack" id="view_stack">
+            <property name="vexpand">true</property>
+            <property name="transition-type">crossfade</property>
+
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">default_view</property>
+                <property name="child">
+                  <object class="GtkScrolledWindow" id="default_search">
+                    <property name="vexpand">true</property>
+                    <child>
+                      <object class="GtkGridView" id="list_books">
+                        <property name='single-click-activate'>true</property>
+                        <property name='margin-top'>5</property>
+                        <property name='margin-bottom'>5</property>
+                        <property name='margin-start'>5</property>
+                        <property name='margin-end'>5</property>
+                        <property name='max-columns'>6</property>
+                        <property name='min-columns'>1</property>
+                        <style>
+                          <class name="toolbar"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">search_view</property>
+                <property name="child">
+                  <object class="GtkScrolledWindow" id="result_search">
+                    <property name='margin-start'>12</property>
+                    <property name='margin-end'>12</property>
+                    <property name="vexpand">true</property>
+                    <child>
+                      <object class="GtkListBox" id="list_results">
+                        <property name="selection-mode">none</property>
+                        <style>
+                          <class name="boxed-list"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>

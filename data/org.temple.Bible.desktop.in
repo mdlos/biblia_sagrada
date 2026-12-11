@@ -1,0 +1,22 @@
+[Desktop Entry]
+Name=Holy Bible
+Comment=An app designed for reading and listening to the Holy Bible
+Exec=bible %U
+# Translators: Do NOT translate or transliterate this text (this is an icon file name)!
+Icon=/usr/share/icons/hicolor/scalable/apps/org.temple.Bible.svg
+Terminal=false
+Type=Application
+Categories=Education;Spirituality;
+Keywords=bible;religion;study;text;book;GTK;
+StartupNotify=true
+DBusActivatable=true
+MimeType=x-scheme-handler/bible;x-scheme-handler/sword;application/x-bible;
+X-Purism-FormFactor=Workstation;Mobile;
+X-Lomiri-Touch=true
+X-Ubuntu-Touch=true
+
+Actions=import-export;
+
+[Desktop Action import-export]
+Name=Import and Export
+Exec=bible --import-export

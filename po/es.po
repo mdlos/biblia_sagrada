@@ -1,0 +1,949 @@
+# Spanish translation for bible.
+# Copyright (C) 2026 bible's COPYRIGHT HOLDER
+# This file is distributed under the same license as the bible package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Teofanes Paz <teofanesp12@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bible master\n"
+"Report-Msgid-Bugs-To: https://gitlab.org/teofanesp12/bible/issues\n"
+"POT-Creation-Date: 2026-06-19 17:10+0000\n"
+"PO-Revision-Date: 2026-10-16 18:00-0300\n"
+"Last-Translator: Teofanes Paz <teofanesp12@gmail.com>\n"
+"Language-Team: Spanish - Spain <gnome-es-list@gnome.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 50.0\n"
+"X-Project-Style: gnome\n"
+
+#: data/org.temple.Bible.desktop.in.in:2
+#: data/org.temple.Bible.metainfo.xml.in:7
+#: src/appdata/bible-window.ui:6
+msgid "Holy Bible"
+msgstr "Santa Biblia"
+
+#: src/gui/bible-application.c:139 src/main.c:35
+msgid "Bible"
+msgstr "Biblia"
+
+#: data/org.temple.Bible.gschema.xml.in:6
+msgid "Locale"
+msgstr "Configuración regional"
+
+#: src/appdata/bible-window.ui:7
+msgid "Main Menu"
+msgstr "Menú principal"
+
+#: src/appdata/bible-window.ui:24
+msgid "History"
+msgstr "Historial"
+
+#: src/appdata/bible-window.ui:338
+msgid "Newsletter"
+msgstr "Boletín informativo"
+
+#: src/appdata/bible-window.ui:338
+msgid "Go to the Music"
+msgstr "Ir a Música"
+
+#: src/appdata/bible-window.ui:338
+msgid "Go to the Home"
+msgstr "Ir al Inicio"
+
+#: src/appdata/bible-window.ui:318
+msgid "_Preferences"
+msgstr "_Preferencias"
+
+#: src/appdata/bible-window.ui:322
+msgid "_Keyboard Shortcuts"
+msgstr "Atajos de _Teclado"
+
+#: src/appdata/bible-window.ui:326
+msgid "_About Holy Bible"
+msgstr "_Acerca de la Santa Biblia"
+
+#: src/gui/bible-preferences.c:322
+#: src/appdata/bible-preferences.ui:48
+msgid "DEFAULT"
+msgstr "PREDETERMINADO"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Preferences"
+msgstr "Preferencias"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: src/appdata/bible-preferences.ui:81
+msgid "Light"
+msgstr "Claro"
+
+#: src/appdata/bible-preferences.ui:113
+msgid "Dark"
+msgstr "Oscuro"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Text Formatting"
+msgstr "Formato de texto"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Alignment"
+msgstr "Alineación"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Left Align"
+msgstr "Alinear a la izquierda"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Center Align"
+msgstr "Alinear al centro"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Right Align"
+msgstr "Alinear a la derecha"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Justify"
+msgstr "Justificar"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Typography"
+msgstr "Tipografía"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Viewer Font"
+msgstr "Fuente del visor"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Choose the font type and size."
+msgstr "Elija el tipo y tamaño de la fuente."
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Font Family"
+msgstr "Familia tipográfica"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Font Size"
+msgstr "Tamaño de la fuente"
+
+#: src/appdata/bible-window.ui:92
+#: src/appdata/bible-preferences.ui:322
+msgid "Search"
+msgstr "Buscar"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Search Settings"
+msgstr "Configuración de búsqueda"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Display Mode"
+msgstr "Modo de visualización"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Choose how search results will be displayed"
+msgstr "Elija cómo se mostrarán los resultados de búsqueda"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Grid"
+msgstr "Cuadrícula"
+
+#: src/appdata/bible-preferences.ui:322
+#: src/appdata/bible-dialog-tags.ui:18
+msgid "List"
+msgstr "Lista"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Result Limit"
+msgstr "Límite de resultados"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Maximum number of items displayed per search"
+msgstr "Número máximo de elementos mostrados por búsqueda"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Advanced"
+msgstr "Avanzado"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Language"
+msgstr "Idioma"
+
+#: src/appdata/bible-preferences.ui:322
+msgid "Language Code"
+msgstr "Código de idioma"
+
+#: src/appdata/bible-preferences.ui:182
+msgid "Versions Bible"
+msgstr "Versiones de la Biblia"
+
+#: src/appdata/bible-preferences.ui:183
+msgid "Select a version"
+msgstr "Seleccione una versión"
+
+#: src/appdata/bible-preferences.ui:185
+msgid "Import Data"
+msgstr "Importar datos"
+
+#: src/appdata/bible-preferences.ui:185
+msgid "Import Settings"
+msgstr "Configuración de importación"
+
+#: src/appdata/bible-preferences.ui:185
+msgid "Load database from a backup file."
+msgstr "Cargar la base de datos desde un archivo de respaldo."
+
+#: src/appdata/bible-preferences.ui:185
+#: src/appdata/bible-import-export.ui:92
+msgid "Import"
+msgstr "Importar"
+
+#: src/appdata/bible-preferences.ui:185
+#: src/appdata/bible-import-export.ui:319
+msgid "Export Data"
+msgstr "Exportar datos"
+
+#: src/appdata/bible-preferences.ui:185
+msgid "Export Settings"
+msgstr "Configuración de exportación"
+
+#: src/appdata/bible-preferences.ui:185
+msgid "Save current database to a file."
+msgstr "Guardar la base de datos actual en un archivo."
+
+#: src/appdata/bible-preferences.ui:185
+#: src/appdata/bible-import-export.ui:296
+msgid "Export"
+msgstr "Exportar"
+
+#: src/appdata/shortcuts-dialog.ui:22
+msgid "Shortcuts"
+msgstr "Atajos"
+
+#: src/appdata/shortcuts-dialog.ui:9
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Mostrar Ayuda"
+
+#: src/appdata/shortcuts-dialog.ui:15
+msgctxt "shortcut window"
+msgid "Show User"
+msgstr "Mostrar Usuario"
+
+#: src/appdata/shortcuts-dialog.ui:21
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Mostrar Preferencias"
+
+#: src/appdata/shortcuts-dialog.ui:22
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Mostrar atajos"
+
+#: src/appdata/shortcuts-dialog.ui:22
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Salir"
+
+#: src/appdata/bible-window.ui:37
+#: src/appdata/bible-history.ui:13
+#: src/appdata/bible-import-export.ui:52
+msgid "Home"
+msgstr "Inicio"
+
+#: src/appdata/bible-window.ui:222
+msgid "Reading"
+msgstr "Lectura"
+
+#: src/appdata/bible-window.ui:222
+msgid "Share"
+msgstr "Compartir"
+
+#: src/appdata/bible-window.ui:222
+msgid "🎵 Bible in Audio Book"
+msgstr "🎵 Biblia en Audio Libro"
+
+#: src/appdata/bible-verses-slyde.ui:26
+msgid "Previous"
+msgstr "Anterior"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Next"
+msgstr "Siguiente"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Zoom Out"
+msgstr "Alejar"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Initial Size"
+msgstr "Tamaño inicial"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Zoom In"
+msgstr "Acercar"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Highlighter"
+msgstr "Resaltador"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Remove Text highlighting"
+msgstr "Eliminar resaltado de texto"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Text Selection"
+msgstr "Selección de texto"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Scrolled Screen"
+msgstr "Desplazamiento de Pantalla"
+
+#: src/appdata/bible-verses-slyde.ui:47
+msgid "Edit"
+msgstr "Editar"
+
+#: src/appdata/bible-audio-book.ui:20
+msgid "Chapter"
+msgstr "Capítulo"
+
+#: src/appdata/bible-audio-book.ui:21
+msgid "Select the audio file"
+msgstr "Seleccione el archivo de audio"
+
+#: src/appdata/bible-audio-book.ui:73
+msgid "Rewind 10 seconds"
+msgstr "Retroceder 10 segundos"
+
+#: src/appdata/bible-audio-book.ui:83
+msgid "Previous chapter"
+msgstr "Capítulo anterior"
+
+#: src/appdata/bible-audio-book.ui:104
+msgid "Next chapter"
+msgstr "Capítulo siguiente"
+
+#: src/plugins/quiz/quiz-card.c:288
+msgid " +%d talents "
+msgstr " +%d talentos "
+
+#: src/plugins/quiz/quiz-card.c:125
+msgid "no tips available"
+msgstr "no hay pistas disponibles"
+
+#: src/plugins/quiz/quiz-card.ui:61
+#: src/plugins/quiz/quiz-card.c:114
+msgid "Tips"
+msgstr "Pistas"
+
+#: src/appdata/bible-card.ui:112
+#: src/plugins/quiz/quiz-card.ui:87
+msgid "Open"
+msgstr "Abrir"
+
+#: src/appdata/bible-card.ui:99
+#: src/plugins/quiz/quiz-card.ui:74
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: src/appdata/bible-card.ui:86
+#: src/appdata/bible-dialog-note.ui:6
+#: src/appdata/bible-history.ui:32
+#: src/tools/tools_ie_zip.ui:689
+#: src/appdata/bible-import-page-form-zefania.ui:94
+msgid "Notes"
+msgstr "Notas"
+
+#: src/appdata/bible-expander-note.ui:6
+#: src/gui/bible-dialog-notes.c:172
+msgid "Personal Note"
+msgstr "Nota personal"
+
+#: src/appdata/bible-dialog-note.ui:6
+msgid "Available versions"
+msgstr "Versiones disponibles"
+
+#: src/appdata/bible-dialog-note.ui:6
+#: src/tools/tools_ie_zip.ui:689
+msgid "Versions"
+msgstr "Versiones"
+
+#: src/appdata/bible-dialog-note.ui:6
+msgid "Select a version to add"
+msgstr "Seleccione una versión para añadir"
+
+#: src/appdata/bible-dialog-note.ui:41
+msgid "Written Notes"
+msgstr "Notas escritas"
+
+#: src/appdata/bible-author-form.ui:127
+#: src/appdata/bible-dialog-notes.ui:51
+#: src/appdata/bible-dialog-tags.ui:122
+#: src/appdata/bible-import-page-form-zefania.ui:123
+msgid "Save"
+msgstr "Guardar"
+
+#: src/appdata/bible-import-page-form-zefania.ui:133
+msgid "Save and Close"
+msgstr "Guardar y Cerrar"
+
+#: src/appdata/bible-author-form.ui:137
+#: src/appdata/bible-dialog-note.ui:60
+#: src/appdata/bible-import-export.ui:24
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/appdata/bible-dialog-tags.ui:7
+#: src/tools/tools_ie_zip.c:788
+msgid "TAGs"
+msgstr "Etiquetas"
+
+#: src/appdata/bible-dialog-tags.ui:51
+msgid "To Search for..."
+msgstr "Buscar..."
+
+#: src/appdata/bible-dialog-tags.ui:107
+msgid "Form"
+msgstr "Formulario"
+
+#: src/appdata/bible-dialog-tags.ui:133
+msgid "Save and Add"
+msgstr "Guardar y añadir"
+
+#: src/appdata/bible-dialog-tags.ui:161
+msgid "Data of TAG"
+msgstr "Datos de la Etiqueta"
+
+#: src/appdata/bible-dialog-tags.ui:167
+msgid "Tag Name"
+msgstr "Nombre de la Etiqueta"
+
+#: src/appdata/bible-tabpage-noteverse.ui:24
+msgid "← Previous Verse"
+msgstr "← Versículo anterior"
+
+#: src/appdata/bible-tabpage-noteverse.ui:42
+msgid "Next Verse →"
+msgstr "Versículo siguiente →"
+
+#: src/appdata/bible-history.ui:25
+msgid "Text Highlighted"
+msgstr "Texto resaltado"
+
+#: src/gui/bible-history.c:85
+msgid "No Notes Found"
+msgstr "No se encontraron notas"
+
+#: src/gui/bible-history.c:102
+msgid "No Highlights Found"
+msgstr "No se encontraron resaltados"
+
+#: src/gui/bible-history.c:104
+msgid "You haven't highlighted or bookmarked any verses yet. Select a verse while reading to save it here."
+msgstr "Aún no has resaltado ni marcado ningún versículo. Selecciona un versículo mientras lees para guardarlo aquí."
+
+#: src/gui/bible-history.c:148
+msgid "Highlights History"
+msgstr "Historial de resaltados"
+
+#: src/gui/bible-history.c:193
+msgid "Notes History"
+msgstr "Historial de notas"
+
+#: src/gui/bible-history.c:257
+msgid "Personal Text Highlighting"
+msgstr "Resaltado de texto personal"
+
+#: src/gui/bible-history.c:353
+msgid "<b>Personal Note</b> - <small>%s</small>"
+msgstr "<b>Nota personal</b> - <small>%s</small>"
+
+#: data/org.temple.Bible.metainfo.xml.in:8
+msgid "All-in-one Bible study suite"
+msgstr "Suite Completa de Estudio Bíblico"
+
+#: data/org.temple.Bible.metainfo.xml.in:11
+msgid ""
+"The Application is multi languages, free, offline, no advertising; the graphical interface is available in English and other languages."
+msgstr ""
+"La Aplicación es multilingüe, gratuita, funciona sin conexión y no tiene anuncios; también está disponible para español."
+
+#: data/org.temple.Bible.metainfo.xml.in:14
+msgid ""
+"Designed for reading, studying, and meditation, it includes notes, books, and biblical promises to help in daily life."
+msgstr ""
+"Diseñado para la lectura, el estudio y la meditación, incluye notas, libros y promesas bíblicas para ayudar en la vida diaria."
+
+#: data/org.temple.Bible.metainfo.xml.in:17
+msgid ""
+"A list of features"
+msgstr ""
+"Lista de Funcionalidades"
+
+#: data/org.temple.Bible.metainfo.xml.in:37
+msgid ""
+"Future features for the app"
+msgstr ""
+"Próximas Funciones de la Aplicación"
+
+#: data/org.temple.Bible.metainfo.xml.in:109
+msgid "Dark theme"
+msgstr "Tema Oscuro"
+
+#: data/org.temple.Bible.metainfo.xml.in:113
+msgid "Light theme"
+msgstr "Tema Claro"
+
+#: data/org.temple.Bible.metainfo.xml.in:117
+msgid "Search GNOME"
+msgstr "Buscar en el GNOME"
+
+#: src/gui/users/bible-author-form.c:125
+msgid "Select an Avatar"
+msgstr "Seleccione un avatar"
+
+#: src/gui/users/bible-author-form.c:140
+msgid "(None)"
+msgstr "(Ninguno)"
+
+#: src/appdata/bible-author-form.ui:6
+msgid "User"
+msgstr "Usuario"
+
+#: src/appdata/bible-author-form.ui:51
+msgid "Full Name"
+msgstr "Nombre Completo"
+
+#: src/appdata/bible-author-form.ui:58
+msgid "Public Name"
+msgstr "Nombre Público"
+
+#: src/appdata/bible-author-form.ui:65
+msgid "Date Birth"
+msgstr "Fecha de Nacimiento"
+
+#: src/appdata/bible-author-form.ui:72
+msgid "Select date using the calendar"
+msgstr "Seleccione la fecha usando el calendario"
+
+#: src/appdata/bible-author-form.ui:72
+msgid "Date Format: year-month-day"
+msgstr "Formato de fecha: año-mes-día"
+
+#: src/appdata/bible-author-form.ui:65
+msgid "E-mail"
+msgstr "Correo electrónico"
+
+#: src/appdata/bible-author-form.ui:71
+msgid "File"
+msgstr "Archivo"
+
+#: src/appdata/bible-author-form.ui:117
+msgid "Achievements and Medals"
+msgstr "Logros y Medallas"
+
+#: src/appdata/bible-author-form.ui:116
+msgid "Actions"
+msgstr "Acciones"
+
+#: src/appdata/bible-author-form.ui:120
+msgid "Switch User"
+msgstr "Cambiar de Usuario"
+
+#: src/appdata/bible-import-export.ui:6
+msgid "Import and Export"
+msgstr "Importar y Exportar"
+
+#: src/appdata/bible-import-export.ui:22
+msgid "Process successfully completed!"
+msgstr "¡Proceso completado con éxito!"
+
+#: src/tools/tools_ie_zip.c:1023
+msgid "Import completed successfully!"
+msgstr "¡Importación completada con éxito!"
+
+#: src/tools/tools_ie_zip.c:1421
+msgid "BackUP exported successfully!"
+msgstr "¡Copia de seguridad exportada con éxito!"
+
+#: src/appdata/bible-import-export.ui:57
+msgid "Select an Operation"
+msgstr "Seleccione una operación"
+
+#: src/appdata/bible-import-export.ui:58
+msgid "Choose whether you want to import a new Bible or export your data."
+msgstr "Elija si deseas importar una nueva Biblia o exportar tus datos."
+
+#: src/appdata/bible-import-export.ui:66
+msgid "Go to Import"
+msgstr "Ir a Importar"
+
+#: src/appdata/bible-import-export.ui:75
+msgid "Go to Export"
+msgstr "Ir a Exportar"
+
+#: src/appdata/bible-import-export.ui:100
+msgid "Configure Import"
+msgstr "Configurar la Importación"
+
+#: src/appdata/bible-import-export.ui:108
+msgid "Import Options"
+msgstr "Opciones de Importación"
+
+#: src/appdata/bible-import-export.ui:117
+msgid "Start Processing"
+msgstr "Iniciar el Procesamiento"
+
+#: src/appdata/bible-import-export.ui:146
+#: src/appdata/bible-import-export.ui:347
+#: src/gui/bible-window.c:388
+msgid "Select"
+msgstr "Seleccionar"
+
+#: src/appdata/bible-import-export.ui:153
+#: src/appdata/bible-import-export.ui:354
+msgid "Model"
+msgstr "Modelo"
+
+#: src/appdata/bible-import-export.ui:182
+#: src/appdata/bible-import-export.ui:383
+msgid "Module"
+msgstr "Módulo"
+
+#: src/appdata/bible-import-export.ui:211
+#: src/appdata/bible-import-export.ui:412
+msgid "Status"
+msgstr "Estado"
+
+#: src/appdata/bible-import-export.ui:259
+msgid "Importing..."
+msgstr "Importando..."
+
+#: src/appdata/bible-import-export.ui:304
+msgid "Configure Export"
+msgstr "Configurar exportación"
+
+#: src/appdata/bible-import-export.ui:311
+msgid "Export Options"
+msgstr "Opciones de exportación"
+
+#: src/appdata/bible-import-export.ui:460
+msgid "Exporting..."
+msgstr "Exportando..."
+
+#: src/gui/import_export/bible-import-export.c:388
+msgid "Select BackUP file (.zip) or (.bible)"
+msgstr "Seleccione el archivo de copia de seguridad (.zip) o (.bible)"
+
+#: src/gui/import_export/bible-import-export.c:392
+msgid "ZIP files (*.zip)"
+msgstr "Archivos ZIP (*.zip)"
+
+#: data/org.temple.Bible.mime.xml.in:4
+msgid "Bible Study File"
+msgstr "Archivo de Estudio Bíblico"
+
+#: src/gui/import_export/bible-import-export.c:399
+msgid "Bible Study Archives (*.bible)"
+msgstr "Archivos de estudio bíblico (*.bible)"
+
+#: src/gui/import_export/bible-import-export.c:388
+msgid "Export BackUP"
+msgstr "Exportar copia de seguridad"
+
+#: src/gui/import_export/bible-import-export.c:388
+msgid "HolyBible.bible"
+msgstr "SantaBiblia.bible"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Waiting…"
+msgstr "Esperando…"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Books of the Bible"
+msgstr "Libros de la Biblia"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "References"
+msgstr "Referencias"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Verses"
+msgstr "Versículos"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Promises"
+msgstr "Promesas"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Users / Authors"
+msgstr "Usuarios / Autores (as)"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Medals"
+msgstr "Medallas"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Questions"
+msgstr "Preguntas"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Options"
+msgstr "Opciones"
+
+#: src/tools/tools_ie_zip.ui:689
+msgid "Dictionary"
+msgstr "Diccionario"
+
+#: src/tools/tools_ie_zip.ui:933
+msgid "Period Category"
+msgstr "Categoría de período"
+
+#: src/tools/tools_ie_zip.ui:933
+msgid "Period"
+msgstr "Período"
+
+#: src/tools/tools_ie_zip.ui:933
+msgid "Event Category"
+msgstr "Categoría de evento"
+
+#: src/tools/tools_ie_zip.ui:933
+msgid "Event Person"
+msgstr "Persona del evento"
+
+#: src/tools/tools_ie_zip.ui:933
+msgid "Person"
+msgstr "Persona"
+
+#: src/tools/tools_ie_zip.ui:933
+msgid "Person Functions"
+msgstr "Funciones de la persona"
+
+#: src/appdata/bible-window.ui:326
+msgid "_User"
+msgstr "_Usuario"
+
+#: src/gui/bible-window.c:334
+msgid "Database not FOUND…"
+msgstr "Base de datos no ENCONTRADA…"
+
+#: src/gui/bible-window.c:336
+msgid "Download"
+msgstr "Descargar"
+
+#: src/gui/bible-window.c:349
+msgid "Database not LOADED…"
+msgstr "Base de datos no CARGADA…"
+
+#: src/gui/bible-window.c:350
+msgid "Update"
+msgstr "Actualizar"
+
+#: src/gui/bible-window.c:387
+msgid "Language not found; please select a version"
+msgstr "Idioma no encontrado; por favor seleccione una versión"
+
+#: src/appdata/bible-import-page-form-zefania.ui:6
+msgid "Zefania Files Configure"
+msgstr "Configurar archivos de Zefania"
+
+#: src/appdata/bible-import-page-form-zefania.ui:53
+msgid "Version"
+msgstr "Versión"
+
+#: src/appdata/bible-import-page-form-zefania.ui:56
+msgid "Name"
+msgstr "Nombre"
+
+#: src/appdata/bible-import-page-form-zefania.ui:67
+msgid "Code"
+msgstr "Código"
+
+#: src/appdata/bible-import-page-form-zefania.ui:72
+msgid "OARS"
+msgstr "OARS"
+
+#: src/appdata/bible-import-page-form-zefania.ui:81
+msgid "Importation"
+msgstr "Importación"
+
+#: src/appdata/bible-import-page-form-zefania.ui:84
+msgid "Overwrite"
+msgstr "Sobrescribir"
+
+#: src/appdata/bible-import-page-form-zefania.ui:85
+msgid "Replace existing data if a conflict occurs"
+msgstr "Reemplazar los datos existentes si ocurre un conflicto"
+
+#: src/appdata/bible-import-page-form-zefania.ui:90
+msgid "Ignore Warnings"
+msgstr "Ignorar Advertencias"
+
+#: src/appdata/bible-import-page-form-zefania.ui:97
+msgid "Ignore Notes"
+msgstr "Ignorar Notas"
+
+#: src/appdata/bible-import-page-form-zefania.ui:98
+msgid "Ignore the import and retrieval of comments related to the verses"
+msgstr "Ignorar la importación y recuperación de comentarios relacionados con los versículos"
+
+#: src/gui/import_export/bible-page-form-zefania.ui:64
+msgid "Set Language Using System Format: en_US"
+msgstr "Definir idioma usando el formato del sistema: es_ES"
+
+#: src/gui/import_export/bible-page-form-zefania.ui:214
+msgid "The locale ‘%s’ is incorrect"
+msgstr "La configuración regional «%s» é incorrecta"
+
+#: src/gui/import_export/bible-page-form-zefania.ui:221
+msgid "To correct"
+msgstr "Corregir"
+
+#: src/tools/xml-zefania.c:222
+msgid "Public Author"
+msgstr "Autor público"
+
+#: src/plugins/dictionary/dictionary-plugin.c:55
+#: src/plugins/dictionary/dictionary-window.ui:7
+#: src/plugins/dictionary/dictionary-window.ui:18
+msgid "Bible Dictionary"
+msgstr "Diccionario Bíblico"
+
+#: src/plugins/dictionary/dictionary-window.ui:45
+msgid "Search for a biblical word or name..."
+msgstr "Buscar una palabra o nombre bíblico..."
+
+#: src/plugins/dictionary/dictionary-window.ui:66
+msgid "Search in the Dictionary"
+msgstr "Buscar en el Diccionario"
+
+#: src/plugins/dictionary/dictionary-window.c:166
+#: src/gui/bible-history.c:87
+msgid "plugins and data"
+msgstr "complementos y datos"
+
+#: src/plugins/dictionary/dictionary-window.c:167
+#: src/gui/bible-history.c:88
+msgid ""
+"You can download %s from our community; simply import the files into "
+"our internal manager."
+msgstr ""
+"Puede descargar %s desde nuestra comunidad; simplemente importe los "
+"archivos en nuestro gestor interno."
+
+#: src/plugins/dictionary/dictionary-window.ui:18
+msgid "Type a term above to look up its meaning."
+msgstr "Escriba un término arriba para buscar su significado."
+
+#: src/plugins/dictionary/dictionary-window.ui:18
+msgid "Definition"
+msgstr "Definición"
+
+#: src/plugins/quiz/quiz-window.ui:7
+#: src/plugins/quiz/quiz-plugin.c:49
+msgid "Test your knowledge"
+msgstr "Pon a prueba tus conocimientos"
+
+#: src/plugins/avigating-3d/avigating-3d-plugin.c:51
+#: src/plugins/avigating-3d/avigating-3d-plugin.c:141
+msgid "Navigating through biblical locations"
+msgstr "Navegando por lugares bíblicos"
+
+#: src/tools/bible-module-plugin.c:51
+msgid "Untitled module"
+msgstr "Módulo sin título"
+
+#: src/tools/bible-module-plugin.c:319
+msgid "Search in %s"
+msgstr "Buscar en %s"
+
+#: src/plugins/timeline/timeline-plugin.c:49
+#: src/plugins/timeline/timeline-window.ui:7
+#: src/plugins/timeline/timeline-window.ui:38
+msgid "Timeline"
+msgstr "Línea de Tiempo"
+
+#: src/plugins/timeline/timeline-widget.c:94
+msgid "%d BC"
+msgstr "%d a. C."
+
+#: src/plugins/timeline/timeline-widget.c:98
+msgid "%d AD"
+msgstr "%d d. C."
+
+#: src/plugins/timeline/timeline-widget.c:432
+#: src/plugins/timeline/timeline-widget.c:661
+msgid "Event"
+msgstr "Evento"
+
+#: src/plugins/timeline/timeline-widget.c:666
+msgid "No description available."
+msgstr "No hay descripción disponible."
+
+#: src/plugins/timeline/timeline-window.ui:39
+msgid "Chronological Overview"
+msgstr "Resumen cronológico"
+
+#: src/plugins/timeline/timeline-window.ui:46
+msgid "Search events or figures…"
+msgstr "Buscar eventos o personajes…"
+
+#: src/plugins/timeline/timeline-window.ui:53
+msgid "Jump to Period"
+msgstr "Ir al período"
+
+#: src/plugins/timeline/timeline-window.ui:61
+msgid "Toggle Filters"
+msgstr "Alternar filtros"
+
+#: src/plugins/timeline/timeline-window.ui:80
+msgid "Reset Zoom"
+msgstr "Restablecer zoom"
+
+#: src/plugins/timeline/timeline-window.ui:111
+msgid "Filters"
+msgstr "Filtros"
+
+#: src/plugins/timeline/timeline-window.ui:118
+msgid "Reset All Filters"
+msgstr "Restablecer todos los filtros"
+
+#: src/plugins/timeline/timeline-window.ui:130
+msgid "Events"
+msgstr "Eventos"
+
+#: src/plugins/timeline/timeline-window.ui:131
+msgid "Show or hide event categories"
+msgstr "Mostrar o ocultar categorías de eventos"
+
+#: src/plugins/timeline/timeline-window.ui:166
+msgid "Periods"
+msgstr "Períodos"
+
+#: src/plugins/timeline/timeline-window.ui:167
+msgid "Background eras and ruling empires"
+msgstr "Épocas de fondo e imperios gobernantes"
+
+#: src/plugins/timeline/timeline-window.ui:190
+msgid "Characters and Roles"
+msgstr "Personajes y funciones"
+
+#: src/plugins/timeline/timeline-window.ui:190
+msgid "Filter people by their active role"
+msgstr "Filtrar personas por su función activa"
+
+#: src/plugins/timeline/timeline-window.ui:225
+msgid "Support"
+msgstr "Soporte"
+
+#: src/plugins/timeline/timeline-window.ui:229
+msgid "Get More"
+msgstr "Obtener más"
+
+#: src/gui/bible-application.c:142
+msgid "translator-credits"
+msgstr "Teofanes Paz <teofanesp12@gmail.com>"

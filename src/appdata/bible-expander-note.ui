@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.4"/>
+  <template class="BibleExpanderNote" parent="AdwExpanderRow">
+    <property name="title" translatable="yes">Personal Note</property>
+    <property name="expanded">False</property>
+    <!--property name="selectable">False</property-->
+    <!-- 6. Botão de Editar nos Suffixes -->
+    <child type="suffix">
+      <object class="GtkButton" id="btn_edit_or_save">
+        <property name="icon-name">document-edit-symbolic</property>
+        <property name="valign">center</property>
+        <style>
+          <class name="flat"/>
+        </style>
+      </object>
+    </child>
+    <!-- 7. Conteúdo do Expander: GtkTextView Não Sensitive -->
+    <child>
+      <object class="GtkTextView" id="textview_note">
+        <property name="sensitive">False</property>
+        <property name="wrap-mode">word</property>
+        <property name="height-request">100</property>
+        <property name="vexpand">True</property>
+        <property name="margin-top">6</property>
+        <property name="margin-bottom">6</property>
+        <property name="margin-start">6</property>
+        <property name="margin-end">6</property>
+        <property name="left-margin">15</property>
+        <property name="right-margin">15</property>
+        <property name="pixels-above-lines">5</property>
+        <property name="pixels-below-lines">5</property>
+        <property name="justification">fill</property>
+        <style>
+          <class name="card"/>
+        </style>
+      </object>
+    </child>
+  </template>
+</interface>

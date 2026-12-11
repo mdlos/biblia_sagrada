@@ -1,0 +1,9 @@
+[Plugin]
+Module=timeline
+Name=Bible Timeline
+Description=Interactive chronological timeline of biblical events, figures, and historical periods.
+Authors=Teofanes Paz <teofanesp12@gmail.com>
+Copyright=Copyright © 2026 Teofanes Paz
+Website=https://teofanesp12.gitlab.io/bible/plugins-datas/
+Version=0.1.0
+Icon=org.temple.Bible.Plugin.Timeline-symbolic

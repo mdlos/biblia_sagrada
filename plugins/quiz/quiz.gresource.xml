@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/temple/Bible/plugins/quiz">
+    <file preprocess="xml-stripblanks">quiz-window.ui</file>
+    <file preprocess="xml-stripblanks">quiz-card.ui</file>
+  </gresource>
+</gresources>

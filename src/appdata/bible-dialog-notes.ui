@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.4"/>
+  <template class="BibleDialogNotes" parent="AdwDialog">
+    <property name="title" translatable="yes">Notes</property>
+    <property name="content-width">500</property>
+    <property name="content-height">400</property>
+    <property name="child">
+
+      <object class="GtkBox" id="main_box">
+        <property name="orientation">vertical</property>
+        <property name="hexpand">True</property>
+        <property name="vexpand">True</property>
+
+        <child>
+          <!-- Barra visual que exibe as abas vinculadas ao TabView -->
+          <object class="AdwTabBar" id="tab_bar">
+            <property name="view">verse_tabview</property>
+            <property name="autohide">False</property>
+          </object>
+        </child>
+        <child>
+
+<!-- 1. Scroll Principal -->
+<object class="GtkScrolledWindow">
+  <property name="hscrollbar-policy">never</property>
+  <property name="propagate-natural-width">True</property>
+  <child>
+    <!-- 2. Clamp para limitar a largura máxima e centralizar -->
+    <object class="AdwClamp">
+      <property name="maximum-size">450</property>
+      <property name="tightening-threshold">300</property>
+      <property name="margin-top">18</property>
+      <property name="margin-bottom">18</property>
+      <property name="margin-start">18</property>
+      <property name="margin-end">18</property>
+      <property name="child">
+        <object class="GtkBox">
+          <property name="orientation">vertical</property>
+          <property name="spacing">18</property>
+          <child>
+            <!-- Gerenciador de páginas e abas -->
+            <object class="AdwTabView" id="verse_tabview">
+              <property name="hexpand">True</property>
+              <property name="vexpand">True</property>
+            </object>
+          </child>
+
+          <child>
+            <!-- 3. Grupo de Preferências (GtkListBox implícito) -->
+            <object class="AdwPreferencesGroup">
+              <property name="title" translatable="yes">Available versions</property>
+              <child>
+                <object class="AdwComboRow" id="combo_versions">
+                  <property name="title" translatable="yes">Versions</property>
+                  <property name="subtitle" translatable="yes">Select a version to add</property>
+                </object>
+              </child>
+            </object>
+          </child>
+
+          <child>
+            <!-- 4. Grupo de Preferências (GtkListBox implícito) -->
+            <object class="AdwPreferencesGroup" id="group_notes">
+              <property name="title" translatable="yes">Written Notes</property>
+            </object>
+          </child>
+
+          <child>
+            <object class="AdwPreferencesGroup">
+              <property name="separate-rows">True</property>
+              <child>
+                <!-- Botão Salvar (Ação sugerida/Destaque) -->
+                <object class="AdwButtonRow" id="btn_save">
+                  <property name="title" translatable="yes">Save</property>
+                  <property name="action-name">dialog.save</property>
+                  <style>
+                    <class name="suggested-action"/>
+                  </style>
+                </object>
+              </child>
+              <child>
+                <!-- Botão Fechar -->
+                <object class="AdwButtonRow" id="btn_close">
+                  <property name="title" translatable="yes">Close</property>
+                  <property name="action-name">dialog.close</property>
+                </object>
+              </child>
+            </object>
+          </child>
+
+        </object>
+      </property>
+    </object>
+  </child>
+</object>
+
+        </child>
+
+      </object>
+    </property>
+  </template>
+</interface>

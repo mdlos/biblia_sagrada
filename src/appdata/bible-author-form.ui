@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  <template class="BibleAuthorForm" parent="AdwDialog">
+    <property name="title" translatable="yes">User</property>
+    <property name="content-width">650</property>
+    <property name="content-height">400</property>
+    <property name="child">
+      <object class="GtkScrolledWindow">
+        <property name="hscrollbar-policy">never</property>
+        <property name="child">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="valign">start</property>
+            <style>
+              <class name="avatar-page"/>
+            </style>
+
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="AdwAvatar" id="avatar">
+                    <property name="valign">center</property>
+                    <property name="size">126</property>
+                    <!--property name="size" bind-source="size" bind-property="value" bind-flags="sync-create"></property>
+                    <property name="show-initials" bind-source="show_initials" bind-property="active" bind-flags="sync-create"/>
+                    <property name="text" bind-source="text" bind-property="text" bind-flags="sync-create"/-->
+                    <property name="margin-top">36</property>
+                    <property name="margin-bottom">26</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwClamp">
+                <property name="maximum-size">400</property>
+                <property name="tightening-threshold">300</property>
+                <property name="margin-bottom">36</property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="valign">center</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">12</property>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwEntryRow" id="full_name">
+                            <property name="title" translatable="yes">Full Name</property>
+                            <property name="input-purpose">name</property>
+                            <property name="input-hints">no-spellcheck | uppercase-words</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwEntryRow" id="public_name">
+                            <property name="title" translatable="yes">Public Name</property>
+                            <property name="input-purpose">name</property>
+                            <property name="input-hints">no-spellcheck | uppercase-words</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwEntryRow" id="email">
+                            <property name="title" translatable="yes">E-mail</property>
+                            <property name="input-purpose">email</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="date_birth_row">
+                            <property name="title" translatable="yes">Date Birth</property>
+                            <property name="tooltip-text" translatable="yes">Select date using the calendar</property>
+
+                            <child type="suffix">
+                              <object class="GtkMenuButton" id="date_birth_button">
+                                <!-- Rótulo inicial com o formato esperado -->
+                                <property name="label">YYYY-MM-DD</property>
+                                <property name="valign">center</property>
+                                <property name="popover">
+                                  <object class="GtkPopover" id="date_birth_popover">
+                                    <property name="child">
+                                      <object class="GtkCalendar" id="date_birth">
+                                        <!-- Você pode configurar propriedades do calendário aqui se desejar -->
+                                      </object>
+                                    </property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">File</property>
+                            <child>
+                              <object class="GtkButton">
+                                <property name="valign">center</property>
+                                <property name="action-name">user.open</property>
+                                <property name="child">
+                                  <object class="GtkBox">
+                                    <property name="spacing">6</property>
+                                    <child>
+                                      <object class="GtkImage">
+                                        <property name="icon-name">document-open-symbolic</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel" id="file_chooser_label">
+                                        <property name="ellipsize">middle</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkButton">
+                                <property name="valign">center</property>
+                                <property name="icon-name">user-trash-symbolic</property>
+                                <property name="action-name">user.remove</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwPreferencesGroup" id="group_medals">
+                        <property name="title" translatable="yes">Achievements and Medals</property>
+                        <property name="separate-rows">True</property>
+                        <property name="visible">True</property>
+
+<child>
+  <object class="GtkBox">
+    <property name="orientation">vertical</property>
+    <property name="margin-top">6</property>
+    <property name="margin-bottom">12</property>
+    <property name="margin-start">12</property>
+    <property name="margin-end">12</property>
+
+    <child>
+      <object class="GtkScrolledWindow">
+        <property name="hscrollbar-policy">automatic</property>
+        <property name="vscrollbar-policy">never</property>
+        <!-- Garante scroll suave com gestos/touchpad -->
+        <property name="propagate-natural-width">True</property>
+
+        <child>
+          <!-- Container Horizontal onde as medalhas serão injetadas -->
+          <object class="GtkBox" id="medals_box">
+            <property name="orientation">horizontal</property>
+            <property name="margin-bottom">20</property>
+            <property name="spacing">18</property> <!-- Espaço entre cada medalha -->
+
+            <!-- Exemplo de Item de Medalha 1 -->
+            <!--child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">6</property>
+                <property name="width-request">90</property> Largura fixa para manter simetria
+
+                <child>
+                  <object class="AdwAvatar">
+                    <property name="size">64</property>
+                    <property name="text">Ouro</property> Iniciais caso não ache img
+                    <property name="show-initials">True</property>
+                    <property name="halign">center</property>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Mestre do Quiz</property>
+                    <property name="justify">center</property>
+                    <property name="wrap">True</property>
+                    <property name="max-width-chars">12</property>
+                    <style>
+                      <class name="title-4"/> Estilo Adwaita para títulos pequenos
+                    </style>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">1,250 pts</property>
+                    <style>
+                      <class name="caption"/>  Texto menor e discreto
+                      <class name="dim-label"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+             Exemplo de Item de Medalha 2
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">6</property>
+                <property name="width-request">90</property>
+
+                <child>
+                  <object class="AdwAvatar">
+                    <property name="size">64</property>
+                    <property name="text">Prata</property>
+                    <property name="show-initials">True</property>
+                    <property name="halign">center</property>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Persistente</property>
+                    <property name="justify">center</property>
+                    <property name="wrap">True</property>
+                    <property name="max-width-chars">12</property>
+                    <style>
+                      <class name="title-4"/>
+                    </style>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">450 pts</property>
+                    <style>
+                      <class name="caption"/>
+                      <class name="dim-label"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            -->
+
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</child>
+
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Actions</property>
+                        <property name="separate-rows">True</property>
+                        <child>
+                          <object class="AdwButtonRow">
+                            <property name="title" translatable="yes">Switch User</property>
+                            <property name="start-icon-name">system-switch-user-symbolic</property>
+                            <property name="action-name">user.switch</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwButtonRow">
+                            <property name="title" translatable="yes">Save</property>
+                            <property name="start-icon-name">document-save-symbolic</property>
+                            <property name="action-name">user.save</property>
+                            <style>
+                              <class name="suggested-action"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwButtonRow">
+                            <property name="title" translatable="yes">Close</property>
+                            <property name="start-icon-name">window-close-symbolic</property>
+                            <property name="action-name">user.close</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
+                  </object>
+                </property>
+              </object>
+            </child>
+
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

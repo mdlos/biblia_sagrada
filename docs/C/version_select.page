@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/"
+	  type="topic" style="task"
+      id="version_select">
+
+  <info>
+    <link type="guide" xref="index#tips"/>
+    <desc>Select Default Bible Version.</desc>
+  </info>
+
+  <title>Select Bible Version</title>
+
+  <p>To select or change the Bible version, follow these steps:</p>
+
+  <steps>
+    <item><p>Open settings</p></item>
+    <item><p>Select the Advanced tab</p></item>
+    <item><p>In the language section, select the desired version</p></item>
+  </steps>
+</page>

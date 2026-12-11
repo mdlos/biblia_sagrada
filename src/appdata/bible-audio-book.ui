@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+  <template class="BibleAudioBook" parent="AdwBin">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">18</property>
+        <property name="margin-top">18</property>
+        <property name="margin-bottom">18</property>
+        <property name="margin-start">18</property>
+        <property name="margin-end">18</property>
+
+        <child>
+          <!-- Grupo de Seleção do Capítulo/Livro -->
+          <object class="AdwPreferencesGroup">
+            <child>
+              <object class="AdwComboRow" id="combo_chapters">
+                <property name="title" translatable="yes">Chapter</property>
+                <property name="subtitle" translatable="yes">Select the audio file</property>
+                <property name="icon-name">audio-x-generic-symbolic</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <!-- Barra de Progresso (Linha do Tempo) -->
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">12</property>
+            <child>
+              <object class="GtkLabel" id="lbl_current_time">
+                <property name="label">00:00</property>
+                <property name="css-classes">numeric</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkScale" id="scale_progress">
+                <property name="hexpand">TRUE</property>
+                <property name="draw-value">FALSE</property>
+                <property name="adjustment">
+                  <object class="GtkAdjustment" id="adj_progress">
+                    <property name="lower">0</property>
+                    <property name="upper">100</property>
+                    <property name="step-increment">1</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel" id="lbl_time_total">
+                <property name="label">00:00</property>
+                <property name="css-classes">numeric</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <!-- Controles Principais (Tocar, Pausar e Volume) -->
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">16</property>
+            <property name="halign">center</property>
+
+            <!-- Botão de Voltar 10s (Opcional, ótimo para Audiobook) -->
+            <child>
+              <object class="GtkButton" id="btn_rewind">
+                <property name="icon-name">skip-backwards-10-symbolic</property>
+                <property name="css-classes">circular</property>
+                <property name="tooltip-text" translatable="yes">Rewind 10 seconds</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+
+            <!-- Botão Capítulo Anterior -->
+            <child>
+              <object class="GtkButton" id="btn_back">
+                <property name="icon-name">media-skip-backward-symbolic</property>
+                <property name="css-classes">circular</property>
+                <property name="tooltip-text" translatable="yes">Previous chapter</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+
+            <!-- Botão Play/Pause -->
+            <child>
+              <object class="GtkButton" id="btn_play_pause">
+                <property name="icon-name">media-playback-start-symbolic</property>
+                <property name="css-classes">circular,pill,suggested-action</property>
+                <property name="width-request">54</property>
+                <property name="height-request">54</property>
+                <property name="valign">center</property>
+                <property name="action-name">win.audiobook_play_pause</property>
+              </object>
+            </child>
+
+            <!-- Botão Próximo Capítulo -->
+            <child>
+              <object class="GtkButton" id="btn_next">
+                <property name="icon-name">media-skip-forward-symbolic</property>
+                <property name="css-classes">circular</property>
+                <property name="tooltip-text" translatable="yes">Next chapter</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+
+            <!-- Controle de Volume Compacto -->
+            <child>
+              <object class="GtkVolumeButton" id="btn_volume">
+                <property name="valign">center</property>
+                <property name="use-symbolic">TRUE</property>
+                <property name="orientation">vertical</property>
+                <property name="value">0.8</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+      </object>
+    </property>
+  </template>
+</interface>

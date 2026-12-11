@@ -1,0 +1,66 @@
+{
+  "es_AR": {
+    "home": "https://universal.org.ar/"
+  },
+  "es_MX": {
+    "home": "https://universal.org.mx/"
+  },
+  "es_ES": {
+    "home": "https://centrodeayudaesp.es/"
+  },
+  "es_PA": {
+    "home": "https://universal.org.pa/"
+  },
+  "es_BO": {
+    "home": "https://universal.org.bo/"
+  },
+  "es_CL": {
+    "home": "https://iglesiauniversal.cl/"
+  },
+  "es_EC": {
+    "home": "https://universal.org.ec/"
+  },
+  "es_PY": {
+    "home": "https://iglesiauniversal.com.py/"
+  },
+  "es_UY": {
+    "home": "https://universal.org.uy/"
+  },
+  "es_VE": {
+    "home": "https://universal.org.ve/"
+  },
+  "es_CO": {
+    "home": "https://universalcol.co/"
+  },
+  "es_PE": {
+    "home": "https://universal.org.pe/"
+  },
+  "en_US": {
+    "home": "https://universalchurchusa.org/"
+  },
+  "en_GB": {
+    "home": "https://www.uckg.org/"
+  },
+  "pt_BR": {
+    "home": "https://www.universal.org/",
+    "music": "https://universal.org/radio-6/"
+  },
+  "pt_PT": {
+    "home": "https://www.igrejauniversal.pt/"
+  },
+  "de_DE": {
+    "home": "https://hilfszentrum.de/"
+  },
+  "en_ZA": {
+    "home": "https://www.uckg.org.za/"
+  },
+  "af_ZA": {
+    "home": "https://www.uckg.org.za/"
+  },
+  "fr_FR": {
+    "home": "https://centredaccueil.fr/"
+  },
+  "nl_NL": {
+    "home": "https://ukgr.nl/"
+  }
+}

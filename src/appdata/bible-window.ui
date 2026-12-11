@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <requires lib="webkitgtk" version="6.0"/>
+  <template class="BibleWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">Holy Bible</property>
+    <property name="default-width">800</property>
+    <property name="default-height">600</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <child type="end">
+              <object class="GtkMenuButton">
+                <property name="primary">True</property>
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Main Menu</property>
+                <property name="menu-model">primary_menu</property>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkToggleButton" id="btn_history">
+                <property name="icon-name">document-open-recent-symbolic</property>
+                <property name="tooltip-text" translatable="yes">History</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child type="bottom">
+          <object class="AdwViewSwitcherBar" id="view_switcher_bar">
+            <property name="stack">view_stack</property>
+            <property name="reveal">true</property>
+          </object>
+        </child>
+        <property name="content">
+
+<object class="AdwViewStack" id="view_stack">
+
+  <!-- Aba 1: Início -->
+  <child>
+    <object class="AdwViewStackPage">
+      <property name="name">home</property>
+      <property name="title" translatable="yes">Home</property>
+      <property name="icon-name">user-home-symbolic</property>
+      <property name="child">
+        <object class="GtkBox">
+          <property name="orientation">vertical</property>
+          <child>
+            <object class="GtkProgressBar" id="database_progressbar">
+              <property name="orientation">horizontal</property>
+              <property name="hexpand">True</property>
+              <style>
+                <class name="osd"/>
+                <class name="top"/>
+                <class name="horizontal"/>
+              </style>
+            </object>
+          </child>
+          <child>
+            <object class="AdwBanner" id="banner">
+              <property name="revealed">False</property>
+            </object>
+          </child>
+          <child>
+            <object class="GtkScrolledWindow">
+              <property name="vexpand">true</property>
+              <child>
+                <object class="GtkBox" id="box_home">
+                  <property name="orientation">vertical</property>
+
+                  <child>
+                    <object class="AdwClamp">
+                      <child>
+                        <object class="BibleCard" id="promise"></object>
+                      </child>
+                    </object>
+                  </child>
+
+                  <child>
+                    <object class="AdwClamp">
+                      <child>
+                        <object class="GtkGridView" id="list_modules">
+                          <property name='single-click-activate'>true</property>
+                          <property name='margin-top'>30</property>
+                          <property name='margin-bottom'>5</property>
+                          <property name='margin-start'>5</property>
+                          <property name='margin-end'>5</property>
+                          <property name='max-columns'>6</property>
+                          <property name='min-columns'>1</property>
+                          <style>
+                            <class name="card"/>
+                          </style>
+                        </object>
+                      </child>
+                    </object>
+                  </child>
+
+                  <child>
+                    <object class="AdwClamp">
+                      <child>
+                        <object class="GtkBox" id="box_home_content">
+                          <property name="orientation">vertical</property>
+                          <property name="margin-top">30</property>
+                          <child>
+                            <object class="AdwSpinner">
+                              <property name="visible">False</property>
+                              <property name="margin-top">30</property>
+                              <property name="halign">center</property>
+                              <property name="valign">center</property>
+                              <property name="width-request">48</property>
+                              <property name="height-request">48</property>
+                            </object>
+                          </child>
+                        </object>
+                      </child>
+                    </object>
+                  </child>
+
+                </object>
+              </child>
+
+            </object>
+          </child>
+        </object>
+
+      </property>
+    </object>
+  </child>
+
+  <!-- Aba 2: Pesquisa -->
+  <child>
+    <object class="AdwViewStackPage">
+      <property name="name">search</property>
+      <property name="title" translatable="yes">Search</property>
+      <property name="icon-name">system-search-symbolic</property>
+      <property name="child">
+
+        <object class="AdwNavigationView" id="nav_view">
+          <!-- Página Inicial / Principal (ex: sua barra lateral) -->
+          <child>
+            <object class="AdwNavigationPage">
+              <property name="tag">main</property>
+              <property name="title" translatable="yes">Home</property>
+              <child>
+                <object class="BibleSearch" id="search_view"></object>
+              </child>
+            </object>
+          </child>
+        </object>
+
+      </property>
+    </object>
+  </child>
+
+  <!-- Aba 2: Pesquisa -->
+  <child>
+    <object class="AdwViewStackPage">
+      <property name="name">reading</property>
+      <property name="title" translatable="yes">Reading</property>
+      <property name="icon-name">accessories-dictionary-symbolic</property>
+      <property name="child">
+
+<object class="AdwBottomSheet" id="bottom_sheet_reading">
+  <!-- Exibe a barra inferior quando o painel está recolhido -->
+  <property name="reveal-bottom-bar">True</property>
+  <!-- Mantém a alça visual de puxar no topo do painel expandido -->
+  <property name="show-drag-handle">True</property>
+
+  <!-- 1. CONTEÚDO PRINCIPAL (Fica ao fundo da janela) -->
+  <property name="content">
+    <object class="GtkBox">
+      <property name="orientation">vertical</property>
+      <!--property name="halign">center</property>
+      <property name="valign">center</property-->
+      <child>
+        <object class="GtkBox" id="box_reading_content">
+          <property name="orientation">vertical</property>
+        </object>
+      </child>
+    </object>
+  </property>
+
+  <!-- 2. BARRA INFERIOR (A miniatura persistente que abre ao ser clicada) -->
+  <property name="bottom-bar">
+    <object class="GtkBox" id="barra_mini">
+      <property name="margin-start">12</property>
+      <property name="margin-end">12</property>
+      <property name="margin-top">8</property>
+      <property name="margin-bottom">8</property>
+      <property name="spacing">12</property>
+      <style>
+        <!-- Classe oficial do GNOME para dar o visual de barra flutuante -->
+        <class name="toolbar"/>
+      </style>
+
+      <child>
+        <object class="GtkLabel">
+          <property name="label" translatable="yes">🎵 Bible in Audio Book</property>
+          <property name="halign">start</property>
+          <property name="ellipsize">end</property>
+        </object>
+      </child>
+      <child>
+        <object class="GtkLabel" id="lbl_book_name">
+          <property name="label"></property>
+          <property name="hexpand">True</property>
+          <property name="halign">start</property>
+        </object>
+      </child>
+      <child>
+        <object class="GtkButton" id="btn_audiobook_play_pause">
+          <property name="icon-name">media-playback-start-symbolic</property>
+          <property name="action-name">win.audiobook_play_pause</property>
+          <style>
+            <class name="flat"/>
+          </style>
+        </object>
+      </child>
+    </object>
+  </property>
+
+  <!-- 3. PAINEL EXPANDIDO (O que aparece ao puxar ou clicar) -->
+  <property name="sheet">
+    <object class="GtkBox">
+      <property name="orientation">vertical</property>
+      <property name="spacing">18</property>
+      <property name="margin-start">24</property>
+      <property name="margin-end">24</property>
+      <property name="margin-top">24</property>
+      <property name="margin-bottom">24</property>
+
+      <child>
+        <object class="GtkLabel">
+          <property name="label" translatable="yes">🎵 Bible in Audio Book</property>
+          <property name="ellipsize">end</property>
+          <style>
+            <class name="title-2"/>
+          </style>
+        </object>
+      </child>
+      <child>
+        <object class="BibleAudioBook" id="audiobook"></object>
+      </child>
+      <!--child>
+
+        <object class="GtkButton" id="btn_minimizar">
+          <property name="label">Minimizar</property>
+          <property name="halign">center</property>
+          <style>
+            <class name="pill"/>
+          </style>
+        </object>
+
+      </child-->
+    </object>
+  </property>
+</object>
+
+      </property>
+    </object>
+  </child>
+
+  <!-- Aba 3: Newsletter -->
+  <child>
+    <object class="AdwViewStackPage">
+      <property name="name">newsletter</property>
+      <property name="title" translatable="yes">Newsletter</property>
+      <property name="icon-name">newspaper-symbolic</property>
+      <property name="child">
+
+        <object class="GtkOverlay">
+          <!-- O conteúdo principal do Overlay (fica ao fundo) -->
+          <property name="child">
+            <object class="AdwBin"></object>
+            <!--object class="WebKitWebView" id="webview_newsletter">
+              <property name="vexpand">True</property>
+              <property name="hexpand">True</property>
+            </object-->
+          </property>
+
+          <!-- Elemento flutuante adicionado como overlay -->
+          <child type="overlay">
+            <object class="GtkBox">
+              <!-- Alinha a caixa de botões no canto inferior esquerdo -->
+              <property name="halign">end</property>
+              <property name="orientation">vertical</property>
+              <property name="valign">end</property>
+              <!-- Espaçamento externo (margem) e interno do canto da janela -->
+              <property name="margin-end">6</property>
+              <property name="margin-start">12</property>
+              <property name="margin-bottom">12</property>
+              <property name="spacing">6</property>
+
+              <child>
+                <object class="GtkButton" id="btn_music">
+                  <property name="icon-name">folder-music-symbolic</property>
+                  <property name="tooltip-text" translatable="yes">Go to the Music</property>
+                  <!-- Classe CSS 'osd' (On-Screen Display) deixa os botões flutuantes e elegantes -->
+                  <style>
+                    <class name="osd"/>
+                    <class name="circular"/>
+                  </style>
+                </object>
+              </child>
+
+              <child>
+                <object class="GtkButton" id="btn_home">
+                  <property name="icon-name">user-home-symbolic</property>
+                  <property name="tooltip-text" translatable="yes">Go to the Home</property>
+                  <!-- Classe CSS 'osd' (On-Screen Display) deixa os botões flutuantes e elegantes -->
+                  <style>
+                    <class name="osd"/>
+                    <class name="circular"/>
+                  </style>
+                </object>
+              </child>
+            </object>
+          </child>
+        </object>
+
+      </property>
+    </object>
+  </child>
+
+  <child>
+    <object class="AdwViewStackPage">
+      <property name="name">history</property>
+      <property name="title" translatable="yes">History</property>
+      <property name="icon-name">document-open-recent-symbolic</property>
+      <property name="visible">false</property>
+      <property name="child">
+        <object class="BibleHistory" id="history"></object>
+      </property>
+    </object>
+  </child>
+
+</object>
+
+        </property>
+      </object>
+    </property>
+  </template>
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_User</attribute>
+        <attribute name="action">app.user</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Preferences</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+        <attribute name="action">app.shortcuts</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About Holy Bible</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>
+

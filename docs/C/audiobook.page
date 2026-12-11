@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/"
+	  type="topic" style="task"
+      id="audiobook">
+
+  <info>
+    <link type="guide" xref="index#features"/>
+    <desc>Access the audiobook.</desc>
+  </info>
+
+  <title>2. Audiobook</title>
+
+  <p>The application supports MP3.</p>
+
+  <steps>
+    <item><p>Open reading mode.</p></item>
+    <item><p>Open the Audio Bible.</p></item>
+    <item><p>The built-in audio player will open.</p></item>
+  </steps>
+</page>

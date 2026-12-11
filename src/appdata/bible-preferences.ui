@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="libadwaita" version="1.4"/>
+  <template class="BiblePreferencesDialog" parent="AdwPreferencesDialog">
+    <property name="title" translatable="yes">Preferences</property>
+
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="title" translatable="yes">Appearance</property>
+        <property name="icon-name">preferences-desktop-theme-symbolic</property>
+
+        <!-- GRUPO 0: FORMATAÇÃO -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Interface</property>
+            <child>
+              <!-- O contêiner horizontal principal onde você selecionou no Inspector -->
+              <object class="AdwActionRow">
+                <property name="selectable">False</property>
+                <property name="margin-top">16</property>
+                <property name="margin-bottom">16</property>
+                <property name="margin-start">24</property>
+                <property name="margin-end">24</property>
+
+                <!-- 1. BLOCO VERTICAL: SEGUIR O SISTEMA -->
+                <child>
+                  <object class="GtkScrolledWindow" id="scrolled_themes">
+                    <property name="hscrollbar-policy">automatic</property> <!-- Ativa scroll horizontal se faltar espaço -->
+                    <property name="vscrollbar-policy">never</property>     <!-- Desativa scroll vertical -->
+                    <property name="propagate-natural-width">True</property>
+
+                    <property name="child">
+                      <!-- Box horizontal para alinhar e agrupar os 3 blocos de temas -->
+                      <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">16</property> <!-- Espaçamento entre os blocos de botões -->
+                        <property name="halign">center</property>
+                        <property name="margin-top">6</property>
+                        <property name="margin-bottom">6</property>
+                        <property name="margin-start">6</property>
+                        <property name="margin-end">6</property>
+
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <property name="halign">center</property>
+                            <child>
+                              <object class="GtkToggleButton" id="btn_theme_system">
+                                <property name="focusable">true</property>
+                                <style>
+                                  <class name="custom-theme-btn"/>
+                                </style>
+                                <child>
+                                  <object class="GtkImage">
+                                    <property name="resource">/org/temple/Bible/themes/images/preview-system.svg</property>
+                                    <property name="pixel-size">120</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <!-- Texto posicionado abaixo e fora da área do botão de alternância -->
+                              <object class="GtkLabel">
+                                <property name="label" translatable="yes">DEFAULT</property>
+                                <style>
+                                  <class name="caption"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <!-- 2. BLOCO VERTICAL: CLARO -->
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <property name="halign">center</property>
+                            <child>
+                              <object class="GtkToggleButton" id="btn_theme_light">
+                                <!-- Vincula este botão ao grupo do primeiro botão para agirem como Radio Buttons -->
+                                <property name="group">btn_theme_system</property>
+                                <property name="focusable">true</property>
+                                <style>
+                                  <class name="custom-theme-btn"/>
+                                </style>
+                                <child>
+                                  <object class="GtkImage">
+                                    <property name="resource">/org/temple/Bible/themes/images/preview-light.svg</property>
+                                    <property name="pixel-size">120</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="label" translatable="yes">Light</property>
+                                <style>
+                                  <class name="caption"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <!-- 3. BLOCO VERTICAL: ESCURO -->
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <property name="halign">center</property>
+                            <child>
+                              <object class="GtkToggleButton" id="btn_theme_dark">
+                                <property name="group">btn_theme_system</property>
+                                <property name="focusable">true</property>
+                                <style>
+                                  <class name="custom-theme-btn"/>
+                                </style>
+                                <child>
+                                  <object class="GtkImage">
+                                    <property name="resource">/org/temple/Bible/themes/images/preview-dark.svg</property>
+                                    <property name="pixel-size">120</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="label" translatable="yes">Dark</property>
+                                <style>
+                                  <class name="caption"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                      </object>
+                    </property>
+                  </object>
+                </child>
+
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- GRUPO 1: FORMATAÇÃO -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Text Formatting</property>
+
+            <!-- Alignment (Flat Group) -->
+            <child>
+              <object class="AdwActionRow">
+                <property name="title" translatable="yes">Alignment</property>
+                <property name="focusable">false</property>
+                <child>
+                  <object class="AdwToggleGroup" id="toggle_justification">
+                    <property name="valign">center</property>
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                    <child>
+                      <object class="AdwToggle" id="btn_left">
+                        <property name="icon-name">format-justify-left-symbolic</property>
+                        <property name="tooltip" translatable="yes">Left Align</property>
+                        <property name="name">left</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwToggle" id="btn_center">
+                        <property name="icon-name">format-justify-center-symbolic</property>
+                        <property name="tooltip" translatable="yes">Center Align</property>
+                        <property name="name">center</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwToggle" id="btn_right">
+                        <property name="icon-name">format-justify-right-symbolic</property>
+                        <property name="tooltip" translatable="yes">Right Align</property>
+                        <property name="name">right</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwToggle" id="btn_justify">
+                        <property name="icon-name">format-justify-fill-symbolic</property>
+                        <property name="tooltip" translatable="yes">Justify</property>
+                        <property name="name">fill</property>
+                      </object>
+                    </child>
+                  </object>
+
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- GRUPO 2: TIPOGRAFIA -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Typography</property>
+            <child>
+              <object class="AdwActionRow">
+                <property name="title" translatable="yes">Viewer Font</property>
+                <property name="subtitle" translatable="yes">Choose the font type and size.</property>
+                <child>
+                  <object class="GtkFontDialogButton" id="btn_font">
+                    <property name="valign">center</property>
+                    <property name="dialog">
+                      <object class="GtkFontDialog"/>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwEntryRow" id="row_font_family">
+                <property name="title" translatable="yes">Font Family</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSpinRow" id="row_font_size">
+                <property name="title" translatable="yes">Font Size</property>
+                <property name="adjustment">
+                  <object class="GtkAdjustment">
+                    <property name="lower">6</property>
+                    <property name="upper">72</property>
+                    <property name="step-increment">1</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+      </object>
+    </child>
+
+
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="title" translatable="yes">Search</property>
+        <property name="icon-name">system-search-symbolic</property>
+
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Search Settings</property>
+
+            <!-- Modo de Visualização (Grid vs List) -->
+            <child>
+              <object class="AdwActionRow">
+                <property name="title" translatable="yes">Display Mode</property>
+                <property name="subtitle" translatable="yes">Choose how search results will be displayed</property>
+                <property name="focusable">false</property>
+                <child>
+                  <!-- AdwToggleGroup plano usando active-name para vincular a String -->
+                  <object class="AdwToggleGroup" id="toggle_search_view">
+                    <property name="valign">center</property>
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                    <child>
+                      <object class="AdwToggle" id="btn_grid">
+                        <property name="icon-name">view-grid-symbolic</property>
+                        <property name="tooltip" translatable="yes">Grid</property>
+                        <property name="name">grid</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwToggle" id="btn_list">
+                        <property name="icon-name">view-list-symbolic</property>
+                        <property name="tooltip" translatable="yes">List</property>
+                        <property name="name">list</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <!-- Limite de Resultados -->
+            <child>
+              <object class="AdwSpinRow" id="row_search_limit">
+                <property name="title" translatable="yes">Result Limit</property>
+                <property name="subtitle" translatable="yes">Maximum number of items displayed per search</property>
+                <property name="adjustment">
+                  <object class="GtkAdjustment">
+                    <property name="lower">5</property>
+                    <property name="upper">80</property>
+                    <property name="step-increment">5</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="title" translatable="yes">Advanced</property>
+        <property name="name">advanced</property>
+        <property name="icon-name">preferences-system-symbolic</property>
+
+        <!-- GRUPO 3: IDIOMA -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Language</property>
+            <child>
+              <object class="AdwEntryRow" id="row_locale">
+                <property name="title" translatable="yes">Language Code</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="combo_versions">
+                <property name="title" translatable="yes">Versions Bible</property>
+                <property name="subtitle" translatable="yes">Select a version</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwActionRow">
+                <property name="title" translatable="yes">Sincronizar Tradução Selecionada</property>
+                <property name="subtitle" translatable="yes">Limpa o cache anterior e recarrega os livros e versículos imediatamente</property>
+                <child type="suffix">
+                  <object class="GtkBox">
+                    <property name="spacing">8</property>
+                    <property name="valign">center</property>
+                    <child>
+                      <object class="GtkButton" id="btn_apply_version">
+                        <property name="label" translatable="yes">Atualizar Agora</property>
+                        <style>
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="btn_remove_version">
+                        <property name="label" translatable="yes">Remover</property>
+                        <style>
+                          <class name="destructive-action"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- GRUPO 4: IMPORTAÇÃO -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Import Data</property>
+            <child>
+              <object class="AdwActionRow">
+                <property name="title" translatable="yes">Import Settings</property>
+                <property name="subtitle" translatable="yes">Load database from a backup file.</property>
+                <child>
+                  <object class="GtkButton" id="btn_import">
+                    <property name="valign">center</property>
+                    <property name="label" translatable="yes">Import</property>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- GRUPO 5: EXPORTAÇÃO -->
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Export Data</property>
+            <child>
+              <object class="AdwActionRow">
+                <property name="title" translatable="yes">Export Settings</property>
+                <property name="subtitle" translatable="yes">Save current database to a file.</property>
+                <child>
+                  <object class="GtkButton" id="btn_export">
+                    <property name="valign">center</property>
+                    <property name="label" translatable="yes">Export</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+      </object>
+    </child>
+
+  </template>
+</interface>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 640 640"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="chart-gantt-solid-full.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.36139676"
+     inkscape:cx="413.67278"
+     inkscape:cy="384.61884"
+     inkscape:window-width="1366"
+     inkscape:window-height="652"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+  <path
+     d="M128 128C128 110.3 113.7 96 96 96C78.3 96 64 110.3 64 128L64 464C64 508.2 99.8 544 144 544L544 544C561.7 544 576 529.7 576 512C576 494.3 561.7 480 544 480L144 480C135.2 480 128 472.8 128 464L128 128zM224 128C206.3 128 192 142.3 192 160C192 177.7 206.3 192 224 192L320 192C337.7 192 352 177.7 352 160C352 142.3 337.7 128 320 128L224 128zM288 240C270.3 240 256 254.3 256 272C256 289.7 270.3 304 288 304L416 304C433.7 304 448 289.7 448 272C448 254.3 433.7 240 416 240L288 240zM448 352C430.3 352 416 366.3 416 384C416 401.7 430.3 416 448 416L512 416C529.7 416 544 401.7 544 384C544 366.3 529.7 352 512 352L448 352z"
+     id="path1"
+     style="fill:#808080" />
+  <g
+     transform="matrix(12.014586,0,0,12.014586,-978.38536,-6212.5892)"
+     fill="#808080"
+     id="g3">
+    <rect
+       x="97"
+       y="540"
+       width="5"
+       height="2"
+       rx="1"
+       ry="1"
+       id="rect1" />
+    <path
+       d="m 103.53,543 a 1.5,1.5 0 0 0 -0.10547,0.002 1.5,1.5 0 0 0 -1.1426,0.62696 6.5,6.5 0 0 0 -3.1133,-0.6211 6.5,6.5 0 0 0 -6.1602,6.8223 6.5,6.5 0 0 0 6.8223,6.1621 6.5,6.5 0 0 0 6.1621,-6.8203 v -0.004 a 6.5,6.5 0 0 0 -1.377,-3.666 1.5,1.5 0 0 0 0.38282,-1.0781 1.5,1.5 0 0 0 -1.4688,-1.4238 z m -3.7598,1.0059 a 5.5,5.5 0 0 1 5.2227,5.2129 v 0.004 a 5.5,5.5 0 0 1 -5.2129,5.7695 5.5,5.5 0 0 1 -5.7715,-5.2129 5.5,5.5 0 0 1 5.2109,-5.7715 5.5,5.5 0 0 1 0.55078,-0.002 z"
+       id="path1-3" />
+    <path
+       d="m 99.3,545 h 0.5 l 0.2,5 h -1 z"
+       id="path2" />
+    <path
+       d="m 100.5,549.45 a 1,1 0 0 1 -0.94798,1.0493 1,1 0 0 1 -1.0494,-0.94781 1,1 0 0 1 0.94764,-1.0496 1,1 0 0 1 1.0497,0.94748"
+       id="path3" />
+  </g>
+</svg>

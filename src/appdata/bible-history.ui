@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="BibleHistory" parent="AdwBin">
+    <property name="child">
+
+      <object class="AdwNavigationView" id="nav_view">
+        <!-- Página Inicial / Principal (ex: sua barra lateral) -->
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">main</property>
+            <property name="title" translatable="yes">Home</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">horizontal</property>
+                    <property name="homogeneous">true</property>
+                    <property name="margin-top">5</property>
+                    <property name="margin-bottom">5</property>
+                    <child>
+                      <object class="GtkButton" id="btn_marks">
+                        <property name="label" translatable="yes">Text Highlighted</property>
+                        <property name="margin-start">5</property>
+                        <property name="margin-end">5</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="btn_notes">
+                        <property name="label" translatable="yes">Notes</property>
+                        <property name="margin-start">5</property>
+                        <property name="margin-end">5</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="AdwClamp">
+                    <child>
+                      <object class="GtkBox" id="box_home_content">
+                        <property name="orientation">vertical</property>
+                        <property name="margin-top">30</property>
+                        <child>
+                          <object class="AdwSpinner">
+                              <property name="visible">False</property>
+                            <property name="margin-top">30</property>
+                            <property name="halign">center</property>
+                            <property name="valign">center</property>
+                            <property name="width-request">48</property>
+                            <property name="height-request">48</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+
+    </property>
+
+  </template>
+</interface>

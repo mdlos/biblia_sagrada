@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="BibleImportFormZefania" parent="AdwNavigationPage">
+    <property name="title" translatable="yes">Zefania Files Configure</property>
+    <property name="tag">import-preload-zefania</property>
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+
+          <!-- O ToolbarView gerencia a barra de topo fixa e o conteúdo abaixo -->
+          <object class="AdwToolbarView">
+
+            <!-- BARRA SUPERIOR (HEADER BAR) -->
+            <child type="top">
+              <object class="AdwHeaderBar" id="header_bar">
+                <!-- Botão de retorno/voltar nativo -->
+                <property name="show-back-button">True</property>
+                <property name="show-end-title-buttons">False</property>
+                <property name="show-title">False</property>
+              </object>
+            </child>
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <property name="content">
+              <object class="AdwToastOverlay" id="toast_overlay">
+                <property name="child">
+                  <object class="GtkScrolledWindow">
+                    <property name="vexpand">True</property>
+                    <property name="hexpand">True</property>
+                    <!--property name="has-frame">True</property-->
+                    <style>
+                      <class name="view"/> <!-- Estilo arredondado moderno -->
+                    </style>
+
+                    <property name="child">
+                      <!-- Box vertical para segurar o formulário e depois os botões de ação -->
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">24</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="margin-start">18</property>
+                        <property name="margin-end">18</property>
+
+                        <!-- Seu formulário anterior -->
+                        <child>
+                          <object class="AdwPreferencesPage">
+                            <property name="vexpand">True</property>
+
+                            <!-- SEÇÃO: VERSÃO -->
+                            <child>
+                              <object class="AdwPreferencesGroup">
+                                <property name="title" translatable="yes">Version</property>
+                                <child>
+                                  <object class="AdwEntryRow" id="version_name">
+                                    <property name="title" translatable="yes">Name</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwEntryRow" id="version_locale">
+                                    <property name="title" translatable="yes">Locale</property>
+                                    <property name="tooltip-text" translatable="yes">Set Language Using System Format: en_US</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwEntryRow" id="version_code">
+                                    <property name="title" translatable="yes">Code</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSpinRow" id="version_oars">
+                                    <property name="title" translatable="yes">OARS</property>
+                                    <property name="tooltip-text" translatable="yes">Determine the minimum age of this version of the Bible since its publication.</property>
+
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="value">0</property>
+                                        <property name="lower">0</property>
+                                        <property name="upper">22</property>
+                                        <property name="step-increment">1</property>
+                                        <property name="page-increment">5</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                            <!-- SEÇÃO: IMPORTAÇÃO -->
+                            <child>
+                              <object class="AdwPreferencesGroup">
+                                <property name="title" translatable="yes">Notes</property>
+                                <child>
+                                  <object class="AdwSwitchRow" id="switch_ignore_notes">
+                                    <property name="title" translatable="yes">Ignore Notes</property>
+                                    <property name="subtitle" translatable="yes">Ignore the import and retrieval of comments related to the verses</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                            <!-- SEÇÃO: IMPORTAÇÃO -->
+                            <child>
+                              <object class="AdwPreferencesGroup">
+                                <property name="title" translatable="yes">Importation</property>
+                                <child>
+                                  <object class="AdwSwitchRow" id="switch_overwrite">
+                                    <property name="title" translatable="yes">Overwrite</property>
+                                    <property name="subtitle" translatable="yes">Replace existing data if a conflict occurs</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSwitchRow" id="switch_ignore_warnings">
+                                    <property name="title" translatable="yes">Ignore Warnings</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwEntryRow" id="entry_module">
+                                    <property name="title" translatable="yes">Module</property>
+                                    <property name="editable">False</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwEntryRow" id="entry_model">
+                                    <property name="title" translatable="yes">Model</property>
+                                    <property name="editable">False</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwComboRow" id="combo_status">
+                                    <property name="title" translatable="yes">Status</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <!-- BOTÕES DE AÇÃO NO FINAL -->
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">12</property>
+                            <property name="halign">end</property> <!-- Alinha os botões à direita -->
+
+                            <!-- Botão Salvar -->
+                            <child>
+                              <object class="GtkButton" id="btn_save">
+                                <property name="label" translatable="yes">Save</property>
+                                <style>
+                                  <class name="pill"/> <!-- Estilo arredondado moderno -->
+                                </style>
+                              </object>
+                            </child>
+
+                            <!-- Botão Salvar e Fechar -->
+                            <child>
+                              <object class="GtkButton" id="btn_save_and_close">
+                                <property name="label" translatable="yes">Save and Close</property>
+                                <style>
+                                  <class name="pill"/>
+                                  <class name="suggested-action"/> <!-- Destaca como ação principal (Azul) -->
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                      </object>
+                    </property>
+                  </object>
+
+
+                </property>
+              </object>
+
+            </property>
+
+          </object>
+
+        </child>
+      </object>
+    </property>
+
+
+  </template>
+</interface>

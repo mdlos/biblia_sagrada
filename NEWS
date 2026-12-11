@@ -1,0 +1,112 @@
+Major Changes in 0.2.0-stable:
+* Updated Migrations Functios;
+* Updated plugin functions; and
+* Updated translations.
+
+Major Changes in 0.1.20-beta:
+* Updated Timeline plugin; and
+* Updated translations.
+
+Major Changes in 0.1.19-beta:
+* Updated Lib ORM;
+* Added Timeline plugin; and
+* Updated translations.
+
+Major Changes in 0.1.18-stable:
+* Updated history add warnings when empty;
+* Updated dictionary plugin; and
+* Updated translations.
+
+Major Changes in 0.1.17-stable:
+* Added translations - French and Italian;
+* Updated dictionary plugin; and
+* Updated translations.
+
+Major Changes in 0.1.16-stable:
+* Added support for the e.g. bible://Gen.3.1-3 URL scheme;
+* Added support for opening files in .bible format;
+* Added thumbnails for the .bible file format;
+* Added a warning message for when there is no data in the plugins; and
+* Updated translations.
+
+Major Changes in 0.1.15-stable:
+* Added navigating-3d plugin;
+* Added in Navigating through biblical locations - Temple Herode; and
+* Updated translations.
+
+Major Changes in 0.1.14-stable:
+* Added plugin functionality;
+* Added quiz plugin;
+* Added dictionary plugin; and
+* Updated translations.
+
+Major Changes in 0.1.13-stable:
+* Updated GUI Preferences Themes - Support Mobile;
+* Updated translations.
+
+Major Changes in 0.1.12-stable:
+* Added Book Version - Texto español NTBT © 2026 BibliaTodo LLC;
+* Added a theme selector, new buttons in appearance settings;
+* The chosen theme is selected upon opening the application;
+* Updated support for importing Zefania XML files;
+* Fixed compare version App and Database migrations; and
+* Updated translations.
+
+Major Changes in 0.1.11-stable:
+* Added support for importing Zefania XML files.
+* Added a configuration interface for Zefania imports.
+* Added a progress bar to track the import and export process.
+* Added a response banner upon completion of an import or export.
+* Updated translations.
+
+Major Changes in 0.1.10-stable:
+* Updated translations.
+
+Major Changes in 0.1.9-stable:
+* Add TAGs in Promisses; and
+* Updated translations.
+
+Major Changes in 0.1.8-stable:
+* FIXED - Light Buttons 'flat' in 'SlydeVerses';
+* Fixed the "next" and "previous" buttons on the Bible slide; they were invisible when using the light theme.
+* Implements data import and export interface (#2);
+* Change the 'date_birth' field Widget to use GtkCalendar;
+* Application Define Real Lang or Setting Lang; and
+* Updated translations.
+
+Major Changes in 0.1.7-stable:
+* FIXED Font Size;
+* Help Project Pages and add Yelp Support; and
+* Updated translations.
+
+Major Changes in 0.1.6-stable:
+* Updated User Interface;
+* Add Android Build; and
+* Updated translations.
+
+Major Changes in 0.1.5-stable:
+* Updated User Interface;
+* Updated User Quiz (Achievements and Medals);
+* Add Migrations Module; and
+* Updated translations.
+
+Major Changes in 0.1.4-beta:
+* Add User Interface;
+* Updated MetaInfo; and
+* Updated translations.
+
+Major Changes in 0.1.3-beta:
+* Updated MetaInfo.
+
+Major Changes in 0.1.2-beta:
+* Updated translations.
+
+Major Changes in 0.1.1-beta:
+* Update Import and Export Data CSV;
+* Add in History GUI Highlights and Notes;
+* in Windows add mode Subsystem GUI;
+* Changes the app language according to the setting in the app's configuration area;
+* Updated translations.
+
+Major Changes in 0.1.0-beta:
+* Start Project.

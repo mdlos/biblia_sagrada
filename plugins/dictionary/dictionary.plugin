@@ -1,0 +1,7 @@
+[Plugin]
+Module=dictionary
+Name=Bible Dictionary
+Description=Consulta termos, nomes e significados bíblicos no banco de dados.
+Authors=Teofanes Paz
+Copyright=Copyright © 2026 Teofanes Paz
+Website=https://gitlab.com

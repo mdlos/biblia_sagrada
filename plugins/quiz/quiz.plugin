@@ -1,0 +1,7 @@
+[Plugin]
+Module=quiz
+Name=Test your knowledge
+Description=Responda perguntas bíblicas, ganhe talentos e conquiste medalhas.
+Authors=Teofanes Paz
+Copyright=Copyright © 2026 Teofanes Paz
+Website=https://gitlab.com

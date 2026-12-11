@@ -4,6 +4,22 @@ Aplicativo completo de estudo bíblico offline para Linux (**GTK4 / Libadwaita**
 
 ---
 
+## Capturas de Tela
+
+| Modo Claro (Leitura) | Modo Escuro (Leitura) |
+| :---: | :---: |
+| ![Modo Claro](docs/screenshots/bible-light-mode.png) | ![Modo Escuro](docs/screenshots/bible-dark-mode.png) |
+
+| Áudio Neural Offline (Piper TTS) | Pesquisa e Seleção de Livros |
+| :---: | :---: |
+| ![Áudio Neural](docs/screenshots/bible-dark-mode-audiobook.png) | ![Pesquisa Bíblica](docs/screenshots/bible-search-dark-mode.png) |
+
+| Importação e Exportação (Zefania XML) | Teste seus Conhecimentos (Quiz Bíblico) |
+| :---: | :---: |
+| ![Importação e Exportação](docs/screenshots/bible-dark-mode-ie.png) | ![Quiz Bíblico](docs/screenshots/bible-dark-mode-quiz.png) |
+
+---
+
 ## Principais Recursos
 
 - **6 Traduções em Português (`pt_BR`) Embutidas:**
@@ -29,6 +45,16 @@ Aplicativo completo de estudo bíblico offline para Linux (**GTK4 / Libadwaita**
 
 ---
 
+## Como Usar a Bíblia
+
+- **Alternar Traduções:** Acesse **Preferências (`☰` → Preferências) → Versões da Bíblia**, escolha a tradução desejada e clique em **Atualizar Agora** para limpar o cache anterior e atualizar o texto imediatamente.
+- **Ouvir a Narração (Piper TTS):** Selecione qualquer trecho de versículos com o mouse e clique em **Play** na barra inferior para ouvir apenas a seleção, ou clique em **Play** sem seleção para ouvir o capítulo inteiro; clique novamente para parar na hora.
+- **Pesquisar e Navegar:** Na aba **Pesquisa**, digite palavras ou expressões para buscar em toda a Bíblia ou clique diretamente em qualquer livro da tradução ativa.
+- **Importar Novas Bíblias ou Backups:** Em **Preferências → Importar**, selecione arquivos **Zefania XML (`*.xml`)**, `.bible` ou `.zip` para adicionar novas versões ou restaurar suas marcações e anotações.
+- **Explorar Plugins:** Abra o menu lateral para acessar o **Dicionário Bíblico**, testar seus conhecimentos no **Quiz Bíblico**, navegar pela **Linha do Tempo** ou visitar o **Templo de Salomão em 3D**.
+
+---
+
 ## Como Instalar no Linux
 
 ### 1. Ubuntu, Debian e Derivados (Pacote `.deb` Autocontido)
@@ -47,7 +73,7 @@ makepkg -si
 Clone o repositório e execute o script de instalação:
 ```bash
 git clone https://github.com/mdlos/biblia_sagrada
-cd bible
+cd biblia_sagrada
 ./instalar.sh
 ```
 
@@ -59,6 +85,7 @@ cd bible
 ---
 
 ## Créditos e Licença
+
 - Baseado no projeto original [Holy Bible](https://gitlab.com) de **Teofanes Paz**.
 - Adaptação `pt_BR`, integração Piper TTS neural, importador Zefania XML estendido, tradução 3D e empacotamento multi-distro por **Marcio de Arruda Fonseca**.
 - Distribuído sob a licença **LGPL-3.0-or-later** (consulte o arquivo `COPYING`).

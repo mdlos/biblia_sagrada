@@ -158,7 +158,7 @@ get_default_home (void)
 
   if (str == NULL) {
     g_autofree gchar* prefix = tools_locale_get_default_prefix();
-    str = g_strdup_printf ("https://www.universal.org/%s", prefix);
+    str = g_strdup ("https://www.youtube.com/@HernandesDiasLopesOficial");
   }
 
   // g_message ("URL Churches: %s", str);
@@ -174,7 +174,7 @@ on_home_clicked(GtkButton *btn, WebKitWebView *web_view) {
 
 static void
 on_music_clicked(GtkButton *btn, WebKitWebView *web_view) {
-  webkit_web_view_load_uri(web_view, "https://www.universal.org/radio-6/");
+  webkit_web_view_load_uri(web_view, "https://www.youtube.com/watch?v=RmG55Rv8c18");
 }
 #endif
 

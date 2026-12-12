@@ -86,6 +86,6 @@ cd biblia_sagrada
 
 ## Créditos e Licença
 
-- Baseado no projeto original [Holy Bible](https://gitlab.com) de **Teofanes Paz**.
+- Baseado no projeto original: [https://gitlab.comteofanesp12/bible](https://gitlab.comteofanesp12/bible).
 - Adaptação `pt_BR`, integração Piper TTS neural, importador Zefania XML estendido, tradução 3D e empacotamento multi-distro por **Marcio de Arruda Fonseca**.
 - Distribuído sob a licença **LGPL-3.0-or-later** (consulte o arquivo `COPYING`).

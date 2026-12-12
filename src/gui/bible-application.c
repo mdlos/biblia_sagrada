@@ -500,7 +500,10 @@ bible_application_about_action (GSimpleAction *action,
                                 GVariant      *parameter,
                                 gpointer       user_data)
 {
-  static const char *developers[] = {"https://gitlab.com", "Marcio de Arruda Fonseca (Versão pt_BR, Áudio Neural Piper TTS, 3D & Apócrifos)", NULL};
+  static const char *developers[] = {
+    "Marcio de Arruda Fonseca https://github.com/mdlos/biblia_sagrada",
+    NULL
+  };
   BibleApplication *self = user_data;
   GtkWindow *window = NULL;
 
@@ -512,12 +515,12 @@ bible_application_about_action (GSimpleAction *action,
                          "application-name", _("Bible"),
                          "application-icon", APPLICATION_ID,
                          "developer-name", "https://gitlab.com", "Marcio de Arruda Fonseca (Versão pt_BR, Áudio Neural Piper TTS, 3D & Apócrifos)",
-                         "translator-credits", _("translator-credits"),
-                         "version", PACKAGE_VERSION,
+                         "translator-credits", "Marcio de Arruda Fonseca https://github.com/mdlos/biblia_sagrada",
+                         "version", "0.3.0",
                          "developers", developers,
                          "support-url", "https://teofanesp12.gitlab.io/bible/home",//"help:" APPLICATION_ID,
                          "issue-url", "https://gitlab.com/teofanesp12/bible/issues",
-                         "copyright", "© 2026 https://gitlab.com",
+                         "copyright", "© 2026 Marcio de Arruda Fonseca",
                          "license-type", GTK_LICENSE_LGPL_3_0,
                          NULL);
 }

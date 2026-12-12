@@ -293,6 +293,17 @@
               <property name="spacing">6</property>
 
               <child>
+                <object class="GtkButton" id="btn_kids">
+                  <property name="icon-name">starred-symbolic</property>
+                  <property name="tooltip-text">Conteúdo da Bíblia Infantil</property>
+                  <style>
+                    <class name="osd"/>
+                    <class name="circular"/>
+                  </style>
+                </object>
+              </child>
+
+              <child>
                 <object class="GtkButton" id="btn_music">
                   <property name="icon-name">folder-music-symbolic</property>
                   <property name="tooltip-text" translatable="yes">Go to the Music</property>

@@ -173,6 +173,11 @@ on_home_clicked(GtkButton *btn, WebKitWebView *web_view) {
 }
 
 static void
+on_kids_clicked(GtkButton *btn, WebKitWebView *web_view) {
+  webkit_web_view_load_uri(web_view, "https://youtube.com@Jardimdashist%C3%B3riasb%C3%ADblicas/playlists");
+}
+
+static void
 on_music_clicked(GtkButton *btn, WebKitWebView *web_view) {
   webkit_web_view_load_uri(web_view, "https://www.youtube.com/watch?v=RmG55Rv8c18");
 }
@@ -229,6 +234,7 @@ bible_window_class_init (BibleWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, BibleWindow, btn_audiobook_play_pause);
   gtk_widget_class_bind_template_child (widget_class, BibleWindow, audiobook);
   // gtk_widget_class_bind_template_child (widget_class, BibleWindow, webview_newsletter);
+  gtk_widget_class_bind_template_child (widget_class, BibleWindow, btn_kids);
   gtk_widget_class_bind_template_child (widget_class, BibleWindow, btn_music);
   gtk_widget_class_bind_template_child (widget_class, BibleWindow, btn_home);
   gtk_widget_class_bind_template_child (widget_class, BibleWindow, btn_history);
@@ -263,6 +269,7 @@ bible_window_init (BibleWindow *self)
   gtk_overlay_set_child ( GTK_OVERLAY (adw_view_stack_page_get_child (page)), GTK_WIDGET (self->webview_newsletter) );
 
   g_signal_connect(self->btn_home, "clicked", G_CALLBACK(on_home_clicked), self->webview_newsletter);
+  g_signal_connect(self->btn_kids, "clicked", G_CALLBACK(on_kids_clicked), self->webview_newsletter);
   g_signal_connect(self->btn_music, "clicked", G_CALLBACK(on_music_clicked), self->webview_newsletter);
 #else
   adw_view_stack_page_set_visible (page, FALSE);

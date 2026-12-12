@@ -77,7 +77,32 @@ speak_with_embedded_piper (const gchar *text)
     base_dir = "/usr/local/share/bible/tts";
 
   g_autofree gchar *piper_bin = g_build_filename (base_dir, "bin", "piper", NULL);
-  g_autofree gchar *voice_onnx = g_build_filename (base_dir, "voice", "pt_BR-faber-medium.onnx", NULL);
+  const gchar *selected_voice = "pt_BR-faber-medium.onnx";
+  GSettings *vs = g_settings_new ("org.temple.Bible");
+  gint cur_vid = g_settings_get_int (vs, "locale-version");
+  g_object_unref (vs);
+
+  g_autofree gchar *db_v = tools_database_get_caminho_db_final ();
+  g_autofree gchar *q_ver = g_strdup_printf (
+    "sqlite3 \"%s\" \"SELECT lower(version || ' ' || locale) FROM bibleVersion WHERE id=%d;\"",
+    db_v, cur_vid
+  );
+  g_autofree gchar *ver_info = NULL;
+  if (g_spawn_command_line_sync (q_ver, &ver_info, NULL, NULL, NULL) && ver_info != NULL) {
+    if (strstr (ver_info, "hebraic") != NULL ||
+        strstr (ver_info, "hebrew") != NULL ||
+        strstr (ver_info, "bhs") != NULL ||
+        strstr (ver_info, "tanakh") != NULL ||
+        strstr (ver_info, "westminster") != NULL ||
+        strstr (ver_info, " he") != NULL) {
+      g_autofree gchar *he_path = g_build_filename (base_dir, "voice", "he_IL-rob-medium.onnx", NULL);
+      if (g_file_test (he_path, G_FILE_TEST_EXISTS)) {
+        selected_voice = "he_IL-rob-medium.onnx";
+      }
+    }
+  }
+
+  g_autofree gchar *voice_onnx = g_build_filename (base_dir, "voice", selected_voice, NULL);
 
   if (!g_file_test (piper_bin, G_FILE_TEST_IS_EXECUTABLE) || !g_file_test (voice_onnx, G_FILE_TEST_EXISTS))
     return FALSE;

@@ -44,7 +44,7 @@ Version: ${PKG_VER}
 Section: education
 Priority: optional
 Architecture: ${ARCH}
-Depends: libgtk-4-1, libadwaita-1-0, libwebkitgtk-6.0-4, libjson-glib-1.0-0, libzip4 | libzip5, libxml2, libpeas-2-0, libgstreamer1.0-0, sqlite3, pipewire-bin
+Depends: libgtk-4-1, libadwaita-1-0, libwebkitgtk-6.0-4, libjson-glib-1.0-0, libzip4 | libzip5, libxml2, libpeas-2-0, libgstreamer1.0-0, sqlite3, pipewire-bin, espeak-ng
 Maintainer: Marcio de Arruda Fonseca <mdlos@github.com>
 Description: Bíblia Sagrada Offline em Português (Traduções, Áudio Neural Piper TTS, Dicionário, Quiz e Templo 3D)
 CTRL

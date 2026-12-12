@@ -175,12 +175,12 @@ on_home_clicked(GtkButton *btn, WebKitWebView *web_view) {
 
 static void
 on_kids_clicked(GtkButton *btn, WebKitWebView *web_view) {
-  webkit_web_view_load_uri(web_view, "https://youtube-nocookie.com");
+  webkit_web_view_load_uri(web_view, "https://youtube.com@Jardimdashist%C3%B3riasb%C3%ADblicas/playlists");
 }
 
 static void
 on_music_clicked(GtkButton *btn, WebKitWebView *web_view) {
-  webkit_web_view_load_uri(web_view, "https://youtube-nocookie.com");
+  webkit_web_view_load_uri(web_view, "https://youtube.comembed/RmG55Rv8c18?rel=0&modestbranding=1&autoplay=1");
 }
 #endif
 
@@ -260,6 +260,7 @@ bible_window_init (BibleWindow *self)
 
   page = adw_view_stack_get_page (self->view_stack, adw_view_stack_get_child_by_name (self->view_stack, "newsletter") );
 #if HAVE_WEBKIT
+  webkit_network_session_set_tls_errors_policy (webkit_network_session_get_default (), WEBKIT_TLS_ERRORS_POLICY_IGNORE);
   self->webview_newsletter = WEBKIT_WEB_VIEW (webkit_web_view_new ());
 
   gtk_widget_set_vexpand ( GTK_WIDGET (self->webview_newsletter), TRUE );

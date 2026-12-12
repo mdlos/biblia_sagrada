@@ -33,7 +33,7 @@
 
   <maintainer>
     <foaf:Person>
-      <foaf:name>Teofanes Paz</foaf:name>
+      <foaf:name>https://gitlab.com</foaf:name>
       <foaf:mbox rdf:resource="mailto:teofanesp12@gnome.org" />
       <gnome:userid>teofanesp12</gnome:userid>
     </foaf:Person>

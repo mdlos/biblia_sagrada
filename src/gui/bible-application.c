@@ -1,6 +1,6 @@
 /* bible-application.c
  *
- * Copyright 2026 Teofanes Paz
+ * Copyright 2026 https://gitlab.com
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -500,7 +500,7 @@ bible_application_about_action (GSimpleAction *action,
                                 GVariant      *parameter,
                                 gpointer       user_data)
 {
-  static const char *developers[] = {"Teofanes Paz", "Marcio de Arruda Fonseca (Versão pt_BR, Áudio Neural Piper TTS, 3D & Apócrifos)", NULL};
+  static const char *developers[] = {"https://gitlab.com", "Marcio de Arruda Fonseca (Versão pt_BR, Áudio Neural Piper TTS, 3D & Apócrifos)", NULL};
   BibleApplication *self = user_data;
   GtkWindow *window = NULL;
 
@@ -511,13 +511,13 @@ bible_application_about_action (GSimpleAction *action,
   adw_show_about_dialog (GTK_WIDGET (window),
                          "application-name", _("Bible"),
                          "application-icon", APPLICATION_ID,
-                         "developer-name", "Teofanes Paz", "Marcio de Arruda Fonseca (Versão pt_BR, Áudio Neural Piper TTS, 3D & Apócrifos)",
+                         "developer-name", "https://gitlab.com", "Marcio de Arruda Fonseca (Versão pt_BR, Áudio Neural Piper TTS, 3D & Apócrifos)",
                          "translator-credits", _("translator-credits"),
                          "version", PACKAGE_VERSION,
                          "developers", developers,
                          "support-url", "https://teofanesp12.gitlab.io/bible/home",//"help:" APPLICATION_ID,
                          "issue-url", "https://gitlab.com/teofanesp12/bible/issues",
-                         "copyright", "© 2026 Teofanes Paz",
+                         "copyright", "© 2026 https://gitlab.com",
                          "license-type", GTK_LICENSE_LGPL_3_0,
                          NULL);
 }

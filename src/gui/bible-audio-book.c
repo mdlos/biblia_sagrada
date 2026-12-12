@@ -120,7 +120,7 @@ speak_with_embedded_piper (const gchar *text)
     g_autofree gchar *voice_onnx = g_build_filename (base_dir, "voice", "pt_BR-faber-medium.onnx", NULL);
 
     if (!g_file_test (piper_bin, G_FILE_TEST_IS_EXECUTABLE) || !g_file_test (voice_onnx, G_FILE_TEST_EXISTS)) {
-      g_unlink (tmp_txt);
+      unlink (tmp_txt);
       return FALSE;
     }
 

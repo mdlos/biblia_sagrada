@@ -89,6 +89,7 @@ struct _BibleWindow
   GtkLabel            *lbl_book_name;
   GtkButton           *btn_audiobook_play_pause;
   BibleAudioBook      *audiobook;
+  GtkBox              *btn_kids;
   GtkBox              *btn_music;
   GtkBox              *btn_home;
   GtkToggleButton     *btn_history;
@@ -174,7 +175,7 @@ on_home_clicked(GtkButton *btn, WebKitWebView *web_view) {
 
 static void
 on_kids_clicked(GtkButton *btn, WebKitWebView *web_view) {
-  webkit_web_view_load_uri(web_view, "https://youtube.com@Jardimdashist%C3%B3riasb%C3%ADblicas/playlists");
+  webkit_web_view_load_uri(web_view, "https://www.youtube.com/@Jardimdashist%C3%B3riasb%C3%ADblicas/playlists");
 }
 
 static void

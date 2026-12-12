@@ -175,12 +175,12 @@ on_home_clicked(GtkButton *btn, WebKitWebView *web_view) {
 
 static void
 on_kids_clicked(GtkButton *btn, WebKitWebView *web_view) {
-  webkit_web_view_load_uri(web_view, "https://youtube.com@Jardimdashist%C3%B3riasb%C3%ADblicas/playlists");
+  webkit_web_view_load_uri(web_view, "https://youtube.com/@Jardimdashist%C3%B3riasb%C3%ADblicas/playlists");
 }
 
 static void
 on_music_clicked(GtkButton *btn, WebKitWebView *web_view) {
-  webkit_web_view_load_uri(web_view, "https://youtube.comembed/RmG55Rv8c18?rel=0&modestbranding=1&autoplay=1");
+  webkit_web_view_load_uri(web_view, "https://youtube.com/embed/RmG55Rv8c18?rel=0&autoplay=1");
 }
 #endif
 

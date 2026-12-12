@@ -67,17 +67,8 @@ find_selected_text_in_widget (GtkWidget *widget)
 }
 
 static gboolean
-speak_with_embedded_piper (const gchar *text)
+is_active_bible_hebrew (void)
 {
-  if (text == NULL || *text == '\0') return FALSE;
-  stop_piper_playback ();
-
-  const gchar *base_dir = "/usr/share/bible/tts";
-  if (!g_file_test (base_dir, G_FILE_TEST_IS_DIR))
-    base_dir = "/usr/local/share/bible/tts";
-
-  g_autofree gchar *piper_bin = g_build_filename (base_dir, "bin", "piper", NULL);
-  const gchar *selected_voice = "pt_BR-faber-medium.onnx";
   GSettings *vs = g_settings_new ("org.temple.Bible");
   gint cur_vid = g_settings_get_int (vs, "locale-version");
   g_object_unref (vs);
@@ -95,17 +86,21 @@ speak_with_embedded_piper (const gchar *text)
         strstr (ver_info, "tanakh") != NULL ||
         strstr (ver_info, "westminster") != NULL ||
         strstr (ver_info, " he") != NULL) {
-      g_autofree gchar *he_path = g_build_filename (base_dir, "voice", "he_IL-rob-medium.onnx", NULL);
-      if (g_file_test (he_path, G_FILE_TEST_EXISTS)) {
-        selected_voice = "he_IL-rob-medium.onnx";
-      }
+      return TRUE;
     }
   }
+  return FALSE;
+}
 
-  g_autofree gchar *voice_onnx = g_build_filename (base_dir, "voice", selected_voice, NULL);
+static gboolean
+speak_with_embedded_piper (const gchar *text)
+{
+  if (text == NULL || *text == '\0') return FALSE;
+  stop_piper_playback ();
 
-  if (!g_file_test (piper_bin, G_FILE_TEST_IS_EXECUTABLE) || !g_file_test (voice_onnx, G_FILE_TEST_EXISTS))
-    return FALSE;
+  const gchar *base_dir = "/usr/share/bible/tts";
+  if (!g_file_test (base_dir, G_FILE_TEST_IS_DIR))
+    base_dir = "/usr/local/share/bible/tts";
 
   g_autofree gchar *tmp_txt = NULL;
   gint fd = g_file_open_tmp ("bible_tts_XXXXXX.txt", &tmp_txt, NULL);
@@ -113,10 +108,27 @@ speak_with_embedded_piper (const gchar *text)
   close (fd);
   g_file_set_contents (tmp_txt, text, -1, NULL);
 
-  g_autofree gchar *cmd = g_strdup_printf (
-    "sh -c 'cat \"%s\" | LD_LIBRARY_PATH=\"%s/bin\" \"%s\" --model \"%s\" --output_raw | (pw-play --rate=22050 --channels=1 --format=s16 - 2>/dev/null || paplay --raw --rate=22050 --channels=1 --format=s16le 2>/dev/null || aplay -r 22050 -f S16_LE -c 1 -t raw - 2>/dev/null) ; rm -f \"%s\"'",
-    tmp_txt, base_dir, piper_bin, voice_onnx, tmp_txt
-  );
+  g_autofree gchar *cmd = NULL;
+
+  if (is_active_bible_hebrew ()) {
+    cmd = g_strdup_printf (
+      "sh -c 'espeak-ng --path=\"%s\" -v he -s 135 -f \"%s\" --stdout | (pw-play - 2>/dev/null || paplay 2>/dev/null || aplay 2>/dev/null) ; rm -f \"%s\"'",
+      base_dir, tmp_txt, tmp_txt
+    );
+  } else {
+    g_autofree gchar *piper_bin = g_build_filename (base_dir, "bin", "piper", NULL);
+    g_autofree gchar *voice_onnx = g_build_filename (base_dir, "voice", "pt_BR-faber-medium.onnx", NULL);
+
+    if (!g_file_test (piper_bin, G_FILE_TEST_IS_EXECUTABLE) || !g_file_test (voice_onnx, G_FILE_TEST_EXISTS)) {
+      g_unlink (tmp_txt);
+      return FALSE;
+    }
+
+    cmd = g_strdup_printf (
+      "sh -c 'cat \"%s\" | LD_LIBRARY_PATH=\"%s/bin\" \"%s\" --model \"%s\" --output_raw | (pw-play --raw --rate=22050 --channels=1 --format=s16 - 2>/dev/null || paplay --raw --rate=22050 --channels=1 --format=s16le 2>/dev/null || aplay -r 22050 -f S16_LE -c 1 -t raw - 2>/dev/null) ; rm -f \"%s\"'",
+      tmp_txt, base_dir, piper_bin, voice_onnx, tmp_txt
+    );
+  }
 
   gchar **argv = NULL;
   if (g_shell_parse_argv (cmd, NULL, &argv, NULL)) {

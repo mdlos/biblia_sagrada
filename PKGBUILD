@@ -6,7 +6,7 @@ pkgdesc="Bíblia Sagrada Offline em Português com Áudio Neural (Piper TTS), 6 
 arch=('x86_64')
 url="https://github.com"
 license=('GPL-3.0-or-later')
-depends=('gtk4' 'libadwaita' 'webkitgtk-6.0' 'json-glib' 'glib2' 'libgda6' 'libzip' 'libxml2' 'libpeas-2' 'gstreamer' 'gst-plugins-good' 'sqlite' 'pipewire')
+depends=('gtk4' 'libadwaita' 'webkitgtk-6.0' 'json-glib' 'glib2' 'libgda6' 'libzip' 'libxml2' 'libpeas-2' 'gstreamer' 'gst-plugins-good' 'sqlite' 'pipewire' 'espeak-ng')
 makedepends=('meson' 'ninja' 'gcc' 'pkgconf' 'itstool' 'gettext')
 source=()
 

@@ -344,7 +344,7 @@ static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWid
   st->verse_text = g_strdup (verse); st->ref_text = g_strdup (ref); st->overlay_alpha = 0.20; st->font_size = 18;
   win = adw_window_new (); st->parent_win = GTK_WINDOW (win);
   gtk_window_set_title (GTK_WINDOW (win), "Criar e Exportar Imagem");
-  gtk_window_set_default_size (GTK_WINDOW (win), 560, 820); gtk_window_set_modal (GTK_WINDOW (win), TRUE);
+  gtk_window_set_default_size (GTK_WINDOW (win), 600, 860); gtk_window_set_modal (GTK_WINDOW (win), TRUE);
   root = gtk_widget_get_root (widget);
   if (GTK_IS_WINDOW (root)) gtk_window_set_transient_for (GTK_WINDOW (win), GTK_WINDOW (root));
   g_object_set_data_full (G_OBJECT (win), "studio-data", st, studio_free);
@@ -356,7 +356,7 @@ static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWid
   scroll = gtk_scrolled_window_new (); vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 8);
   gtk_widget_set_margin_start (vbox, 14); gtk_widget_set_margin_end (vbox, 14); gtk_widget_set_margin_top (vbox, 8); gtk_widget_set_margin_bottom (vbox, 14);
   frame = gtk_frame_new (NULL); da = gtk_drawing_area_new (); st->drawing_area = da;
-  gtk_drawing_area_set_content_width (GTK_DRAWING_AREA (da), 320); gtk_drawing_area_set_content_height (GTK_DRAWING_AREA (da), 320);
+  gtk_drawing_area_set_content_width (GTK_DRAWING_AREA (da), 260); gtk_drawing_area_set_content_height (GTK_DRAWING_AREA (da), 260);
   gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (da), on_studio_draw, st, NULL);
   gtk_frame_set_child (GTK_FRAME (frame), da); gtk_widget_set_halign (frame, GTK_ALIGN_CENTER); gtk_box_append (GTK_BOX (vbox), frame);
   row_bible = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6); slist = gtk_string_list_new (NULL); studio_populate_books (st, slist);
@@ -366,7 +366,7 @@ static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWid
   st->spin_verse_end = gtk_spin_button_new_with_range (1, 176, 1); gtk_box_append (GTK_BOX (row_bible), st->spin_verse_end);
   btn_load = gtk_button_new_with_label ("Carregar"); g_signal_connect (btn_load, "clicked", G_CALLBACK (on_load_verse_clicked), st); gtk_box_append (GTK_BOX (row_bible), btn_load);
   gtk_box_append (GTK_BOX (vbox), row_bible);
-  tv_frame = gtk_frame_new (NULL); tv_sc = gtk_scrolled_window_new (); gtk_widget_set_size_request (tv_sc, -1, 68);
+  tv_frame = gtk_frame_new (NULL); tv_sc = gtk_scrolled_window_new (); gtk_widget_set_size_request (tv_sc, -1, 56);
   tv = gtk_text_view_new (); gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (tv), GTK_WRAP_WORD_CHAR);
   gtk_text_view_set_left_margin (GTK_TEXT_VIEW (tv), 10); gtk_text_view_set_right_margin (GTK_TEXT_VIEW (tv), 10);
   gtk_text_view_set_top_margin (GTK_TEXT_VIEW (tv), 6); gtk_text_view_set_bottom_margin (GTK_TEXT_VIEW (tv), 6);

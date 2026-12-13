@@ -71,6 +71,8 @@ static void _callback_verse_open (GtkWidget *widget, gpointer   data);
 static void _callback_notes_open (GtkWidget *widget, gpointer   data);
 
 static void _clear_list_box (BibleHistory *self);
+#include "bible-notes-postit.h"
+static GtkFlowBox *notes_postit_board = NULL;
 
 static GtkWidget *
 _create_notes_placeholder (void)
@@ -188,6 +190,7 @@ on_btn_marks_clicked (GtkButton *btn, gpointer user_data)
     adw_navigation_view_add (self->nav_view, page);
   }else{
     _clear_list_box (self);
+    notes_postit_board = NULL;
     _fetch_and_append_results_marks (self);
     gtk_adjustment_set_value (self->marks_adj, 0.0);
   }
@@ -221,11 +224,11 @@ on_btn_notes_clicked (GtkButton *btn, gpointer user_data)
     g_signal_connect (self->notes_adj, "value-changed", G_CALLBACK (_on_scroll_changed_notes), self);
 
     self->notes_list_results = GTK_LIST_BOX (gtk_list_box_new ());
-    // gtk_widget_add_css_class (GTK_WIDGET (self->notes_list_results), "boxed-list");
-
+    gtk_list_box_set_selection_mode (self->notes_list_results, GTK_SELECTION_NONE);
+    gtk_widget_add_css_class (GTK_WIDGET (self->notes_list_results), "postit-board");
     gtk_list_box_set_placeholder (self->notes_list_results, _create_notes_placeholder());
-
     g_object_add_weak_pointer (G_OBJECT (self->notes_list_results), (gpointer *) &self->notes_list_results);
+    notes_postit_board = NULL;
 
     _fetch_and_append_results_notes (self);
 
@@ -429,7 +432,19 @@ _fetch_and_append_results_notes (BibleHistory *self)
 
     g_signal_connect (row, "activated", G_CALLBACK (_callback_notes_open), verse);
 
-    gtk_list_box_append (self->notes_list_results, row);
+    if (!notes_postit_board) {
+      GtkWidget *board_row = gtk_list_box_row_new ();
+      gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (board_row), FALSE);
+      gtk_list_box_row_set_selectable (GTK_LIST_BOX_ROW (board_row), FALSE);
+      notes_postit_board = GTK_FLOW_BOX (gtk_flow_box_new ());
+      gtk_flow_box_set_selection_mode (notes_postit_board, GTK_SELECTION_NONE);
+      gtk_flow_box_set_homogeneous (notes_postit_board, TRUE);
+      gtk_flow_box_set_max_children_per_line (notes_postit_board, 6);
+      gtk_flow_box_set_min_children_per_line (notes_postit_board, 2);
+      gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (board_row), GTK_WIDGET (notes_postit_board));
+      gtk_list_box_append (self->notes_list_results, board_row);
+    }
+    gtk_flow_box_append (notes_postit_board, create_postit_card_widget (self, note, book, verse, i));
   }
   self->notes_is_loading = FALSE;
 }

@@ -36,11 +36,11 @@ static void on_reader_edge_reached (GtkScrolledWindow *sw, GtkPositionType pos, 
 static void apply_bible_paper_theme (gint idx) {
   const char *rules[] = {
     "",
-    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(160,140,110,0.14) 0%, rgba(250,246,238,0) 4%, rgba(250,246,238,0) 96%, rgba(160,140,110,0.14) 100%), repeating-linear-gradient(0deg, rgba(180,165,140,0.04) 0px, rgba(180,165,140,0.04) 1px, transparent 1px, transparent 4px); background-color: #FAF6EE; } .reader-themed-bg textview, .reader-themed-bg textview text, .reader-themed-bg label { background-color: transparent; color: #241E18; }",
-    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(135,105,65,0.22) 0%, rgba(243,230,204,0) 5%, rgba(243,230,204,0) 95%, rgba(135,105,65,0.22) 100%), radial-gradient(circle at center, #F5E9D0 0%, #E7D3AE 100%); background-color: #EFE0C2; } .reader-themed-bg textview, .reader-themed-bg textview text, .reader-themed-bg label { background-color: transparent; color: #362716; }",
-    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(150,135,115,0.16) 0%, rgba(245,239,226,0) 4%, rgba(245,239,226,0) 96%, rgba(150,135,115,0.16) 100%); background-color: #F4EDE0; } .reader-themed-bg textview, .reader-themed-bg textview text, .reader-themed-bg label { background-color: transparent; color: #2B2218; }",
-    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(26,25,23,0) 4%, rgba(26,25,23,0) 96%, rgba(0,0,0,0.35) 100%); background-color: #1B1A18; } .reader-themed-bg textview, .reader-themed-bg textview text, .reader-themed-bg label { background-color: transparent; color: #E8E1D3; }",
-    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(5,10,18,0.40) 0%, rgba(16,26,40,0) 4%, rgba(16,26,40,0) 96%, rgba(5,10,18,0.40) 100%); background-color: #101A28; } .reader-themed-bg textview, .reader-themed-bg textview text, .reader-themed-bg label { background-color: transparent; color: #DCE6F2; }"
+    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(160,140,110,0.14) 0%, rgba(250,246,238,0) 4%, rgba(250,246,238,0) 96%, rgba(160,140,110,0.14) 100%), repeating-linear-gradient(0deg, rgba(180,165,140,0.04) 0px, rgba(180,165,140,0.04) 1px, transparent 1px, transparent 4px); background-color: #FAF6EE; } .reader-themed-bg textview, .reader-themed-bg textview text { background-color: transparent; color: #241E18; }",
+    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(135,105,65,0.22) 0%, rgba(243,230,204,0) 5%, rgba(243,230,204,0) 95%, rgba(135,105,65,0.22) 100%), radial-gradient(circle at center, #F5E9D0 0%, #E7D3AE 100%); background-color: #EFE0C2; } .reader-themed-bg textview, .reader-themed-bg textview text { background-color: transparent; color: #362716; }",
+    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(150,135,115,0.16) 0%, rgba(245,239,226,0) 4%, rgba(245,239,226,0) 96%, rgba(150,135,115,0.16) 100%); background-color: #F4EDE0; } .reader-themed-bg textview, .reader-themed-bg textview text { background-color: transparent; color: #2B2218; }",
+    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(26,25,23,0) 4%, rgba(26,25,23,0) 96%, rgba(0,0,0,0.35) 100%); background-color: #1B1A18; } .reader-themed-bg textview, .reader-themed-bg textview text { background-color: transparent; color: #E8E1D3; }",
+    ".reader-themed-bg { background-image: linear-gradient(90deg, rgba(5,10,18,0.40) 0%, rgba(16,26,40,0) 4%, rgba(16,26,40,0) 96%, rgba(5,10,18,0.40) 100%); background-color: #101A28; } .reader-themed-bg textview, .reader-themed-bg textview text { background-color: transparent; color: #DCE6F2; }"
   };
   global_reader_theme = CLAMP (idx, 0, 5);
   if (!global_reader_theme_provider) {
@@ -70,6 +70,7 @@ static void on_btn_reader_prefs_clicked (GtkButton *btn, gpointer d) {
   GtkWidget *grid_th = gtk_grid_new ();
 
   gtk_widget_set_parent (pop, GTK_WIDGET (btn));
+  gtk_widget_add_css_class (pop, "osd");
   gtk_widget_set_margin_start (box, 12); gtk_widget_set_margin_end (box, 12);
   gtk_widget_set_margin_top (box, 12); gtk_widget_set_margin_bottom (box, 12);
 

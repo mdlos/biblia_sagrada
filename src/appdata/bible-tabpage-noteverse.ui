@@ -57,7 +57,12 @@
 
     <!-- Área de Texto com Rolagem -->
     <child>
-      <object class="GtkTextView" id="verse_text">
+      <object class="GtkScrolledWindow">
+        <property name="hexpand">True</property>
+        <property name="vexpand">True</property>
+        <property name="min-content-height">220</property>
+        <property name="child">
+          <object class="GtkTextView" id="verse_text">
         <property name="hexpand">True</property>
         <property name="vexpand">True</property>
         <property name="editable">False</property>
@@ -70,6 +75,8 @@
         <property name="margin-bottom">12</property>
         <property name="margin-start">12</property>
         <property name="margin-end">12</property>
+          </object>
+        </property>
       </object>
     </child>
   </template>

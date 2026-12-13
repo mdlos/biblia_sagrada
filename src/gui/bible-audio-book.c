@@ -132,9 +132,11 @@ speak_with_embedded_piper (const gchar *text)
 
   gchar **argv = NULL;
   if (g_shell_parse_argv (cmd, NULL, &argv, NULL)) {
-    g_spawn_async (NULL, argv, NULL, G_SPAWN_SEARCH_PATH | G_SPAWN_DO_NOT_REAP_CHILD, NULL, NULL, &piper_pid, NULL);
+    if (g_spawn_async (NULL, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, &piper_pid, NULL)) {
+      g_strfreev (argv);
+      return TRUE;
+    }
     g_strfreev (argv);
-    return TRUE;
   }
   return FALSE;
 }
@@ -332,9 +334,11 @@ on_progresso_slider_changed (GtkAdjustment *adj, BibleAudioBook *self) {
 static void
 on_btn_play_pause_clicked (GtkButton *btn, BibleAudioBook *self) {
   if (piper_pid > 0) {
+    gboolean still_running = (kill (piper_pid, 0) == 0);
     stop_piper_playback ();
     gtk_button_set_icon_name (self->btn_play_pause, "media-playback-start-symbolic");
-    return;
+    if (still_running)
+      return;
   }
 
   /* 1. Verifica se há texto selecionado na tela de leitura */
@@ -350,10 +354,27 @@ on_btn_play_pause_clicked (GtkButton *btn, BibleAudioBook *self) {
   }
 
   /* 2. Se nada estiver selecionado, lê o capítulo inteiro atual do banco SQLite */
-  if (self->book != NULL) {
-    guint bnum = bible_book_get_bNumber (self->book);
-    const gchar *bname = bible_book_get_bName (self->book);
+  {
+    guint bnum = 0;
+    const gchar *bname = "";
     gint chap = current_reading_chapter > 0 ? current_reading_chapter : 1;
+
+    if (self->book != NULL) {
+      bnum = bible_book_get_bNumber (self->book);
+      bname = bible_book_get_bName (self->book);
+    } else {
+      g_autofree gchar *db_c = tools_database_get_caminho_db_final ();
+      g_autofree gchar *q_c = g_strdup_printf ("sqlite3 \"%s\" \"SELECT bNumber || '|' || cNumber FROM cacheTab ORDER BY ROWID DESC LIMIT 1;\"", db_c);
+      g_autofree gchar *c_out = NULL;
+      if (g_spawn_command_line_sync (q_c, &c_out, NULL, NULL, NULL) && c_out != NULL && strchr (c_out, '|') != NULL) {
+        gchar **parts = g_strsplit (g_strstrip (c_out), "|", 2);
+        bnum = (guint) atoi (parts[0]);
+        chap = atoi (parts[1]);
+        g_strfreev (parts);
+      }
+    }
+
+    if (bnum > 0) {
 
     GSettings *tmp_s = g_settings_new ("org.temple.Bible");
     gint vid = g_settings_get_int (tmp_s, "locale-version");
@@ -371,6 +392,7 @@ on_btn_play_pause_clicked (GtkButton *btn, BibleAudioBook *self) {
         gtk_button_set_icon_name (self->btn_play_pause, "media-playback-pause-symbolic");
         return;
       }
+    }
     }
   }
 }

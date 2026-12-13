@@ -21,7 +21,6 @@
 
 #include "bible-card.h"
 #include "bible-card-studio.h"
-static void export_image_cb (BibleCard *self, const gchar *a, GVariant *p) { open_card_image_studio (gtk_label_get_text (self->text_card), gtk_label_get_text (self->title_card), GTK_WIDGET (self)); }
 
 #include "../models/bibleAuthorNote.h"
 #include "../models/bibleBook.h"
@@ -57,6 +56,8 @@ static void bible_card_add_tag (BibleCard *self, Tag *tag);
 static void update_editor_font(GSettings *settings, gchar *key, gpointer user_data);
 
 // static void update_editor_format (GSettings *settings, gchar *key, gpointer user_data);
+
+static void export_image_cb (BibleCard *self, const gchar *a, GVariant *p) { open_card_image_studio (gtk_label_get_text (self->text_card), gtk_label_get_text (self->title_card), GTK_WIDGET (self)); }
 
 G_DEFINE_TYPE (BibleCard, bible_card, ADW_TYPE_BIN)
 

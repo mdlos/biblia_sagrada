@@ -132,8 +132,11 @@ on_btn_prev_clicked (GtkButton *button, gpointer user_data)
   text = load_verse_text_from_db (self, prev_verse);
 
   if (text) {
-    bible_tabpage_noteverse_prepend_text (self, text);
+    bible_tabpage_noteverse_set_text (self, text);
     self->min_verse = prev_verse;
+    self->max_verse = prev_verse;
+    gtk_widget_set_sensitive (GTK_WIDGET (self->btn_next), TRUE);
+    gtk_widget_set_sensitive (GTK_WIDGET (self->btn_prev), prev_verse > 1);
     g_free (text);
   }
 }
@@ -147,8 +150,10 @@ on_btn_next_clicked (GtkButton *button, gpointer user_data)
   gchar *text = load_verse_text_from_db (self, next_verse);
 
   if (text) {
-    bible_tabpage_noteverse_append_text (self, text);
+    bible_tabpage_noteverse_set_text (self, text);
+    self->min_verse = next_verse;
     self->max_verse = next_verse;
+    gtk_widget_set_sensitive (GTK_WIDGET (self->btn_prev), next_verse > 1);
     g_free (text);
   } else {
     // Se retornar nulo, provavelmente o capítulo acabou
@@ -233,6 +238,7 @@ bible_tabpage_noteverse_set_text (BibleTabPageNoteVerse *self, const gchar *text
 {
   GtkTextBuffer *buffer = gtk_text_view_get_buffer (self->verse_text);
   GtkTextIter start;
+  gtk_text_buffer_set_text (buffer, "", 0);
   gtk_text_buffer_get_start_iter (buffer, &start);
 
   gtk_text_buffer_insert_markup (buffer, &start, text, -1);

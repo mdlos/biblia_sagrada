@@ -22,13 +22,16 @@ Aplicativo completo de estudo bíblico offline para Linux (**GTK4 / Libadwaita**
 
 ## Principais Recursos
 
-- **6 Traduções em Português (`pt_BR`) Embutidas:**
+- **8 Traduções em Português (`pt_BR`) + Bíblia Hebraica (BHS) Embutidas:**
   - Almeida Corrigida e Fiel (ACF)
   - Almeida CF 1995
   - Nova Versão Internacional (NVI)
   - Tradução Brasileira (TB)
   - Almeida Século 21 (AS21)
   - Nova Tradução BibliaTodo
+  - Nova Almeida Atualizada (NAA)
+  - King James Atualizada (KJA)
+  - Bíblia Hebraica (BHS)
 - **Importação Direta de Zefania XML (`*.xml`) & Suporte a Cânones Estendidos:**
   - Importação direta de arquivos **Zefania XML (`*.xml`)** e backups (`.bible` / `.zip`) pelas Preferências.
   - Suporte automático a Bíblias de **66 livros**, **73 livros** (deuterocanônicos, como a *Bíblia de Jerusalém*) e coleções de **Apócrifos e Pseudo-epígrafos** (`bNumber >= 100`).
@@ -37,11 +40,13 @@ Aplicativo completo de estudo bíblico offline para Linux (**GTK4 / Libadwaita**
 - **Leitura em Voz Alta Offline (Piper TTS — Voz Neural Faber):**
   - Motor neural **Piper TTS** e modelo de voz em português (`pt_BR-faber-medium`) embutidos diretamente no aplicativo.
   - Lê **apenas o trecho selecionado** na tela ou **o capítulo inteiro**, com parada instantânea ao clicar novamente no botão Play/Pause.
+  - **Troca Automática para Hebraico:** Ao selecionar a *Bíblia Hebraica (BHS)*, o leitor alterna automaticamente para a pronúncia em hebraico offline.
 - **4 Plugins Integrados (100% em Português):**
   - **Dicionário Bíblico** (mais de 4.000 verbetes em português)
   - **Teste seus Conhecimentos (Quiz Bíblico)** com sistema de medalhas
-  - **Linha do Tempo Bíblica** interativa
+  - **Linha do Tempo Bíblica** interativa expandida com **Genealogia Completa (Adão até Jesus)**, **Apóstolos de Cristo (percurso e martírio)** e **Concílios e Denominações Cristãs até os tempos atuais**
   - **Navegando por Locais Bíblicos (3D)** — exploração interativa do Templo de Salomão totalmente traduzida
+- **Aba Notícias, Louvor e Bíblia Infantil:** Botões flutuantes de acesso rápido para transmissão de louvor e playlists de histórias bíblicas infantis.
 
 ---
 

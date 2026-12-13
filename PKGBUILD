@@ -1,6 +1,6 @@
 # Maintainer: Marcio de Arruda Fonseca <mdlos@github.com>
 pkgname=bible-ptbr
-pkgver=0.3.0
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Bíblia Sagrada Offline em Português com Áudio Neural (Piper TTS), 6 Traduções, Dicionário, Quiz, Linha do Tempo e Templo 3D"
 arch=('x86_64')

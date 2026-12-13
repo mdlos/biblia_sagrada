@@ -1,4 +1,4 @@
-# Bíblia Sagrada Offline (v0.3.0 — Edição em Português)
+# Bíblia Sagrada Offline (v0.4.3 — Edição em Português)
 
 Aplicativo completo de estudo bíblico offline para Linux (**GTK4 / Libadwaita**), desenvolvido e personalizado por **Marcio de Arruda Fonseca** ([GitHub](https://github.com/mdlos/biblia_sagrada)).
 
@@ -65,7 +65,7 @@ Aplicativo completo de estudo bíblico offline para Linux (**GTK4 / Libadwaita**
 ### 1. Ubuntu, Debian e Derivados (Pacote `.deb` Autocontido)
 O pacote `.deb` gerado pelo projeto já inclui a biblioteca **`libgda-6.0`** e o provedor **SQLite** embutidos, dispensando compilação manual ou `--force-depends`:
 ```bash
-sudo apt install ./bible-ptbr_0.3.0_amd64.deb
+sudo apt install ./bible-ptbr_0.4.3_amd64.deb
 ```
 
 ### 2. Manjaro / Arch Linux (`PKGBUILD`)

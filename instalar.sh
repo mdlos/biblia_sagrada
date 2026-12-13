@@ -2,7 +2,7 @@
 set -e
 
 echo "============================================================"
-echo "  Instalador Universal — Bíblia Sagrada (v0.3.0 pt_BR)"
+echo "  Instalador Universal — Bíblia Sagrada (v0.4.3 pt_BR)"
 echo "  Autor: Marcio de Arruda Fonseca (https://github.com)"
 echo "============================================================"
 

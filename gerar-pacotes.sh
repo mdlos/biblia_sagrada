@@ -2,7 +2,7 @@
 set -e
 
 PKG_NAME="bible-ptbr"
-PKG_VER="0.3.0"
+PKG_VER="0.4.3"
 ARCH="amd64"
 STAGE_DIR="$(pwd)/dist/stage"
 

@@ -17,8 +17,8 @@ DESTDIR="$STAGE_DIR" ninja -C build-dist install
 # Embute a libgda-6.0 e o provedor SQLite para funcionar direto no Ubuntu/Debian sem precisar compilar
 mkdir -p "$STAGE_DIR/usr/lib/bible/gda-providers"
 if [ -d "libgda-6.0" ]; then
-  find libgda-6.0 -maxdepth 2 -name "libgda-6.0.so*" -exec cp -a {} "$STAGE_DIR/usr/lib/bible/" \;
-  find libgda-6.0 -maxdepth 3 -name "*sqlite*.so*" -exec cp -a {} "$STAGE_DIR/usr/lib/bible/gda-providers/" \;
+  find libgda-6.0 -name "libgda-6.0.so*" -exec cp -a {} "$STAGE_DIR/usr/lib/bible/" \;
+  find libgda-6.0 -name "*sqlite*.so*" -exec cp -a {} "$STAGE_DIR/usr/lib/bible/gda-providers/" \;
 else
   cp -a /usr/lib/libgda-6.0.so* "$STAGE_DIR/usr/lib/bible/" 2>/dev/null || true
   cp -a /usr/lib/libgda-6.0/providers/*sqlite* "$STAGE_DIR/usr/lib/bible/gda-providers/" 2>/dev/null || true

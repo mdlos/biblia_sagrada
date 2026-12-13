@@ -4,6 +4,37 @@
 static gint global_reader_theme = 0;
 static gboolean global_continuous_scroll = FALSE;
 static GtkCssProvider *global_reader_theme_provider = NULL;
+static gboolean global_prefs_loaded = FALSE;
+
+static gchar *reader_prefs_file_path (void) {
+  gchar *dir = g_build_filename (g_get_user_config_dir (), "bible", NULL);
+  g_mkdir_with_parents (dir, 0700);
+  gchar *file = g_build_filename (dir, "reader-prefs.ini", NULL);
+  g_free (dir);
+  return file;
+}
+
+static void save_reader_prefs (void) {
+  g_autofree gchar *path = reader_prefs_file_path ();
+  g_autofree gchar *data = g_strdup_printf ("[Reader]\ntheme=%d\ncontinuous=%d\n",
+                                            global_reader_theme,
+                                            global_continuous_scroll ? 1 : 0);
+  g_file_set_contents (path, data, -1, NULL);
+}
+
+static void load_reader_prefs_once (void) {
+  if (global_prefs_loaded) return;
+  global_prefs_loaded = TRUE;
+  g_autofree gchar *path = reader_prefs_file_path ();
+  g_autoptr(GKeyFile) kf = g_key_file_new ();
+  if (g_key_file_load_from_file (kf, path, G_KEY_FILE_NONE, NULL)) {
+    if (g_key_file_has_key (kf, "Reader", "theme", NULL))
+      global_reader_theme = CLAMP (g_key_file_get_integer (kf, "Reader", "theme", NULL), 0, 5);
+    if (g_key_file_has_key (kf, "Reader", "continuous", NULL))
+      global_continuous_scroll = g_key_file_get_boolean (kf, "Reader", "continuous", NULL);
+  }
+}
+
 
 static void on_reader_font_smaller (GtkButton *b, gpointer d) {
   on_btn_zoom_out_clicked (b, d);
@@ -24,6 +55,7 @@ static void on_reader_font_changed (GObject *dd, GParamSpec *p, gpointer d) {
 }
 static gboolean on_reader_cont_scroll_state (GtkSwitch *sw, gboolean state, gpointer d) {
   global_continuous_scroll = state;
+  save_reader_prefs ();
   return FALSE;
 }
 static void on_reader_edge_reached (GtkScrolledWindow *sw, GtkPositionType pos, gpointer d) {
@@ -52,6 +84,7 @@ static void apply_bible_paper_theme (gint idx) {
 
 static void on_paper_theme_clicked (GtkButton *b, gpointer d) {
   apply_bible_paper_theme (GPOINTER_TO_INT (g_object_get_data (G_OBJECT (b), "theme-idx")));
+  save_reader_prefs ();
 }
 
 static void on_btn_reader_prefs_clicked (GtkButton *btn, gpointer d) {

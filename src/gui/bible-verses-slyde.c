@@ -400,6 +400,7 @@ bible_verses_slyde_init (BibleVersesSlyde *self)
 
   
   gtk_widget_add_css_class (GTK_WIDGET (self), "reader-themed-bg");
+  load_reader_prefs_once ();
   apply_bible_paper_theme (global_reader_theme);
   g_signal_connect (self->btn_reader_prefs, "clicked", G_CALLBACK (on_btn_reader_prefs_clicked), self);
   g_signal_connect (self->scrolled_window, "edge-reached", G_CALLBACK (on_reader_edge_reached), self);

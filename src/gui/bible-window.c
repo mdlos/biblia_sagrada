@@ -180,7 +180,7 @@ on_kids_clicked(GtkButton *btn, WebKitWebView *web_view) {
 
 static void
 on_music_clicked(GtkButton *btn, WebKitWebView *web_view) {
-  webkit_web_view_load_uri(web_view, "https://youtube.com/embed/RmG55Rv8c18?rel=0&autoplay=1");
+  webkit_web_view_load_uri(web_view, "https://youtube.com/watch?v=RmG55Rv8c18");
 }
 #endif
 

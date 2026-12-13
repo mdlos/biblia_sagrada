@@ -11,22 +11,33 @@ typedef struct {
   gint font_size;
   GtkWidget *drawing_area;
   GtkWindow *parent_win;
+  GtkWidget *drop_book;
+  GtkWidget *spin_chap;
+  GtkWidget *spin_verse;
+  GtkTextBuffer *edit_buf;
+  GArray *book_nums;
+  GPtrArray *book_names;
 } CardImageStudio;
 
-static void
-studio_free (gpointer data)
-{
+static void studio_free (gpointer data) {
   CardImageStudio *st = (CardImageStudio *) data;
   if (!st) return;
   g_free (st->verse_text);
   g_free (st->ref_text);
   if (st->bg_pixbuf) g_object_unref (st->bg_pixbuf);
+  if (st->book_nums) g_array_free (st->book_nums, TRUE);
+  if (st->book_names) g_ptr_array_free (st->book_names, TRUE);
   g_free (st);
 }
 
-static void
-render_verse_card_cairo (cairo_t *cr, int width, int height, CardImageStudio *st)
-{
+static gchar *studio_get_db_path (void) {
+  gchar *p = g_build_filename (g_get_user_data_dir (), "bible", "org.temple.Bible.db", NULL);
+  if (g_file_test (p, G_FILE_TEST_EXISTS)) return p;
+  g_free (p);
+  return g_strdup ("/usr/share/bible/database/org.temple.Bible.db");
+}
+
+static void render_verse_card_cairo (cairo_t *cr, int width, int height, CardImageStudio *st) {
   PangoLayout *layout;
   PangoFontDescription *desc;
   g_autofree gchar *font_desc_str = NULL;
@@ -90,7 +101,11 @@ render_verse_card_cairo (cairo_t *cr, int width, int height, CardImageStudio *st
   pango_layout_set_font_description (layout, desc);
   pango_font_description_free (desc);
 
-  full_msg = g_strdup_printf ("“%s”\n\n— %s", st->verse_text ? st->verse_text : "", st->ref_text ? st->ref_text : "");
+  if (st->ref_text && *st->ref_text)
+    full_msg = g_strdup_printf ("“%s”\n\n— %s", st->verse_text ? st->verse_text : "", st->ref_text);
+  else
+    full_msg = g_strdup_printf ("“%s”", st->verse_text ? st->verse_text : "");
+
   pango_layout_set_text (layout, full_msg, -1);
   pango_layout_get_pixel_size (layout, &lw, &lh);
   tx = (width - lw) / 2.0;
@@ -101,33 +116,50 @@ render_verse_card_cairo (cairo_t *cr, int width, int height, CardImageStudio *st
   else cairo_set_source_rgba (cr, 0.0, 0.0, 0.0, 0.55);
   pango_cairo_show_layout (cr, layout);
 
-  cairo_move_to (cr, tx, ty);
-  if (st->dark_text) cairo_set_source_rgb (cr, 0.08, 0.08, 0.08);
-  else cairo_set_source_rgb (cr, 1.0, 1.0, 1.0);
-  pango_cairo_show_layout (cr, layout);
 
-  g_object_unref (layout);
-  cairo_restore (cr);
 }
 
 static void on_studio_draw (GtkDrawingArea *a, cairo_t *cr, int w, int h, gpointer d) {
   render_verse_card_cairo (cr, w, h, (CardImageStudio *) d);
 }
-
+static void on_edit_buf_changed (GtkTextBuffer *buf, gpointer d) {
+  CardImageStudio *st = (CardImageStudio *) d;
+  GtkTextIter s, e;
+  gtk_text_buffer_get_bounds (buf, &s, &e);
+  g_free (st->verse_text);
+  st->verse_text = gtk_text_buffer_get_text (buf, &s, &e, FALSE);
+  gtk_widget_queue_draw (st->drawing_area);
+}
+static void on_load_verse_clicked (GtkButton *b, gpointer d) {
+  CardImageStudio *st = (CardImageStudio *) d;
+  guint idx = gtk_drop_down_get_selected (GTK_DROP_DOWN (st->drop_book));
+  gint chap = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (st->spin_chap));
+  gint vers = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (st->spin_verse));
+  GSettings *vs; gint vid, bnum; const gchar *bname;
+  g_autofree gchar *db = NULL, *sql = NULL, *out = NULL;
+  if (!st->book_nums || idx >= st->book_nums->len) return;
+  bnum = g_array_index (st->book_nums, gint, idx);
+  bname = (const gchar *) g_ptr_array_index (st->book_names, idx);
+  vs = g_settings_new ("org.temple.Bible");
+  vid = g_settings_get_int (vs, "locale-version");
+  g_object_unref (vs);
+  db = studio_get_db_path ();
+  sql = g_strdup_printf ("sqlite3 \"%s\" \"SELECT vText FROM bible WHERE bNumber=%d AND cNumber=%d AND vNumber=%d AND version_id=%d LIMIT 1;\"", db, bnum, chap, vers, vid);
+  if (g_spawn_command_line_sync (sql, &out, NULL, NULL, NULL) && out != NULL && *g_strstrip (out) != '\0') {
+    g_free (st->ref_text);
+    st->ref_text = g_strdup_printf ("%s %d:%d", bname, chap, vers);
+    gtk_text_buffer_set_text (st->edit_buf, g_strstrip (out), -1);
+  }
+}
 static void on_bg_file_chosen (GObject *src, GAsyncResult *res, gpointer d) {
   CardImageStudio *st = (CardImageStudio *) d;
   g_autoptr(GFile) file = gtk_file_dialog_open_finish (GTK_FILE_DIALOG (src), res, NULL);
   if (file) {
     g_autofree gchar *path = g_file_get_path (file);
     GdkPixbuf *pb = path ? gdk_pixbuf_new_from_file (path, NULL) : NULL;
-    if (pb) {
-      if (st->bg_pixbuf) g_object_unref (st->bg_pixbuf);
-      st->bg_pixbuf = pb;
-      gtk_widget_queue_draw (st->drawing_area);
-    }
+    if (pb) { if (st->bg_pixbuf) g_object_unref (st->bg_pixbuf); st->bg_pixbuf = pb; gtk_widget_queue_draw (st->drawing_area); }
   }
 }
-
 static void on_btn_choose_bg_clicked (GtkButton *b, gpointer d) {
   CardImageStudio *st = (CardImageStudio *) d;
   GtkFileDialog *dlg = gtk_file_dialog_new ();
@@ -138,42 +170,23 @@ static void on_btn_choose_bg_clicked (GtkButton *b, gpointer d) {
   gtk_file_filter_add_pixbuf_formats (flt);
   g_list_store_append (flts, flt);
   gtk_file_dialog_set_filters (dlg, G_LIST_MODEL (flts));
-  g_object_unref (flt);
-  g_object_unref (flts);
+  g_object_unref (flt); g_object_unref (flts);
   gtk_file_dialog_open (dlg, st->parent_win, NULL, on_bg_file_chosen, st);
   g_object_unref (dlg);
 }
-
 static void on_preset_changed (GObject *dd, GParamSpec *p, gpointer d) {
   CardImageStudio *st = (CardImageStudio *) d;
   guint sel = gtk_drop_down_get_selected (GTK_DROP_DOWN (dd));
   if (st->bg_pixbuf) { g_object_unref (st->bg_pixbuf); st->bg_pixbuf = NULL; }
-  st->preset_idx = (gint) sel;
-  st->dark_text = (sel == 2);
+  st->preset_idx = (gint) sel; st->dark_text = (sel == 2);
   gtk_widget_queue_draw (st->drawing_area);
 }
-
-static void on_overlay_changed (GtkRange *r, gpointer d) {
+static void on_overlay_changed (GtkRange *r, gpointer d) { ((CardImageStudio *) d)->overlay_alpha = gtk_range_get_value (r); gtk_widget_queue_draw (((CardImageStudio *) d)->drawing_area); }
+static void on_font_size_changed (GtkSpinButton *s, gpointer d) { ((CardImageStudio *) d)->font_size = gtk_spin_button_get_value_as_int (s); gtk_widget_queue_draw (((CardImageStudio *) d)->drawing_area); }
+static void on_text_color_toggled (GtkToggleButton *b, gpointer d) { ((CardImageStudio *) d)->dark_text = gtk_toggle_button_get_active (b); gtk_widget_queue_draw (((CardImageStudio *) d)->drawing_area); }
+static void on_export_save_chosen (GObject *source, GAsyncResult *res, gpointer d) {
   CardImageStudio *st = (CardImageStudio *) d;
-  st->overlay_alpha = gtk_range_get_value (r);
-  gtk_widget_queue_draw (st->drawing_area);
-}
-
-static void on_font_size_changed (GtkSpinButton *s, gpointer d) {
-  CardImageStudio *st = (CardImageStudio *) d;
-  st->font_size = gtk_spin_button_get_value_as_int (s);
-  gtk_widget_queue_draw (st->drawing_area);
-}
-
-static void on_text_color_toggled (GtkToggleButton *b, gpointer d) {
-  CardImageStudio *st = (CardImageStudio *) d;
-  st->dark_text = gtk_toggle_button_get_active (b);
-  gtk_widget_queue_draw (st->drawing_area);
-}
-
-static void on_export_save_chosen (GObject *src, GAsyncResult *res, gpointer d) {
-  CardImageStudio *st = (CardImageStudio *) d;
-  g_autoptr(GFile) file = gtk_file_dialog_save_finish (GTK_FILE_DIALOG (src), res, NULL);
+  g_autoptr(GFile) file = gtk_file_dialog_save_finish (GTK_FILE_DIALOG (source), res, NULL);
   if (file) {
     g_autofree gchar *path = g_file_get_path (file);
     if (path) {
@@ -186,7 +199,6 @@ static void on_export_save_chosen (GObject *src, GAsyncResult *res, gpointer d) 
     }
   }
 }
-
 static void on_btn_export_png_clicked (GtkButton *b, gpointer d) {
   CardImageStudio *st = (CardImageStudio *) d;
   GtkFileDialog *dlg = gtk_file_dialog_new ();
@@ -195,11 +207,36 @@ static void on_btn_export_png_clicked (GtkButton *b, gpointer d) {
   gtk_file_dialog_save (dlg, st->parent_win, NULL, on_export_save_chosen, st);
   g_object_unref (dlg);
 }
-
+static void studio_populate_books (CardImageStudio *st, GtkStringList *slist) {
+  GSettings *vs = g_settings_new ("org.temple.Bible");
+  gint vid = g_settings_get_int (vs, "locale-version");
+  g_autofree gchar *db = studio_get_db_path ();
+  g_autofree gchar *sql = g_strdup_printf ("sqlite3 \"%s\" \"SELECT bNumber || '|' || bName FROM bibleBook WHERE locale='pt_BR' AND bNumber IN (SELECT DISTINCT bNumber FROM bible WHERE version_id=%d) ORDER BY bNumber;\"", db, vid);
+  g_autofree gchar *out = NULL;
+  g_object_unref (vs);
+  st->book_nums = g_array_new (FALSE, FALSE, sizeof (gint));
+  st->book_names = g_ptr_array_new_with_free_func (g_free);
+  if (g_spawn_command_line_sync (sql, &out, NULL, NULL, NULL) && out != NULL) {
+    gchar **lines = g_strsplit (out, "\n", -1);
+    for (int i = 0; lines[i] != NULL; i++) {
+      if (strchr (lines[i], '|') != NULL) {
+        gchar **p = g_strsplit (lines[i], "|", 2);
+        gint bn = atoi (p[0]);
+        g_array_append_val (st->book_nums, bn);
+        g_ptr_array_add (st->book_names, g_strdup (p[1]));
+        gtk_string_list_append (slist, p[1]);
+        g_strfreev (p);
+      }
+    }
+    g_strfreev (lines);
+  }
+}
 static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWidget *widget) {
   const char *presets[] = { "Céu Azul", "Amanhecer", "Pergaminho", "Noite Estrelada", NULL };
   CardImageStudio *st = g_new0 (CardImageStudio, 1);
-  GtkWidget *win, *toolbar, *header, *btn_export, *vbox, *frame, *da, *row1, *btn_bg, *drop, *row2, *scale, *spin, *tgl;
+  GtkWidget *win, *toolbar, *header, *btn_export, *scroll, *vbox, *frame, *da;
+  GtkWidget *row_bible, *btn_load, *tv_frame, *tv, *row1, *btn_bg, *drop, *row2, *scale, *spin, *tgl;
+  GtkStringList *slist;
   GtkRoot *root;
 
   st->verse_text = g_strdup (verse);
@@ -210,11 +247,12 @@ static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWid
   win = adw_window_new ();
   st->parent_win = GTK_WINDOW (win);
   gtk_window_set_title (GTK_WINDOW (win), "Criar e Exportar Imagem");
-  gtk_window_set_default_size (GTK_WINDOW (win), 480, 620);
+  gtk_window_set_default_size (GTK_WINDOW (win), 520, 740);
   gtk_window_set_modal (GTK_WINDOW (win), TRUE);
 
   root = gtk_widget_get_root (widget);
-  if (GTK_IS_WINDOW (root)) gtk_window_set_transient_for (GTK_WINDOW (win), GTK_WINDOW (root));
+  if (GTK_IS_WINDOW (root))
+    gtk_window_set_transient_for (GTK_WINDOW (win), GTK_WINDOW (root));
   g_object_set_data_full (G_OBJECT (win), "studio-data", st, studio_free);
 
   toolbar = adw_toolbar_view_new ();
@@ -226,21 +264,50 @@ static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWid
   g_signal_connect (btn_export, "clicked", G_CALLBACK (on_btn_export_png_clicked), st);
   adw_header_bar_pack_end (ADW_HEADER_BAR (header), btn_export);
 
-  vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
+  scroll = gtk_scrolled_window_new ();
+  vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 10);
   gtk_widget_set_margin_start (vbox, 16);
   gtk_widget_set_margin_end (vbox, 16);
-  gtk_widget_set_margin_top (vbox, 12);
+  gtk_widget_set_margin_top (vbox, 10);
   gtk_widget_set_margin_bottom (vbox, 16);
 
   frame = gtk_frame_new (NULL);
   da = gtk_drawing_area_new ();
   st->drawing_area = da;
-  gtk_drawing_area_set_content_width (GTK_DRAWING_AREA (da), 360);
-  gtk_drawing_area_set_content_height (GTK_DRAWING_AREA (da), 360);
+  gtk_drawing_area_set_content_width (GTK_DRAWING_AREA (da), 320);
+  gtk_drawing_area_set_content_height (GTK_DRAWING_AREA (da), 320);
   gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (da), on_studio_draw, st, NULL);
   gtk_frame_set_child (GTK_FRAME (frame), da);
   gtk_widget_set_halign (frame, GTK_ALIGN_CENTER);
   gtk_box_append (GTK_BOX (vbox), frame);
+
+  row_bible = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
+  slist = gtk_string_list_new (NULL);
+  studio_populate_books (st, slist);
+  st->drop_book = gtk_drop_down_new (G_LIST_MODEL (slist), NULL);
+  gtk_widget_set_hexpand (st->drop_book, TRUE);
+  gtk_box_append (GTK_BOX (row_bible), st->drop_book);
+
+  st->spin_chap = gtk_spin_button_new_with_range (1, 150, 1);
+  gtk_box_append (GTK_BOX (row_bible), st->spin_chap);
+
+  st->spin_verse = gtk_spin_button_new_with_range (1, 176, 1);
+  gtk_box_append (GTK_BOX (row_bible), st->spin_verse);
+
+  btn_load = gtk_button_new_with_label ("Carregar");
+  g_signal_connect (btn_load, "clicked", G_CALLBACK (on_load_verse_clicked), st);
+  gtk_box_append (GTK_BOX (row_bible), btn_load);
+  gtk_box_append (GTK_BOX (vbox), row_bible);
+
+  tv_frame = gtk_frame_new (NULL);
+  tv = gtk_text_view_new ();
+  gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (tv), GTK_WRAP_WORD_CHAR);
+  gtk_widget_set_size_request (tv, -1, 68);
+  st->edit_buf = gtk_text_view_get_buffer (GTK_TEXT_VIEW (tv));
+  gtk_text_buffer_set_text (st->edit_buf, verse ? verse : "", -1);
+  g_signal_connect (st->edit_buf, "changed", G_CALLBACK (on_edit_buf_changed), st);
+  gtk_frame_set_child (GTK_FRAME (tv_frame), tv);
+  gtk_box_append (GTK_BOX (vbox), tv_frame);
 
   row1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
   btn_bg = gtk_button_new_with_label ("Escolher Imagem de Fundo...");
@@ -253,7 +320,7 @@ static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWid
   gtk_box_append (GTK_BOX (row1), drop);
   gtk_box_append (GTK_BOX (vbox), row1);
 
-  row2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 10);
+  row2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
   gtk_box_append (GTK_BOX (row2), gtk_label_new ("Contraste:"));
   scale = gtk_scale_new_with_range (GTK_ORIENTATION_HORIZONTAL, 0.0, 0.75, 0.05);
   gtk_range_set_value (GTK_RANGE (scale), 0.25);
@@ -271,8 +338,10 @@ static void open_card_image_studio (const gchar *verse, const gchar *ref, GtkWid
   gtk_box_append (GTK_BOX (row2), tgl);
   gtk_box_append (GTK_BOX (vbox), row2);
 
-  adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (toolbar), vbox);
+  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scroll), vbox);
+  adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (toolbar), scroll);
   adw_window_set_content (ADW_WINDOW (win), toolbar);
   gtk_window_present (GTK_WINDOW (win));
 }
+
 #endif

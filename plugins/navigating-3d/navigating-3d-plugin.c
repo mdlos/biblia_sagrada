@@ -160,7 +160,11 @@ navigating_3d_plugin_open_window (BibleModulePlugin *self,
     context = webkit_web_context_get_default ();
     webkit_web_context_set_cache_model (context, WEBKIT_CACHE_MODEL_DOCUMENT_VIEWER);
 
-    webview = WEBKIT_WEB_VIEW (webkit_web_view_new ());
+    {
+      WebKitNetworkSession *eph = webkit_network_session_new_ephemeral ();
+      webview = WEBKIT_WEB_VIEW (g_object_new (WEBKIT_TYPE_WEB_VIEW, "network-session", eph, NULL));
+      g_object_unref (eph);
+    }
     settings = webkit_web_view_get_settings (webview);
 
     webkit_settings_set_enable_webgl (settings, TRUE);

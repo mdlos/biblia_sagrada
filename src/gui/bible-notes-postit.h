@@ -5,13 +5,13 @@ static GtkCssProvider *postit_css_provider = NULL;
 
 static void ensure_postit_css (void) {
   const char *css =
-    ".postit-board { background-color: #EFECE6; padding: 12px; }"
+    ".postit-board { background-color: #EFECE6; padding: 6px; }"
     ".postit-card-0 { background-image: linear-gradient(180deg, #F8F682 0%, #EFEA65 100%); color: #1E1E1A; border-radius: 3px; box-shadow: 2px 4px 10px rgba(0,0,0,0.22); border: 1px solid rgba(180,170,50,0.35); }"
     ".postit-card-1 { background-image: linear-gradient(180deg, #C7F5A7 0%, #B1E88C 100%); color: #1A2416; border-radius: 3px; box-shadow: 2px 4px 10px rgba(0,0,0,0.20); border: 1px solid rgba(110,170,80,0.35); }"
     ".postit-card-2 { background-image: linear-gradient(180deg, #BCE6FB 0%, #A2D7F5 100%); color: #15222B; border-radius: 3px; box-shadow: 2px 4px 10px rgba(0,0,0,0.20); border: 1px solid rgba(90,150,190,0.35); }"
     ".postit-card-3 { background-image: linear-gradient(180deg, #FDE0A6 0%, #F5CC84 100%); color: #2B2012; border-radius: 3px; box-shadow: 2px 4px 10px rgba(0,0,0,0.20); border: 1px solid rgba(190,140,70,0.35); }"
-    ".postit-pin-red { color: #C62828; font-size: 16px; text-shadow: 1px 2px 3px rgba(0,0,0,0.35); }"
-    ".postit-pin-green { color: #2E7D32; font-size: 16px; text-shadow: 1px 2px 3px rgba(0,0,0,0.35); }"
+    ".postit-pin-red { color: #C62828; font-size: 12px; text-shadow: 1px 2px 3px rgba(0,0,0,0.35); }"
+    ".postit-pin-green { color: #2E7D32; font-size: 12px; text-shadow: 1px 2px 3px rgba(0,0,0,0.35); }"
     ".postit-editor-bg { background-image: linear-gradient(180deg, #F6F47E 0%, #ECE662 100%); color: #1A1A16; }"
     ".postit-editor-bg textview, .postit-editor-bg textview text { background-color: transparent; color: #1A1A16; font-size: 14pt; }";
 
@@ -198,12 +198,12 @@ static GtkWidget *create_postit_card_widget (BibleHistory *self, Note *note, Boo
     ref_str = g_strdup (bible_note_get_changeDt (note) ? bible_note_get_changeDt (note) : "Nota");
   it->ref_title = g_strdup (ref_str);
 
-  card = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
+  card = gtk_box_new (GTK_ORIENTATION_VERTICAL, 3);
   it->card_widget = card;
-  gtk_widget_set_size_request (card, 210, 210);
+  gtk_widget_set_size_request (card, 148, 152);
   gtk_widget_add_css_class (card, cls);
-  gtk_widget_set_margin_start (card, 8); gtk_widget_set_margin_end (card, 8);
-  gtk_widget_set_margin_top (card, 8); gtk_widget_set_margin_bottom (card, 8);
+  gtk_widget_set_margin_start (card, 4); gtk_widget_set_margin_end (card, 4);
+  gtk_widget_set_margin_top (card, 4); gtk_widget_set_margin_bottom (card, 4);
   g_object_set_data_full (G_OBJECT (card), "postit-data", it, postit_item_free);
 
   pin = gtk_label_new ("📌");
@@ -215,18 +215,18 @@ static GtkWidget *create_postit_card_widget (BibleHistory *self, Note *note, Boo
   g_autofree gchar *ref_markup = g_markup_printf_escaped ("<b>%s</b>", ref_str);
   gtk_label_set_markup (GTK_LABEL (lbl_ref), ref_markup);
   gtk_label_set_xalign (GTK_LABEL (lbl_ref), 0.0);
-  gtk_widget_set_margin_start (lbl_ref, 12); gtk_widget_set_margin_end (lbl_ref, 12);
+  gtk_widget_set_margin_start (lbl_ref, 8); gtk_widget_set_margin_end (lbl_ref, 8);
   gtk_box_append (GTK_BOX (card), lbl_ref);
 
   lbl_body = gtk_label_new (it->note_text);
   it->body_label = GTK_LABEL (lbl_body);
   gtk_label_set_wrap (GTK_LABEL (lbl_body), TRUE);
-  gtk_label_set_lines (GTK_LABEL (lbl_body), 5);
+  gtk_label_set_lines (GTK_LABEL (lbl_body), 4);
   gtk_label_set_ellipsize (GTK_LABEL (lbl_body), PANGO_ELLIPSIZE_END);
   gtk_label_set_xalign (GTK_LABEL (lbl_body), 0.0);
   gtk_label_set_yalign (GTK_LABEL (lbl_body), 0.0);
   gtk_widget_set_vexpand (lbl_body, TRUE);
-  gtk_widget_set_margin_start (lbl_body, 12); gtk_widget_set_margin_end (lbl_body, 12);
+  gtk_widget_set_margin_start (lbl_body, 8); gtk_widget_set_margin_end (lbl_body, 8);
   gtk_box_append (GTK_BOX (card), lbl_body);
 
   actions = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);

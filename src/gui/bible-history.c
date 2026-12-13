@@ -439,8 +439,8 @@ _fetch_and_append_results_notes (BibleHistory *self)
       notes_postit_board = GTK_FLOW_BOX (gtk_flow_box_new ());
       gtk_flow_box_set_selection_mode (notes_postit_board, GTK_SELECTION_NONE);
       gtk_flow_box_set_homogeneous (notes_postit_board, TRUE);
-      gtk_flow_box_set_max_children_per_line (notes_postit_board, 6);
-      gtk_flow_box_set_min_children_per_line (notes_postit_board, 2);
+      gtk_flow_box_set_max_children_per_line (notes_postit_board, 8);
+      gtk_flow_box_set_min_children_per_line (notes_postit_board, 3);
       gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (board_row), GTK_WIDGET (notes_postit_board));
       gtk_list_box_append (self->notes_list_results, board_row);
     }

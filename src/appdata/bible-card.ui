@@ -79,6 +79,15 @@
               </style>
             </object>
           </child>
+          <child>
+            <object class="GtkButton" id="btn_export_image">
+              <property name="halign">end</property>
+              <property name="icon-name">insert-image-symbolic</property>
+              <property name="tooltip-text">Criar e exportar imagem com fundo</property>
+              <property name="action-name">bible.card-export-image</property>
+              <style><class name="view"/><class name="frame"/><class name="circular"/></style>
+            </object>
+          </child>
           <!-- botão de comentários -->
           <child>
             <object class="GtkButton" id="btn_comment">

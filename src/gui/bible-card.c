@@ -20,6 +20,8 @@
 #include "config.h"
 
 #include "bible-card.h"
+#include "bible-card-studio.h"
+static void export_image_cb (BibleCard *self, const gchar *a, GVariant *p) { open_card_image_studio (gtk_label_get_text (self->text_card), gtk_label_get_text (self->title_card), GTK_WIDGET (self)); }
 
 #include "../models/bibleAuthorNote.h"
 #include "../models/bibleBook.h"
@@ -242,6 +244,7 @@ bible_card_class_init (BibleCardClass *klass)
   gtk_widget_class_bind_template_child (widget_class, BibleCard, title_card);
 
   gtk_widget_class_install_action (widget_class, "bible.card-add-tag", NULL, (GtkWidgetActionActivateFunc) add_tag);
+  gtk_widget_class_install_action (widget_class, "bible.card-export-image", NULL, (GtkWidgetActionActivateFunc) export_image_cb);
   gtk_widget_class_install_action (widget_class, "bible.card-open-notes", NULL, (GtkWidgetActionActivateFunc) open_notes);
   gtk_widget_class_install_action (widget_class, "bible.card-refresh", NULL, (GtkWidgetActionActivateFunc) refresh);
   gtk_widget_class_install_action (widget_class, "bible.card-open", NULL, (GtkWidgetActionActivateFunc) open);

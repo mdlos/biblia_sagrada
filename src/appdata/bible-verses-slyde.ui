@@ -66,6 +66,20 @@
             <property name="margin-bottom">125</property>
             <property name="margin-end">15</property>
 
+            <!-- Botão Aa (Fontes, Temas e Rolagem Contínua) -->
+            <child>
+              <object class="GtkButton" id="btn_reader_prefs">
+                <property name="label">Aa</property>
+                <property name="halign">end</property>
+                <property name="tooltip-text">Fontes, Temas de Fundo e Rolagem Contínua</property>
+                <style>
+                  <class name="view"/>
+                  <class name="frame"/>
+                  <class name="circular"/>
+                </style>
+              </object>
+            </child>
+
             <!-- Grupo de Botões de Zoom -->
             <child>
               <object class="GtkBox">

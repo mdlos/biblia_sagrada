@@ -62,6 +62,7 @@ struct _BibleVersesSlyde
   GtkButton   *btn_tool_drag;
   GtkBox      *box_edit_tools;
   GtkRevealer *revealer_edit_tools;
+  GtkButton *btn_reader_prefs;
   GtkRevealer *btn_zoom_out;
   GtkRevealer *btn_zoom_normal;
   GtkRevealer *btn_zoom_in;
@@ -328,12 +329,15 @@ bible_verses_slyde_class_init (BibleVersesSlydeClass *klass)
   gtk_widget_class_bind_template_child (widget_class, BibleVersesSlyde, btn_tool_select);
   gtk_widget_class_bind_template_child (widget_class, BibleVersesSlyde, btn_tool_drag);
   gtk_widget_class_bind_template_child (widget_class, BibleVersesSlyde, revealer_edit_tools);
+  gtk_widget_class_bind_template_child (widget_class, BibleVersesSlyde, btn_reader_prefs);
   gtk_widget_class_bind_template_child (widget_class, BibleVersesSlyde, btn_zoom_out);
   gtk_widget_class_bind_template_child (widget_class, BibleVersesSlyde, btn_zoom_normal);
   gtk_widget_class_bind_template_child (widget_class, BibleVersesSlyde, btn_zoom_in);
 
   g_object_class_install_properties (object_class, N_PROPERTIES, properties);
 }
+
+#include "bible-reader-prefs.h"
 
 
 static void
@@ -394,6 +398,11 @@ bible_verses_slyde_init (BibleVersesSlyde *self)
   g_signal_connect (self->btn_tool_select, "clicked", G_CALLBACK (on_btn_tool_select_clicked), self);
   g_signal_connect (self->btn_tool_drag, "clicked", G_CALLBACK (on_btn_tool_drag_clicked), self);
 
+  
+  gtk_widget_add_css_class (GTK_WIDGET (self), "reader-themed-bg");
+  apply_bible_paper_theme (global_reader_theme);
+  g_signal_connect (self->btn_reader_prefs, "clicked", G_CALLBACK (on_btn_reader_prefs_clicked), self);
+  g_signal_connect (self->scrolled_window, "edge-reached", G_CALLBACK (on_reader_edge_reached), self);
   g_signal_connect (self->btn_zoom_out, "clicked", G_CALLBACK (on_btn_zoom_out_clicked), self);
   g_signal_connect (self->btn_zoom_normal, "clicked", G_CALLBACK (on_btn_zoom_normal_clicked), self);
   g_signal_connect (self->btn_zoom_in, "clicked", G_CALLBACK (on_btn_zoom_in_clicked), self);

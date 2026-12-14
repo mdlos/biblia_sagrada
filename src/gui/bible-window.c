@@ -262,17 +262,14 @@ bible_window_init (BibleWindow *self)
 #if HAVE_WEBKIT
   {
     g_autofree gchar *wk_data = g_build_filename (g_get_user_data_dir (), "bible", "webkit-data", NULL);
-    g_autofree gchar *wk_cache = g_build_filename (g_get_user_cache_dir (), "bible", "webkit-cache", NULL);
     g_autofree gchar *wk_cookies = g_build_filename (wk_data, "cookies.sqlite", NULL);
-    g_mkdir_with_parents (wk_data, 0700);
-    g_mkdir_with_parents (wk_cache, 0700);
-    WebKitNetworkSession *wk_sess = webkit_network_session_new (wk_data, wk_cache);
-    webkit_network_session_set_tls_errors_policy (wk_sess, WEBKIT_TLS_ERRORS_POLICY_IGNORE);
+    WebKitNetworkSession *wk_sess = webkit_network_session_get_default ();
     WebKitCookieManager *wk_cm = webkit_network_session_get_cookie_manager (wk_sess);
+    g_mkdir_with_parents (wk_data, 0700);
+    webkit_network_session_set_tls_errors_policy (wk_sess, WEBKIT_TLS_ERRORS_POLICY_IGNORE);
     webkit_cookie_manager_set_persistent_storage (wk_cm, wk_cookies, WEBKIT_COOKIE_PERSISTENT_STORAGE_SQLITE);
     webkit_cookie_manager_set_accept_policy (wk_cm, WEBKIT_COOKIE_POLICY_ACCEPT_ALWAYS);
-    self->webview_newsletter = WEBKIT_WEB_VIEW (g_object_new (WEBKIT_TYPE_WEB_VIEW, "network-session", wk_sess, NULL));
-    g_object_unref (wk_sess);
+    self->webview_newsletter = WEBKIT_WEB_VIEW (webkit_web_view_new ());
   }
 
   gtk_widget_set_vexpand ( GTK_WIDGET (self->webview_newsletter), TRUE );

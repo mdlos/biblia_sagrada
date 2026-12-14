@@ -112,7 +112,7 @@ on_window_close_request (GtkWindow *window,
           if (data_manager != NULL)
             {
               webkit_website_data_manager_clear (data_manager,
-                                                 WEBKIT_WEBSITE_DATA_ALL,
+                                                 WEBKIT_WEBSITE_DATA_MEMORY_CACHE | WEBKIT_WEBSITE_DATA_DISK_CACHE,
                                                  0,
                                                  NULL,
                                                  NULL,
@@ -160,11 +160,7 @@ navigating_3d_plugin_open_window (BibleModulePlugin *self,
     context = webkit_web_context_get_default ();
     webkit_web_context_set_cache_model (context, WEBKIT_CACHE_MODEL_DOCUMENT_VIEWER);
 
-    {
-      WebKitNetworkSession *eph = webkit_network_session_new_ephemeral ();
-      webview = WEBKIT_WEB_VIEW (g_object_new (WEBKIT_TYPE_WEB_VIEW, "network-session", eph, NULL));
-      g_object_unref (eph);
-    }
+    webview = WEBKIT_WEB_VIEW (webkit_web_view_new ());
     settings = webkit_web_view_get_settings (webview);
 
     webkit_settings_set_enable_webgl (settings, TRUE);

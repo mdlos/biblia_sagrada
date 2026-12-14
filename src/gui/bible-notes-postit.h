@@ -122,6 +122,30 @@ static void postit_update_in_db (guint note_id, const gchar *new_text) {
 }
 
 static void refresh_postit_card_media (PostitItemData *it);
+static void on_note_image_zoom_clicked (GtkGestureClick *g, int n_press, double x, double y, gpointer d) {
+  GtkWidget *w = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (g));
+  const gchar *path = g_object_get_data (G_OBJECT (w), "img-path");
+  if (!path || !g_file_test (path, G_FILE_TEST_EXISTS)) return;
+
+  GtkWidget *win = adw_window_new ();
+  GtkWidget *tb = adw_toolbar_view_new ();
+  GtkWidget *hb = adw_header_bar_new ();
+  GtkWidget *sc = gtk_scrolled_window_new ();
+  GtkWidget *pic = gtk_picture_new_for_filename (path);
+  GtkRoot *root = gtk_widget_get_root (w);
+
+  gtk_window_set_title (GTK_WINDOW (win), "Imagem em Tamanho Real");
+  gtk_window_set_default_size (GTK_WINDOW (win), 920, 720);
+  if (GTK_IS_WINDOW (root)) gtk_window_set_transient_for (GTK_WINDOW (win), GTK_WINDOW (root));
+
+  gtk_picture_set_can_shrink (GTK_PICTURE (pic), FALSE);
+  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sc), pic);
+  adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (tb), hb);
+  adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (tb), sc);
+  adw_window_set_content (ADW_WINDOW (win), tb);
+  gtk_window_present (GTK_WINDOW (win));
+}
+
 static void refresh_editor_media_list (PostitItemData *it);
 
 static void on_remove_media_btn_clicked (GtkButton *b, gpointer d) {
@@ -173,8 +197,14 @@ static void refresh_editor_media_list (PostitItemData *it) {
 
       if (g_strcmp0 (mtp, "image") == 0) {
         GtkWidget *pic = gtk_picture_new_for_filename (mfp);
+        GtkGesture *zclick = gtk_gesture_click_new ();
         gtk_picture_set_content_fit (GTK_PICTURE (pic), GTK_CONTENT_FIT_CONTAIN);
         gtk_widget_set_size_request (pic, -1, 150);
+        gtk_widget_set_cursor_from_name (pic, "zoom-in");
+        gtk_widget_set_tooltip_text (pic, "Clique para visualizar no tamanho real");
+        g_object_set_data_full (G_OBJECT (pic), "img-path", g_strdup (mfp), g_free);
+        g_signal_connect (zclick, "released", G_CALLBACK (on_note_image_zoom_clicked), NULL);
+        gtk_widget_add_controller (pic, GTK_EVENT_CONTROLLER (zclick));
         gtk_box_append (GTK_BOX (frame), pic);
       } else if (g_strcmp0 (mtp, "audio") == 0) {
         GtkMediaStream *ms = gtk_media_file_new_for_filename (mfp);

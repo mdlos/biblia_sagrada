@@ -34,6 +34,9 @@ int
 main (int   argc,
       char *argv[])
 {
+  g_setenv ("WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS", "1", TRUE);
+  g_setenv ("WEBKIT_DISABLE_DMABUF_RENDERER", "1", TRUE);
+
   g_autoptr(BibleApplication) app = NULL;
   int ret;
 

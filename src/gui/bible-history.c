@@ -73,6 +73,74 @@ static void _callback_notes_open (GtkWidget *widget, gpointer   data);
 static void _clear_list_box (BibleHistory *self);
 #include "bible-notes-postit.h"
 static GtkFlowBox *notes_postit_board = NULL;
+static AdwTabView *notes_tab_view = NULL;
+static AdwTabBar  *notes_tab_bar  = NULL;
+
+static guint count_total_notes_for_locale (const gchar *locale) {
+  GdaDataModel *m = NULL;
+  GError *err = NULL;
+  g_autofree gchar *sql = g_strdup_printf ("SELECT COUNT(*) FROM bibleNote WHERE locale='%s';", locale);
+  guint total = 0;
+  m = gda_connection_execute_select_command (g_orm_context_get_conn (tools_context_get_default ()), sql, &err);
+  if (m && gda_data_model_get_n_rows (m) > 0) {
+    const GValue *v = gda_data_model_get_value_at (m, 0, 0, &err);
+    if (v && G_VALUE_HOLDS_INT (v)) total = (guint) g_value_get_int (v);
+    else if (v && G_VALUE_HOLDS_INT64 (v)) total = (guint) g_value_get_int64 (v);
+  }
+  if (m) g_object_unref (m);
+  if (err) g_error_free (err);
+  return total;
+}
+
+static void on_notes_tab_selected (GObject *tv, GParamSpec *pspec, gpointer user_data) {
+  BibleHistory *self = BIBLE_HISTORY (user_data);
+  AdwTabPage *sel = adw_tab_view_get_selected_page (ADW_TAB_VIEW (tv));
+  if (!sel) return;
+  guint page_idx = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (sel), "notes-page-idx"));
+  GtkWidget *child = adw_tab_page_get_child (sel);
+  GtkWidget *fb = g_object_get_data (G_OBJECT (child), "postit-flowbox");
+  if (fb) {
+    notes_postit_board = GTK_FLOW_BOX (fb);
+    gtk_flow_box_remove_all (notes_postit_board);
+    self->notes_current_page = page_idx;
+    _fetch_and_append_results_notes (self);
+  }
+}
+
+static void rebuild_notes_tabs (BibleHistory *self) {
+  g_autofree gchar *loc = tools_locale_get_default ();
+  guint total = count_total_notes_for_locale (loc);
+  guint per_tab = 24;
+  guint num_tabs = (total == 0) ? 1 : ((total + per_tab - 1) / per_tab);
+  if (!notes_tab_view) return;
+  g_signal_handlers_block_by_func (notes_tab_view, on_notes_tab_selected, self);
+  while (adw_tab_view_get_n_pages (notes_tab_view) > 0) {
+    adw_tab_view_close_page (notes_tab_view, adw_tab_view_get_nth_page (notes_tab_view, 0));
+  }
+  for (guint t = 0; t < num_tabs; t++) {
+    GtkWidget *sc = gtk_scrolled_window_new ();
+    GtkWidget *fb = gtk_flow_box_new ();
+    g_autofree gchar *tab_title = g_strdup_printf ("Aba %u", t + 1);
+    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (sc), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_widget_add_css_class (sc, "postit-board");
+    gtk_flow_box_set_selection_mode (GTK_FLOW_BOX (fb), GTK_SELECTION_NONE);
+    gtk_flow_box_set_homogeneous (GTK_FLOW_BOX (fb), TRUE);
+    gtk_flow_box_set_max_children_per_line (GTK_FLOW_BOX (fb), 8);
+    gtk_flow_box_set_min_children_per_line (GTK_FLOW_BOX (fb), 3);
+    gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sc), fb);
+    g_object_set_data (G_OBJECT (sc), "postit-flowbox", fb);
+    AdwTabPage *tp = adw_tab_view_append (notes_tab_view, sc);
+    adw_tab_page_set_title (tp, tab_title);
+    g_object_set_data (G_OBJECT (tp), "notes-page-idx", GUINT_TO_POINTER (t));
+  }
+  g_signal_handlers_unblock_by_func (notes_tab_view, on_notes_tab_selected, self);
+  AdwTabPage *first = adw_tab_view_get_nth_page (notes_tab_view, 0);
+  if (first) {
+    adw_tab_view_set_selected_page (notes_tab_view, first);
+    on_notes_tab_selected (G_OBJECT (notes_tab_view), NULL, self);
+  }
+}
+
 
 static GtkWidget *
 _create_notes_placeholder (void)
@@ -216,25 +284,14 @@ on_btn_notes_clicked (GtkButton *btn, gpointer user_data)
     adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (toolbar_view), header_bar);
 
 
-    scrolled = gtk_scrolled_window_new ();
-    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
-    gtk_widget_set_vexpand (scrolled, TRUE);
-
-    self->notes_adj = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (scrolled));
-    g_signal_connect (self->notes_adj, "value-changed", G_CALLBACK (_on_scroll_changed_notes), self);
-
-    self->notes_list_results = GTK_LIST_BOX (gtk_list_box_new ());
-    gtk_list_box_set_selection_mode (self->notes_list_results, GTK_SELECTION_NONE);
-    gtk_widget_add_css_class (GTK_WIDGET (self->notes_list_results), "postit-board");
-    gtk_list_box_set_placeholder (self->notes_list_results, _create_notes_placeholder());
-    g_object_add_weak_pointer (G_OBJECT (self->notes_list_results), (gpointer *) &self->notes_list_results);
-    notes_postit_board = NULL;
-
-    _fetch_and_append_results_notes (self);
-
-    gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scrolled), GTK_WIDGET(self->notes_list_results));
-
-    adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (toolbar_view), scrolled);
+    notes_tab_view = ADW_TAB_VIEW (adw_tab_view_new ());
+    notes_tab_bar = ADW_TAB_BAR (adw_tab_bar_new ());
+    adw_tab_bar_set_view (notes_tab_bar, notes_tab_view);
+    adw_tab_bar_set_autohide (notes_tab_bar, FALSE);
+    adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (toolbar_view), GTK_WIDGET (notes_tab_bar));
+    g_signal_connect (notes_tab_view, "notify::selected-page", G_CALLBACK (on_notes_tab_selected), self);
+    rebuild_notes_tabs (self);
+    adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (toolbar_view), GTK_WIDGET (notes_tab_view));
 
     /* Add New Page in Navigation */
     page = adw_navigation_page_new (toolbar_view, _("Notes History") );
@@ -365,7 +422,7 @@ _fetch_and_append_results_notes (BibleHistory *self)
   g_value_set_string (&locale_value, tools_locale_get_default ());
   query = g_orm_query_filter (query, "locale", "=", &locale_value, NULL);
 
-  g_orm_query_set_limit (query, 15);
+  g_orm_query_set_limit (query, 24);
   g_orm_query_set_page (query, self->notes_current_page);
   g_orm_query_set_order_by (query, "changeDt DESC");
 

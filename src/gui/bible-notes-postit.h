@@ -1,5 +1,6 @@
 #ifndef BIBLE_NOTES_POSTIT_H
 #define BIBLE_NOTES_POSTIT_H
+#include <gst/gst.h>
 
 static GtkCssProvider *postit_css_provider = NULL;
 
@@ -146,6 +147,58 @@ static void on_note_image_zoom_clicked (GtkGestureClick *g, int n_press, double 
   gtk_window_present (GTK_WINDOW (win));
 }
 
+typedef struct {
+  GstElement *pipeline;
+  GtkButton *btn;
+  GtkLabel *lbl_time;
+  guint timer_id;
+  gboolean playing;
+} NoteGstAudio;
+
+static void note_gst_audio_free (gpointer d) {
+  NoteGstAudio *a = (NoteGstAudio *) d;
+  if (!a) return;
+  if (a->timer_id) g_source_remove (a->timer_id);
+  if (a->pipeline) {
+    gst_element_set_state (a->pipeline, GST_STATE_NULL);
+    gst_object_unref (a->pipeline);
+  }
+  g_free (a);
+}
+
+static gboolean note_gst_tick (gpointer d) {
+  NoteGstAudio *a = (NoteGstAudio *) d;
+  gint64 pos = 0, dur = 0;
+  if (!a || !a->pipeline || !a->playing) return G_SOURCE_CONTINUE;
+  if (gst_element_query_position (a->pipeline, GST_FORMAT_TIME, &pos) &&
+      gst_element_query_duration (a->pipeline, GST_FORMAT_TIME, &dur) && dur > 0) {
+    gint ps = (gint) (pos / GST_SECOND);
+    gint ds = (gint) (dur / GST_SECOND);
+    g_autofree gchar *t = g_strdup_printf ("%02d:%02d / %02d:%02d", ps / 60, ps % 60, ds / 60, ds % 60);
+    if (a->lbl_time) gtk_label_set_text (a->lbl_time, t);
+    if (pos >= dur - (GST_SECOND / 5)) {
+      gst_element_set_state (a->pipeline, GST_STATE_READY);
+      a->playing = FALSE;
+      if (a->btn) gtk_button_set_icon_name (a->btn, "media-playback-start-symbolic");
+    }
+  }
+  return G_SOURCE_CONTINUE;
+}
+
+static void on_note_gst_play_clicked (GtkButton *b, gpointer d) {
+  NoteGstAudio *a = (NoteGstAudio *) d;
+  if (!a || !a->pipeline) return;
+  if (!a->playing) {
+    gst_element_set_state (a->pipeline, GST_STATE_PLAYING);
+    a->playing = TRUE;
+    gtk_button_set_icon_name (b, "media-playback-pause-symbolic");
+  } else {
+    gst_element_set_state (a->pipeline, GST_STATE_PAUSED);
+    a->playing = FALSE;
+    gtk_button_set_icon_name (b, "media-playback-start-symbolic");
+  }
+}
+
 static void refresh_editor_media_list (PostitItemData *it);
 
 static void on_remove_media_btn_clicked (GtkButton *b, gpointer d) {
@@ -207,10 +260,25 @@ static void refresh_editor_media_list (PostitItemData *it) {
         gtk_widget_add_controller (pic, GTK_EVENT_CONTROLLER (zclick));
         gtk_box_append (GTK_BOX (frame), pic);
       } else if (g_strcmp0 (mtp, "audio") == 0) {
-        GtkMediaStream *ms = gtk_media_file_new_for_filename (mfp);
-        GtkWidget *mc = gtk_media_controls_new (ms);
-        gtk_box_append (GTK_BOX (frame), mc);
-        if (ms) g_object_unref (ms);
+        NoteGstAudio *na = g_new0 (NoteGstAudio, 1);
+        GtkWidget *abar = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
+        GtkWidget *pbtn = gtk_button_new_from_icon_name ("media-playback-start-symbolic");
+        GtkWidget *tlbl = gtk_label_new ("00:00 / --:--");
+        g_autofree gchar *uri = g_filename_to_uri (mfp, NULL, NULL);
+        na->pipeline = gst_element_factory_make ("playbin", NULL);
+        if (na->pipeline && uri) {
+          g_object_set (na->pipeline, "uri", uri, "volume", 1.0, "mute", FALSE, NULL);
+        }
+        na->btn = GTK_BUTTON (pbtn);
+        na->lbl_time = GTK_LABEL (tlbl);
+        na->timer_id = g_timeout_add (400, note_gst_tick, na);
+        gtk_widget_add_css_class (pbtn, "circular");
+        gtk_widget_add_css_class (pbtn, "suggested-action");
+        g_signal_connect (pbtn, "clicked", G_CALLBACK (on_note_gst_play_clicked), na);
+        g_object_set_data_full (G_OBJECT (abar), "gst-audio", na, note_gst_audio_free);
+        gtk_box_append (GTK_BOX (abar), pbtn);
+        gtk_box_append (GTK_BOX (abar), tlbl);
+        gtk_box_append (GTK_BOX (frame), abar);
       } else if (g_strcmp0 (mtp, "video") == 0) {
         GtkWidget *vidw = gtk_video_new_for_filename (mfp);
         gtk_video_set_autoplay (GTK_VIDEO (vidw), FALSE);

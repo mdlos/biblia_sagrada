@@ -41,6 +41,7 @@ struct _BibleSearch
 
   GtkGridView       *list_books;
   GtkSearchEntry    *search;
+  GtkButton         *btn_interlinear;
   GtkStack          *view_stack;
   GtkListBox        *list_results;
   GtkScrolledWindow *result_search;
@@ -54,6 +55,8 @@ struct _BibleSearch
 };
 
 G_DEFINE_TYPE (BibleSearch, bible_search, ADW_TYPE_BIN)
+#include "bible-interlinear.h"
+static void on_btn_interlinear_clicked (GtkButton *b, gpointer d) { open_interlinear_study_window (GTK_WIDGET (b)); }
 
 static void
 _list_books_on_grid_view_activate (GtkGridView *widget,
@@ -267,6 +270,7 @@ bible_search_class_init (BibleSearchClass *klass)
 
   gtk_widget_class_set_template_from_resource (widget_class, APPLICATION_PATH "bible-search.ui");
   gtk_widget_class_bind_template_child (widget_class, BibleSearch, search);
+  gtk_widget_class_bind_template_child (widget_class, BibleSearch, btn_interlinear);
   gtk_widget_class_bind_template_child (widget_class, BibleSearch, list_books);
   gtk_widget_class_bind_template_child (widget_class, BibleSearch, view_stack);
   gtk_widget_class_bind_template_child (widget_class, BibleSearch, list_results);
@@ -280,6 +284,7 @@ bible_search_init (BibleSearch *self)
 {
   GtkAdjustment *v_adjust;
   gtk_widget_init_template (GTK_WIDGET (self));
+  g_signal_connect (self->btn_interlinear, "clicked", G_CALLBACK (on_btn_interlinear_clicked), self);
 
   self->settings = g_settings_new (APPLICATION_ID);
 

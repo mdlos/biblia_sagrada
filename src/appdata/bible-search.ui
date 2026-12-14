@@ -8,14 +8,30 @@
         <property name="orientation">vertical</property>
 
         <child>
-          <object class="GtkSearchEntry" id="search">
-            <property name='margin-bottom'>6</property>
-            <property name='margin-start'>12</property>
-            <property name='margin-end'>12</property>
-            <style>
-              <class name="search"/>
-              <class name="card"/>
-            </style>
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">8</property>
+            <property name="margin-bottom">6</property>
+            <property name="margin-start">12</property>
+            <property name="margin-end">12</property>
+            <child>
+              <object class="GtkSearchEntry" id="search">
+                <property name="hexpand">true</property>
+                <style>
+                  <class name="search"/>
+                  <class name="card"/>
+                </style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="btn_interlinear">
+                <property name="label">Estudo Intercalado (Hebraico)</property>
+                <property name="tooltip-text">Estudo palavra por palavra e versículo por versículo com Hebraico + Almeida e significado léxico</property>
+                <style>
+                  <class name="suggested-action"/>
+                </style>
+              </object>
+            </child>
           </object>
         </child>
 

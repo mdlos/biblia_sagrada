@@ -112,7 +112,7 @@ on_window_close_request (GtkWindow *window,
           if (data_manager != NULL)
             {
               webkit_website_data_manager_clear (data_manager,
-                                                 WEBKIT_WEBSITE_DATA_MEMORY_CACHE | WEBKIT_WEBSITE_DATA_DISK_CACHE,
+                                                 WEBKIT_WEBSITE_DATA_ALL,
                                                  0,
                                                  NULL,
                                                  NULL,

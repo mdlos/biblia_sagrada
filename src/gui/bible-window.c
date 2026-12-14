@@ -260,17 +260,8 @@ bible_window_init (BibleWindow *self)
 
   page = adw_view_stack_get_page (self->view_stack, adw_view_stack_get_child_by_name (self->view_stack, "newsletter") );
 #if HAVE_WEBKIT
-  {
-    g_autofree gchar *wk_data = g_build_filename (g_get_user_data_dir (), "bible", "webkit-data", NULL);
-    g_autofree gchar *wk_cookies = g_build_filename (wk_data, "cookies.sqlite", NULL);
-    WebKitNetworkSession *wk_sess = webkit_network_session_get_default ();
-    WebKitCookieManager *wk_cm = webkit_network_session_get_cookie_manager (wk_sess);
-    g_mkdir_with_parents (wk_data, 0700);
-    webkit_network_session_set_tls_errors_policy (wk_sess, WEBKIT_TLS_ERRORS_POLICY_IGNORE);
-    webkit_cookie_manager_set_persistent_storage (wk_cm, wk_cookies, WEBKIT_COOKIE_PERSISTENT_STORAGE_SQLITE);
-    webkit_cookie_manager_set_accept_policy (wk_cm, WEBKIT_COOKIE_POLICY_ACCEPT_ALWAYS);
-    self->webview_newsletter = WEBKIT_WEB_VIEW (webkit_web_view_new ());
-  }
+  webkit_network_session_set_tls_errors_policy (webkit_network_session_get_default (), WEBKIT_TLS_ERRORS_POLICY_IGNORE);
+  self->webview_newsletter = WEBKIT_WEB_VIEW (webkit_web_view_new ());
 
   gtk_widget_set_vexpand ( GTK_WIDGET (self->webview_newsletter), TRUE );
   gtk_widget_set_hexpand ( GTK_WIDGET (self->webview_newsletter), TRUE );
